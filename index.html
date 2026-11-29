@@ -554,6 +554,7 @@
       }
       const mLabel = MONTH_LABELS_2026_27[monthNum - 1] || `વીશી ${toGujaratiDigits(monthNum)}`;
       if (!confirm(`શું તમે ડ્રો કર્યા વિના "${winner.name}" ને ${mLabel} ની વીશી સીધી આપવા માંગો છો?`)) return;
+      if (!confirm(`છેલ્લી ખાતરી: ${mLabel} માટે "${winner.name}" નું નામ વિજેતા તરીકે કાયમ માટે નોંધાઈ જશે. શું તમે આગળ વધવા માંગો છો?`)) return;
 
       applyWinnerSelection(winner, monthNum);
       alert(`${mLabel} ની વીશી ડ્રો વિના "${winner.name}" ના નામે સેટ થઈ ગઈ છે!`);
@@ -1575,6 +1576,12 @@
       const eligible = members.filter(m => !m.won);
       if (eligible.length === 0) {
         alert("તમામ ૧૬ સભ્યો વિજેતા બની ચૂક્યા છે!");
+        return;
+      }
+      if (!confirm("શું તમે ખરેખર આ મહિનાનો લકી ડ્રો શરૂ કરવા માંગો છો?")) {
+        return;
+      }
+      if (!confirm("છેલ્લી ખાતરી: એકવાર ડ્રો શરૂ થયા પછી વિજેતા નક્કી થઈ જશે. શું તમે ડ્રો ચલાવવા માંગો છો?")) {
         return;
       }
       const btn = document.getElementById('drawBtn');
