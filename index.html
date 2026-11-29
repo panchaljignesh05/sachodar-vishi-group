@@ -969,6 +969,27 @@
 
     let members = defaultMembers;
 
+    function clearAccidentalMonth8Winner() {
+      members.forEach((m) => {
+        if (m.wonMonth === 8) {
+          m.won = false;
+          m.wonMonth = null;
+          m.wonLabel = "";
+        }
+      });
+      if (activeWinnerCardData && activeWinnerCardData.month === 8) {
+        activeWinnerCardData = {
+          month: 7,
+          name: "ચિરાગ",
+          phone: "9819086110",
+          upi: "chirag11137-1@okhdfcbank",
+          amount: monthlyAmount,
+          drawnOnDay: 10,
+          paymentDueDay: 15
+        };
+      }
+    }
+
     function build2026SnapshotFromMembers() {
       const winners = [];
       for (let mNum = 1; mNum <= 16; mNum++) {
@@ -1223,6 +1244,7 @@
         if (record.activeWinnerCardData && record.activeWinnerCardData.name) {
           activeWinnerCardData = record.activeWinnerCardData;
         }
+        clearAccidentalMonth8Winner();
         saveAllLocalState();
         applyTheme(currentTheme);
         updateWinnerPaymentCardUI();
@@ -1609,6 +1631,8 @@
     }
 
     applyLocalSavedState();
+    clearAccidentalMonth8Winner();
+    saveAllLocalState();
     applyTheme(currentTheme);
     updateWinnerPaymentCardUI();
     refreshDirectWinnerDropdown();
@@ -1616,6 +1640,7 @@
     renderHistory();
     renderArchive2026();
     pullFromCloud();
+    pushToCloud();
     setInterval(pullFromCloud, 30000);
     setInterval(updateWinnerPaymentCardUI, 60000);
   </script>
