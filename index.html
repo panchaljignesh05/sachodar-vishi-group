@@ -90,6 +90,14 @@
   <!-- 🌅 હેડર -->
   <header id="appHeader" class="village-sunset-header text-white p-5 shadow-2xl text-center relative flex flex-col items-center justify-center border-b-2 border-amber-400/90 transition-all duration-300">
     
+    <!-- ડાબી બાજુએ નાનું જૂનો રેકોર્ડ બટન -->
+    <div class="absolute left-3 top-4">
+      <button type="button" onclick="openArchive2026Modal()" title="જૂનો રેકોર્ડ: સત્ર ૨૦૨૬–૨૦૨૭" class="bg-black/50 hover:bg-black/70 backdrop-blur-sm px-2.5 py-1.5 rounded-full text-[11px] font-bold text-amber-200 flex items-center gap-1 transition border border-white/30 shadow">
+        <i class="fa-solid fa-box-archive text-amber-300 text-[10px]"></i>
+        <span>જૂનો રેકોર્ડ</span>
+      </button>
+    </div>
+
     <!-- ગોલ્ડન SV લોગો -->
     <div class="relative mb-2">
       <img src="IMG-20261031-WA9497.jpg" alt="સાચોદર વિસી લોગો" class="w-20 h-20 rounded-full border-2 border-amber-300 shadow-2xl object-cover ring-4 ring-amber-400/50">
@@ -324,30 +332,36 @@
       <div class="space-y-2 text-xs" id="historyList"></div>
     </div>
 
-    <!-- 🗂️ જૂનો વિસી રેકોર્ડ: સત્ર ૨૦૨૬–૨૦૨૭ -->
-    <div id="archive2026Card" class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-amber-300/70 dark:border-amber-700/60 transition-colors duration-300">
-      <div class="flex justify-between items-center gap-2 mb-2">
+  </main>
+
+  <!-- 🗂️ જૂનો રેકોર્ડ: સત્ર ૨૦૨૬–૨૦૨૭ મોડલ -->
+  <div id="archive2026Modal" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col p-4 shadow-2xl border border-amber-300/80 dark:border-amber-700/70">
+      <div class="flex justify-between items-start border-b border-slate-200 dark:border-slate-700 pb-3">
         <div>
-          <h3 class="font-bold text-slate-800 dark:text-slate-100 text-sm flex items-center gap-1.5">
+          <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-1.5">
             <i class="fa-solid fa-box-archive text-amber-500"></i> જૂનો રેકોર્ડ: સત્ર ૨૦૨૬–૨૦૨૭
           </h3>
           <p class="text-[11px] font-bold text-amber-700 dark:text-amber-300 mt-0.5">માસિક હપ્તો: ₹૧,૫૦૦ | કુલ વીશી: ₹૨૪,૦૦૦</p>
           <p id="archive2026StatusText" class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">હાલનો ૨૦૨૬–૨૦૨૭ રેકોર્ડ અહીં સુરક્ષિત જોઈ શકાય છે</p>
         </div>
-        <button type="button" onclick="toggleArchive2026View()" id="toggleArchive2026Btn" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 dark:text-amber-200 text-amber-900 transition shrink-0">
-          રેકોર્ડ જુઓ
+        <button type="button" onclick="closeArchive2026Modal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg p-1">
+          <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div id="archive2026Details" class="hidden space-y-2 text-xs pt-2 border-t border-slate-100 dark:border-slate-700">
-        <div id="archive2026List" class="space-y-1.5"></div>
-        <button type="button" id="archive2026SnapshotBtn" onclick="saveCurrentTo2026Archive()" class="hidden w-full mt-2 bg-slate-800 hover:bg-slate-900 dark:bg-amber-500 dark:text-slate-950 text-white font-bold py-2 rounded-xl text-[11px] shadow transition">
+      <div id="archive2026List" class="space-y-1.5 text-xs overflow-y-auto py-3 pr-1 flex-1"></div>
+
+      <div class="pt-2.5 border-t border-slate-200 dark:border-slate-700 space-y-2">
+        <button type="button" id="archive2026SnapshotBtn" onclick="saveCurrentTo2026Archive()" class="hidden w-full bg-slate-800 hover:bg-slate-900 dark:bg-amber-500 dark:text-slate-950 text-white font-bold py-2 rounded-xl text-[11px] shadow transition">
           <i class="fa-solid fa-shield-halved mr-1"></i> ૨૦૨૬–૨૦૨૭ રેકોર્ડ આર્કાઇવમાં લોક/સેવ કરો
+        </button>
+        <button type="button" onclick="closeArchive2026Modal()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 rounded-xl text-xs shadow transition">
+          બંધ કરો
         </button>
       </div>
     </div>
-
-  </main>
+  </div>
 
   <!-- ⚙️ એડમિન માસ્ટર સેટિંગ્સ મોડલ -->
   <div id="settingsModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
@@ -1035,7 +1049,7 @@
       listEl.innerHTML = "";
       sourceWinners.forEach((row) => {
         const item = document.createElement("div");
-        item.className = "flex justify-between items-center p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700";
+        item.className = "flex justify-between items-center p-2 rounded-lg bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700";
         item.innerHTML = `
           <span class="font-medium text-slate-700 dark:text-slate-300">${row.monthLabel}</span>
           <span class="font-bold ${row.winnerName ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400'}">
@@ -1046,14 +1060,15 @@
       });
     }
 
-    function toggleArchive2026View() {
-      const details = document.getElementById("archive2026Details");
-      const btn = document.getElementById("toggleArchive2026Btn");
-      if (!details || !btn) return;
-      const willOpen = details.classList.contains("hidden");
-      details.classList.toggle("hidden", !willOpen);
-      btn.innerText = willOpen ? "છુપાવો" : "રેકોર્ડ જુઓ";
-      if (willOpen) renderArchive2026();
+    function openArchive2026Modal() {
+      renderArchive2026();
+      const modal = document.getElementById("archive2026Modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeArchive2026Modal() {
+      const modal = document.getElementById("archive2026Modal");
+      if (modal) modal.classList.add("hidden");
     }
 
     function saveCurrentTo2026Archive() {
