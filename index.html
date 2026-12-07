@@ -451,6 +451,7 @@
     ];
 
     let adminPin = localStorage.getItem("sachodar_admin_pin_v1") || "1234";
+    let localPinUpdatedAt = Number(localStorage.getItem("sachodar_admin_pin_updated_at_v1") || 0);
 
     let currentGmailUser = null;
     let firebaseAuthInstance = null;
@@ -584,7 +585,9 @@
         return;
       }
       adminPin = nextPin;
+      localPinUpdatedAt = Date.now();
       localStorage.setItem("sachodar_admin_pin_v1", adminPin);
+      localStorage.setItem("sachodar_admin_pin_updated_at_v1", String(localPinUpdatedAt));
       inp.value = "";
       pushToCloud();
       alert("નવો એડમિન PIN સફળતાપૂર્વક સેવ થઈ ગયો છે!");
@@ -1097,6 +1100,10 @@
       if (savedPin && savedPin.length >= 4) {
         adminPin = savedPin;
       }
+      const savedPinTs = Number(localStorage.getItem("sachodar_admin_pin_updated_at_v1") || 0);
+      if (savedPinTs > localPinUpdatedAt) {
+        localPinUpdatedAt = savedPinTs;
+      }
 
       const savedActiveWinner = localStorage.getItem("sachodar_active_winner_v1");
       if (savedActiveWinner) {
@@ -1164,6 +1171,7 @@
       localStorage.setItem('sachodar_theme', currentTheme);
       localStorage.setItem('sachodar_active_winner_v1', JSON.stringify(activeWinnerCardData));
       localStorage.setItem('sachodar_admin_pin_v1', adminPin);
+      localStorage.setItem('sachodar_admin_pin_updated_at_v1', String(localPinUpdatedAt));
       if (archive2026Snapshot) {
         localStorage.setItem('sachodar_archive_2026_2027_v1', JSON.stringify(archive2026Snapshot));
       }
@@ -1192,6 +1200,7 @@
             updatedAt: Date.now(),
             theme: currentTheme,
             adminPin,
+            adminPinUpdatedAt: localPinUpdatedAt,
             archive2026: archive2026Snapshot,
             activeWinnerCardData,
             members: members.map(m => ({
@@ -1251,8 +1260,10 @@
         if (record.theme && THEMES[record.theme]) {
           currentTheme = record.theme;
         }
-        if (record.adminPin && String(record.adminPin).length >= 4) {
+        const remotePinTs = Number(record.adminPinUpdatedAt || 0);
+        if (record.adminPin && String(record.adminPin).length >= 4 && remotePinTs > localPinUpdatedAt) {
           adminPin = String(record.adminPin);
+          localPinUpdatedAt = remotePinTs;
         }
         if (record.archive2026 && Array.isArray(record.archive2026.winners)) {
           archive2026Snapshot = record.archive2026;
