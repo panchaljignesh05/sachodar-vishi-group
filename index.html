@@ -265,9 +265,9 @@
         <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1">
           <i id="drawIcon" class="fa-solid fa-dice text-orange-500"></i> માસિક લકી ડ્રો સિસ્ટમ
         </h2>
-        <span id="eligibleCountBadge" class="text-[11px] bg-orange-100 text-orange-700 px-2.5 py-0.5 rounded-full font-bold">૯ સભ્યો બાકી</span>
+        <span id="eligibleCountBadge" class="text-[11px] bg-orange-100 text-orange-700 px-2.5 py-0.5 rounded-full font-bold">૮ સભ્યો બાકી</span>
       </div>
-      <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">૭ વિજેતાઓ સિસ્ટમમાંથી આપોઆપ બાકાત છે.</p>
+      <p id="excludedWinnersNote" class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">૮ વિજેતાઓ સિસ્ટમમાંથી આપોઆપ બાકાત છે.</p>
 
       <div id="drawBox" class="h-20 flex items-center justify-center bg-orange-50 dark:bg-slate-900 rounded-xl border-2 border-dashed border-orange-300 my-2 transition-colors duration-300">
         <span id="winnerName" class="text-xl font-black text-orange-600">ડ્રો માટે તૈયાર</span>
@@ -1600,6 +1600,10 @@
       const eligibleBadge = document.getElementById('eligibleCountBadge');
       if (eligibleBadge) {
         eligibleBadge.innerText = `${toGujaratiDigits(16 - wonCount)} સભ્યો બાકી`;
+      }
+      const excludedNote = document.getElementById('excludedWinnersNote');
+      if (excludedNote) {
+        excludedNote.innerText = `${toGujaratiDigits(wonCount)} વિજેતાઓ સિસ્ટમમાંથી આપોઆપ બાકાત છે.`;
       }
     }
 
