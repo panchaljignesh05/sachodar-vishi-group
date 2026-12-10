@@ -207,8 +207,8 @@
     <!-- મુખ્ય ડૅશબોર્ડ કાર્ડ -->
     <div id="dashboardCard" class="bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-2xl p-4 shadow-md transition-all duration-300">
       <div class="flex justify-between items-center text-sm border-b border-white/20 pb-2">
-        <span class="font-bold text-base flex items-center gap-1">
-          <i class="fa-solid fa-calendar-check text-amber-200"></i> ચાલુ મહિનો: ૭ / ૧૬ (નવેમ્બર ૨૦૨૬)
+        <span id="currentMonthHeaderText" class="font-bold text-base flex items-center gap-1">
+          <i class="fa-solid fa-calendar-check text-amber-200"></i> ચાલુ મહિનો: ૮ / ૧૬ (ડિસેમ્બર ૨૦૨૬)
         </span>
         <span class="bg-white/20 px-2 py-0.5 rounded text-xs font-semibold">માસિક: ₹૧,૫૦૦</span>
       </div>
@@ -327,7 +327,7 @@
     <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700 transition-colors duration-300">
       <div class="flex justify-between items-center mb-2">
         <h3 class="font-bold text-slate-800 dark:text-slate-100 text-sm">૧૬ મહિનાનો વિજેતા રેકોર્ડ</h3>
-        <span class="text-[11px] text-emerald-700 bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 rounded font-bold">૭ મહિના પૂર્ણ</span>
+        <span class="text-[11px] text-emerald-700 bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 rounded font-bold">૮ મહિના પૂર્ણ</span>
       </div>
       <div class="space-y-2 text-xs" id="historyList"></div>
     </div>
@@ -461,7 +461,7 @@
     let firebaseGoogleProvider = null;
 
     let isAdmin = false;
-    let currentMonth = 7;
+    let currentMonth = 8;
     let monthlyAmount = 1500;
     let isSyncingFromCloud = false;
     let memberFilterMode = "all";
@@ -486,6 +486,19 @@
       deferredInstallPrompt = e;
     });
 
+    function getShortMonthLabel(monthNum) {
+      const fullLabel = MONTH_LABELS_2026_27[monthNum - 1] || `વીશી ${toGujaratiDigits(monthNum)}`;
+      return fullLabel.replace(/\s*\(વીશી.*?\)\s*$/, "");
+    }
+
+    function renderCurrentMonthHeader() {
+      const el = document.getElementById("currentMonthHeaderText");
+      if (!el) return;
+      const safeMonth = Math.min(16, Math.max(1, Number(currentMonth) || 8));
+      const shortMonth = getShortMonthLabel(safeMonth);
+      el.innerHTML = `<i class="fa-solid fa-calendar-check text-amber-200"></i> ચાલુ મહિનો: ${toGujaratiDigits(safeMonth)} / ૧૬ (${shortMonth})`;
+    }
+
     function refreshDirectWinnerDropdown() {
       const box = document.getElementById("adminDirectWinnerBox");
       const mSel = document.getElementById("directMonthSelect");
@@ -494,7 +507,7 @@
       box.classList.toggle("hidden", !isAdmin);
       if (!isAdmin) return;
 
-      const prevMonthVal = mSel.value || "8";
+      const prevMonthVal = mSel.value || String(currentMonth || 8);
       mSel.innerHTML = "";
       for (let i = 1; i <= 16; i++) {
         mSel.innerHTML += `<option value="${i}">${MONTH_LABELS_2026_27[i - 1]}</option>`;
@@ -526,6 +539,7 @@
       winner.won = true;
       winner.wonMonth = monthNum;
       winner.wonLabel = MONTH_LABELS_2026_27[monthNum - 1] || `વીશી ${toGujaratiDigits(monthNum)}`;
+      currentMonth = monthNum;
       lastDrawnMemberId = winner.id;
       isCurrentMonthDrawDone = true;
       localDrawStateUpdatedAt = Date.now();
@@ -549,6 +563,7 @@
       }
       document.getElementById("undoDrawBtn").classList.remove("hidden");
       saveAllLocalState();
+      renderCurrentMonthHeader();
       updateWinnerPaymentCardUI();
       refreshDirectWinnerDropdown();
       pushToCloud();
@@ -877,6 +892,9 @@
             if (rm.wonLabel !== undefined) lm.wonLabel = rm.wonLabel;
           }
         });
+        if (data.currentMonth) {
+          currentMonth = Number(data.currentMonth) || currentMonth;
+        }
         if (data.theme && THEMES[data.theme]) {
           currentTheme = data.theme;
         }
@@ -888,9 +906,11 @@
         }
         if (data.activeWinnerCardData && data.activeWinnerCardData.name) {
           activeWinnerCardData = data.activeWinnerCardData;
+          if (activeWinnerCardData.month) currentMonth = Number(activeWinnerCardData.month) || currentMonth;
         }
         localDrawStateUpdatedAt = Date.now();
         applyTheme(currentTheme);
+        renderCurrentMonthHeader();
         updateWinnerPaymentCardUI();
         refreshDirectWinnerDropdown();
         await pushToCloud();
@@ -1096,6 +1116,11 @@
     }
 
     function applyLocalSavedState() {
+      const savedMonth = Number(localStorage.getItem("sachodar_current_month_v1") || 0);
+      if (savedMonth >= 1 && savedMonth <= 16) {
+        currentMonth = savedMonth;
+      }
+
       const savedPin = localStorage.getItem("sachodar_admin_pin_v1");
       if (savedPin && savedPin.length >= 4) {
         adminPin = savedPin;
@@ -1121,6 +1146,9 @@
           const parsedWinner = JSON.parse(savedActiveWinner);
           if (parsedWinner) {
             activeWinnerCardData = parsedWinner;
+            if (isCurrentMonthDrawDone && activeWinnerCardData.month) {
+              currentMonth = Number(activeWinnerCardData.month) || currentMonth;
+            }
           }
         } catch (_) {}
       }
@@ -1179,6 +1207,7 @@
       localStorage.setItem('sachodar_member_details_v1', JSON.stringify(detailsMap));
       localStorage.setItem('sachodar_winners_v1', JSON.stringify(winMap));
       localStorage.setItem('sachodar_theme', currentTheme);
+      localStorage.setItem('sachodar_current_month_v1', String(currentMonth));
       localStorage.setItem('sachodar_current_draw_done_v1', String(isCurrentMonthDrawDone));
       localStorage.setItem('sachodar_active_winner_v1', JSON.stringify(activeWinnerCardData));
       localStorage.setItem('sachodar_draw_state_updated_at_v1', String(localDrawStateUpdatedAt));
@@ -1211,6 +1240,7 @@
           body: JSON.stringify({
             updatedAt: Date.now(),
             drawStateUpdatedAt: localDrawStateUpdatedAt,
+            currentMonth,
             theme: currentTheme,
             adminPin,
             adminPinUpdatedAt: localPinUpdatedAt,
@@ -1260,7 +1290,7 @@
 
         isSyncingFromCloud = true;
         const remoteDrawTs = Number(record.drawStateUpdatedAt || record.updatedAt || 0);
-        const shouldAcceptRemoteDrawState = remoteDrawTs >= localDrawStateUpdatedAt;
+        const shouldAcceptRemoteDrawState = remoteDrawTs > localDrawStateUpdatedAt;
 
         record.members.forEach((remoteM) => {
           const localM = members.find(x => x.id === remoteM.id);
@@ -1294,13 +1324,18 @@
           if (record.activeWinnerCardData) {
             activeWinnerCardData = record.activeWinnerCardData;
           }
-          if (remoteDrawTs > localDrawStateUpdatedAt) {
-            localDrawStateUpdatedAt = remoteDrawTs;
+          if (record.currentMonth) {
+            currentMonth = Number(record.currentMonth) || currentMonth;
           }
+          if (isCurrentMonthDrawDone && activeWinnerCardData && activeWinnerCardData.month) {
+            currentMonth = Number(activeWinnerCardData.month) || currentMonth;
+          }
+          localDrawStateUpdatedAt = remoteDrawTs;
         }
         clearAccidentalMonth8Winner();
         saveAllLocalState();
         applyTheme(currentTheme);
+        renderCurrentMonthHeader();
         updateWinnerPaymentCardUI();
         refreshDirectWinnerDropdown();
         renderMembers();
@@ -1456,7 +1491,8 @@
     }
 
     function buildReminderUrl(member) {
-      const msg = `નમસ્તે ${member.name}, સાચોદર વિસી ગ્રુપ (મહિનો ૭) ની ₹૧,૫૦૦ ની રકમ બાકી છે. કૃપા કરીને સમયસર ચુકવણી કરી સ્ક્રીનશોટ ગ્રુપમાં મોકલશો.`;
+      const mNum = toGujaratiDigits(currentMonth || 8);
+      const msg = `નમસ્તે ${member.name}, સાચોદર વિસી ગ્રુપ (મહિનો ${mNum}) ની ₹૧,૫૦૦ ની રકમ બાકી છે. કૃપા કરીને સમયસર ચુકવણી કરી સ્ક્રીનશોટ ગ્રુપમાં મોકલશો.`;
       return `https://wa.me/91${member.phone}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1573,7 +1609,7 @@
 
       for (let i = 1; i <= 16; i++) {
         const winner = members.find(m => m.wonMonth === i);
-        const isDone = (i <= currentMonth) || !!winner;
+        const isDone = (i < currentMonth) || !!winner;
 
         h.innerHTML += `
           <div class="flex justify-between items-center p-2.5 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-100 dark:border-slate-700">
@@ -1691,6 +1727,7 @@
       document.getElementById('drawBtn').innerText = "ડ્રો શરૂ કરો";
       document.getElementById('undoDrawBtn').classList.add('hidden');
       saveAllLocalState();
+      renderCurrentMonthHeader();
       updateWinnerPaymentCardUI();
       refreshDirectWinnerDropdown();
       pushToCloud();
@@ -1703,6 +1740,7 @@
     clearAccidentalMonth8Winner();
     saveAllLocalState();
     applyTheme(currentTheme);
+    renderCurrentMonthHeader();
     updateWinnerPaymentCardUI();
     refreshDirectWinnerDropdown();
     renderMembers();
