@@ -146,28 +146,28 @@
     <div id="winnerPayCard" class="bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 rounded-2xl p-4 shadow-lg border-2 border-amber-300 text-center space-y-3 transition-all duration-300">
       <div class="flex items-center justify-center gap-2 font-black text-sm">
         <i class="fa-solid fa-crown text-base"></i>
-        <span id="winnerPayHeaderTitle">મહિનો ૭ વિજેતાની ચુકવણી</span>
+        <span id="winnerPayHeaderTitle">વિજેતાની ચુકવણી</span>
       </div>
 
-      <!-- ૧૬ થી આગલા મહિનાની ૯ તારીખ સુધી Coming soon + Next Draw Date & Month -->
-      <div id="winnerComingSoonBox" class="hidden bg-white/95 dark:bg-slate-900/95 dark:text-slate-100 backdrop-blur rounded-2xl p-5 shadow-sm text-center space-y-2.5">
-        <p class="text-xl font-black text-amber-600 dark:text-amber-400">Coming soon</p>
+      <!-- ડ્રો ન થાય ત્યાં સુધી રાહ જોવાનું બોક્સ -->
+      <div id="winnerComingSoonBox" class="bg-white/95 dark:bg-slate-900/95 dark:text-slate-100 backdrop-blur rounded-2xl p-5 shadow-sm text-center space-y-2.5">
+        <p id="winnerWaitingHeading" class="text-lg font-black text-amber-600 dark:text-amber-400">ડ્રો બાકી છે</p>
         <div id="nextDrawDateBadge" class="inline-flex items-center gap-1.5 bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-300/70">
           <i class="fa-solid fa-calendar-days text-amber-600 dark:text-amber-300"></i>
-          <span id="nextDrawDateText">આગામી ડ્રો તારીખ: ૧૦ ડિસેમ્બર ૨૦૨૬</span>
+          <span id="nextDrawDateText">ડ્રો થયા પછી વિજેતાનું નામ અને QR દેખાશે</span>
         </div>
-        <p class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
-          ચુકવણી સમય (૧૫ તારીખ) પૂર્ણ થયેલ છે. આગામી ડ્રો પછી નવા વિજેતાની QR અને પેમેન્ટ વિગતો અહીં દેખાશે.
+        <p id="winnerWaitingSubtext" class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+          નવો ડ્રો થાય ત્યારે જેનું નામ વિજેતામાં આવે તેની જ ચુકવણી અને QR વિગત અહીં દેખાશે.
         </p>
       </div>
 
-      <div id="winnerPayDetailsBox" class="bg-white/95 dark:bg-slate-900/95 dark:text-slate-100 backdrop-blur rounded-2xl p-4 shadow-sm text-left space-y-3">
+      <div id="winnerPayDetailsBox" class="hidden bg-white/95 dark:bg-slate-900/95 dark:text-slate-100 backdrop-blur rounded-2xl p-4 shadow-sm text-left space-y-3">
         <div class="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-2">
           <div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">ચુકવણી મેળવનાર વિજેતા:</p>
-            <p id="winnerPayName" class="text-xl font-black text-slate-900 dark:text-white">🏆 ચિરાગ</p>
-            <p id="winnerPayUpiText" class="text-xs text-blue-700 dark:text-blue-400 font-mono font-bold mt-0.5 break-all">UPI: chirag11137-1@okhdfcbank</p>
-            <p id="winnerPayPhoneText" class="text-xs text-slate-700 dark:text-slate-300 font-semibold mt-0.5">મોબાઇલ: 9819086110</p>
+            <p id="winnerPayName" class="text-xl font-black text-slate-900 dark:text-white">-</p>
+            <p id="winnerPayUpiText" class="text-xs text-blue-700 dark:text-blue-400 font-mono font-bold mt-0.5 break-all">UPI: -</p>
+            <p id="winnerPayPhoneText" class="text-xs text-slate-700 dark:text-slate-300 font-semibold mt-0.5">મોબાઇલ: -</p>
           </div>
           <span class="bg-emerald-100 text-emerald-800 text-sm font-black px-3 py-1 rounded-xl shadow-sm">
             ₹૧,૫૦૦
@@ -181,7 +181,7 @@
           </p>
           
           <div class="inline-block bg-white p-3 rounded-2xl shadow-md border-2 border-amber-300">
-            <img id="winnerQrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=chirag11137-1@okhdfcbank%26pn=Chirag%26am=1500%26cu=INR" alt="Winner QR Code" class="w-48 h-48 mx-auto object-contain">
+            <img id="winnerQrImage" src="" alt="Winner QR Code" class="w-48 h-48 mx-auto object-contain">
           </div>
 
           <div class="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-lg p-2 text-[11px] text-amber-900 dark:text-amber-200 text-left space-y-1">
@@ -216,7 +216,7 @@
       <div class="grid grid-cols-2 gap-2 text-center py-3 border-b border-white/20">
         <div class="bg-black/15 rounded-xl p-2.5">
           <p class="text-xs text-white/80">ડ્રો પરિણામ</p>
-          <p class="text-sm font-bold text-white mt-0.5">🏆 વિજેતા: ચિરાગ</p>
+          <p id="dashboardWinnerText" class="text-sm font-bold text-white mt-0.5">ડ્રો બાકી</p>
         </div>
         <div class="bg-black/15 rounded-xl p-2.5">
           <p class="text-xs text-white/80">ચુકવણી છેલ્લી મુદત</p>
@@ -466,11 +466,14 @@
     let deferredInstallPrompt = null;
     let archive2026Snapshot = null;
 
+    // જ્યાં સુધી ડ્રો ન થાય ત્યાં સુધી કોઈ વિજેતાનું નામ ન દેખાય
+    let isCurrentMonthDrawDone = false;
+
     let activeWinnerCardData = {
-      month: 7,
-      name: "ચિરાગ",
-      phone: "9819086110",
-      upi: "chirag11137-1@okhdfcbank",
+      month: null,
+      name: "",
+      phone: "",
+      upi: "",
       amount: 1500,
       drawnOnDay: 10,
       paymentDueDay: 15
@@ -522,6 +525,7 @@
       winner.wonMonth = monthNum;
       winner.wonLabel = MONTH_LABELS_2026_27[monthNum - 1] || `વીશી ${toGujaratiDigits(monthNum)}`;
       lastDrawnMemberId = winner.id;
+      isCurrentMonthDrawDone = true;
 
       activeWinnerCardData = {
         month: monthNum,
@@ -598,27 +602,6 @@
       return String(num).replace(/\d/g, d => guj[Number(d)]);
     }
 
-    function getNextDrawDateLabel(nowDate = new Date()) {
-      const day = nowDate.getDate();
-      let targetMonth = nowDate.getMonth();
-      let targetYear = nowDate.getFullYear();
-
-      if (day >= 16) {
-        targetMonth += 1;
-        if (targetMonth > 11) {
-          targetMonth = 0;
-          targetYear += 1;
-        }
-      }
-      const mName = GUJARATI_MONTHS[targetMonth] || "";
-      return `૧૦ ${mName} ${toGujaratiDigits(targetYear)}`;
-    }
-
-    function isPaymentWindowOpen(nowDate = new Date()) {
-      const dayOfMonth = nowDate.getDate();
-      return dayOfMonth >= 10 && dayOfMonth <= 15;
-    }
-
     function updateWinnerPaymentCardUI() {
       const titleEl = document.getElementById("winnerPayHeaderTitle");
       const soonBox = document.getElementById("winnerComingSoonBox");
@@ -628,25 +611,38 @@
       const upiEl = document.getElementById("winnerPayUpiText");
       const phoneEl = document.getElementById("winnerPayPhoneText");
       const qrImg = document.getElementById("winnerQrImage");
+      const dashWinnerText = document.getElementById("dashboardWinnerText");
 
       if (!soonBox || !detailsBox) return;
 
-      const now = new Date();
-      const isOpen = isPaymentWindowOpen(now);
+      const hasWinnerToShow = Boolean(
+        isCurrentMonthDrawDone &&
+        activeWinnerCardData &&
+        activeWinnerCardData.name &&
+        activeWinnerCardData.name.trim().length > 0
+      );
 
-      if (titleEl) {
-        titleEl.innerText = isOpen
-          ? `મહિનો ${toGujaratiDigits(activeWinnerCardData.month)} વિજેતાની ચુકવણી`
-          : `આગામી વિજેતાની ચુકવણી`;
-      }
-
-      if (!isOpen) {
+      if (!hasWinnerToShow) {
+        if (titleEl) {
+          titleEl.innerText = "વિજેતાની ચુકવણી";
+        }
         soonBox.classList.remove("hidden");
         detailsBox.classList.add("hidden");
         if (nextDrawTextEl) {
-          nextDrawTextEl.innerText = `આગામી ડ્રો તારીખ: ${getNextDrawDateLabel(now)}`;
+          nextDrawTextEl.innerText = "ડ્રો થયા પછી વિજેતાનું નામ અને QR દેખાશે";
+        }
+        if (dashWinnerText) {
+          dashWinnerText.innerText = "ડ્રો બાકી";
+        }
+        if (qrImg) {
+          qrImg.src = "";
         }
         return;
+      }
+
+      if (titleEl) {
+        const mStr = activeWinnerCardData.month ? `મહિનો ${toGujaratiDigits(activeWinnerCardData.month)} ` : "";
+        titleEl.innerText = `${mStr}વિજેતાની ચુકવણી`;
       }
 
       soonBox.classList.add("hidden");
@@ -655,6 +651,7 @@
       if (nameEl) nameEl.innerText = `🏆 ${activeWinnerCardData.name}`;
       if (upiEl) upiEl.innerText = `UPI: ${activeWinnerCardData.upi || ""}`;
       if (phoneEl) phoneEl.innerText = `મોબાઇલ: ${activeWinnerCardData.phone || ""}`;
+      if (dashWinnerText) dashWinnerText.innerText = `🏆 વિજેતા: ${activeWinnerCardData.name}`;
 
       if (qrImg) {
         const upiUri = `upi://pay?pa=${encodeURIComponent(activeWinnerCardData.upi || "")}&pn=${encodeURIComponent(activeWinnerCardData.name || "Winner")}&am=${activeWinnerCardData.amount || 1500}&cu=INR`;
@@ -663,12 +660,14 @@
     }
 
     function copyWinnerPhone() {
+      if (!isCurrentMonthDrawDone || !activeWinnerCardData.phone) return;
       const phone = activeWinnerCardData.phone || "";
       navigator.clipboard.writeText(phone);
       alert(`${activeWinnerCardData.name} નો નંબર કૉપી થઈ ગયો: ${phone}\nહવે Google Pay અથવા PhonePe માં નંબર નાખીને ચૂકવી શકો છો!`);
     }
 
     function copyWinnerUpi() {
+      if (!isCurrentMonthDrawDone || !activeWinnerCardData.upi) return;
       const upi = activeWinnerCardData.upi || "";
       navigator.clipboard.writeText(upi);
       alert(`${activeWinnerCardData.name} ની UPI ID કૉપી થઈ ગઈ!\nહવે GPay / PhonePe માં પેસ્ટ કરો!`);
@@ -834,6 +833,7 @@
         monthlyAmount,
         theme: currentTheme,
         archive2026: archive2026Snapshot,
+        isCurrentMonthDrawDone,
         activeWinnerCardData,
         members
       };
@@ -878,6 +878,9 @@
         }
         if (data.archive2026 && Array.isArray(data.archive2026.winners)) {
           archive2026Snapshot = data.archive2026;
+        }
+        if (typeof data.isCurrentMonthDrawDone === "boolean") {
+          isCurrentMonthDrawDone = data.isCurrentMonthDrawDone;
         }
         if (data.activeWinnerCardData && data.activeWinnerCardData.name) {
           activeWinnerCardData = data.activeWinnerCardData;
@@ -996,11 +999,12 @@
         }
       });
       if (activeWinnerCardData && activeWinnerCardData.month === 8) {
+        isCurrentMonthDrawDone = false;
         activeWinnerCardData = {
-          month: 7,
-          name: "ચિરાગ",
-          phone: "9819086110",
-          upi: "chirag11137-1@okhdfcbank",
+          month: null,
+          name: "",
+          phone: "",
+          upi: "",
           amount: monthlyAmount,
           drawnOnDay: 10,
           paymentDueDay: 15
@@ -1105,11 +1109,16 @@
         localPinUpdatedAt = savedPinTs;
       }
 
+      const savedDrawFlag = localStorage.getItem("sachodar_current_draw_done_v1");
+      if (savedDrawFlag !== null) {
+        isCurrentMonthDrawDone = savedDrawFlag === "true";
+      }
+
       const savedActiveWinner = localStorage.getItem("sachodar_active_winner_v1");
       if (savedActiveWinner) {
         try {
           const parsedWinner = JSON.parse(savedActiveWinner);
-          if (parsedWinner && parsedWinner.name) {
+          if (parsedWinner) {
             activeWinnerCardData = parsedWinner;
           }
         } catch (_) {}
@@ -1169,6 +1178,7 @@
       localStorage.setItem('sachodar_member_details_v1', JSON.stringify(detailsMap));
       localStorage.setItem('sachodar_winners_v1', JSON.stringify(winMap));
       localStorage.setItem('sachodar_theme', currentTheme);
+      localStorage.setItem('sachodar_current_draw_done_v1', String(isCurrentMonthDrawDone));
       localStorage.setItem('sachodar_active_winner_v1', JSON.stringify(activeWinnerCardData));
       localStorage.setItem('sachodar_admin_pin_v1', adminPin);
       localStorage.setItem('sachodar_admin_pin_updated_at_v1', String(localPinUpdatedAt));
@@ -1202,6 +1212,7 @@
             adminPin,
             adminPinUpdatedAt: localPinUpdatedAt,
             archive2026: archive2026Snapshot,
+            isCurrentMonthDrawDone,
             activeWinnerCardData,
             members: members.map(m => ({
               id: m.id,
@@ -1268,7 +1279,10 @@
         if (record.archive2026 && Array.isArray(record.archive2026.winners)) {
           archive2026Snapshot = record.archive2026;
         }
-        if (record.activeWinnerCardData && record.activeWinnerCardData.name) {
+        if (typeof record.isCurrentMonthDrawDone === "boolean") {
+          isCurrentMonthDrawDone = record.isCurrentMonthDrawDone;
+        }
+        if (record.activeWinnerCardData) {
           activeWinnerCardData = record.activeWinnerCardData;
         }
         clearAccidentalMonth8Winner();
@@ -1402,7 +1416,7 @@
         if (newPhone) m.phone = newPhone;
         if (newUpi) m.upi = newUpi;
 
-        if (activeWinnerCardData && activeWinnerCardData.name === m.name) {
+        if (isCurrentMonthDrawDone && activeWinnerCardData && activeWinnerCardData.name === m.name) {
           activeWinnerCardData.phone = m.phone;
           activeWinnerCardData.upi = m.upi;
           updateWinnerPaymentCardUI();
@@ -1447,13 +1461,18 @@
       members.forEach((m, idx) => {
         if (m.paid) {
           paidCount++;
+          const isCurrentWinner = Boolean(
+            isCurrentMonthDrawDone &&
+            activeWinnerCardData &&
+            activeWinnerCardData.name === m.name
+          );
           const paidDiv = document.createElement('div');
           paidDiv.className = "flex justify-between items-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs shadow-sm";
           paidDiv.innerHTML = `
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[11px]">${paidCount}</span>
               <div>
-                <p class="font-bold text-slate-900 dark:text-slate-100">${m.name} ${m.id === 3 ? '(વિજેતા)' : ''}</p>
+                <p class="font-bold text-slate-900 dark:text-slate-100">${m.name} ${isCurrentWinner ? '(વિજેતા)' : ''}</p>
                 <p class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">₹૧,૫૦૦ જમા થયેલ ✔</p>
               </div>
             </div>
@@ -1638,19 +1657,16 @@
       target.wonMonth = null;
       target.wonLabel = "";
       lastDrawnMemberId = null;
-
-      const prevWinner = [...members].filter(m => m.won).sort((a, b) => (b.wonMonth || 0) - (a.wonMonth || 0))[0];
-      if (prevWinner) {
-        activeWinnerCardData = {
-          month: prevWinner.wonMonth || 7,
-          name: prevWinner.name,
-          phone: prevWinner.phone,
-          upi: prevWinner.upi,
-          amount: monthlyAmount,
-          drawnOnDay: 10,
-          paymentDueDay: 15
-        };
-      }
+      isCurrentMonthDrawDone = false;
+      activeWinnerCardData = {
+        month: null,
+        name: "",
+        phone: "",
+        upi: "",
+        amount: monthlyAmount,
+        drawnOnDay: 10,
+        paymentDueDay: 15
+      };
 
       document.getElementById('winnerName').innerText = "ડ્રો માટે તૈયાર";
       document.getElementById('drawBtn').innerText = "ડ્રો શરૂ કરો";
