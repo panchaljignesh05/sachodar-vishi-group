@@ -226,10 +226,10 @@
 
       <div class="grid grid-cols-2 gap-2 text-center pt-3 text-xs">
         <div class="bg-black/20 rounded-xl p-2">
-          વિજેતાને જમા રકમ: <b class="text-green-300 font-bold block text-sm" id="collectedText">₹૧૦,૫૦૦</b>
+          વિજેતાને જમા રકમ: <b class="text-green-300 font-bold block text-sm" id="collectedText">₹૦</b>
         </div>
         <div class="bg-black/20 rounded-xl p-2">
-          બાકી રકમ: <b class="text-red-300 font-bold block text-sm" id="pendingText">₹૧૩,૫૦૦</b>
+          બાકી રકમ: <b class="text-red-300 font-bold block text-sm" id="pendingText">₹૨૪,૦૦૦</b>
         </div>
       </div>
     </div>
@@ -252,7 +252,7 @@
           </div>
         </div>
         <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-full shadow-sm" id="paidCountBadge">
-          ૭ સભ્ય પૂર્ણ
+          ૦ સભ્ય પૂર્ણ
         </span>
       </div>
 
@@ -454,6 +454,7 @@
 
     let adminPin = localStorage.getItem("sachodar_admin_pin_v1") || "1234";
     let localPinUpdatedAt = Number(localStorage.getItem("sachodar_admin_pin_updated_at_v1") || 0);
+    let localDrawStateUpdatedAt = Number(localStorage.getItem("sachodar_draw_state_updated_at_v1") || 0);
 
     let currentGmailUser = null;
     let firebaseAuthInstance = null;
@@ -513,7 +514,6 @@
       });
     }
 
-    // ડ્રો અથવા સીધી વીશી — બંનેમાં તરત જ વિજેતા બોક્સ (નામ, મોબાઈલ, UPI, QR) અપડેટ થાય
     function applyWinnerSelection(winner, monthNum) {
       members.forEach((item) => {
         if (item.id !== winner.id && item.wonMonth === monthNum) {
@@ -528,6 +528,7 @@
       winner.wonLabel = MONTH_LABELS_2026_27[monthNum - 1] || `વીશી ${toGujaratiDigits(monthNum)}`;
       lastDrawnMemberId = winner.id;
       isCurrentMonthDrawDone = true;
+      localDrawStateUpdatedAt = Date.now();
 
       activeWinnerCardData = {
         month: monthNum,
@@ -547,6 +548,7 @@
         btn.innerText = "ડ્રો પૂર્ણ થયો";
       }
       document.getElementById("undoDrawBtn").classList.remove("hidden");
+      saveAllLocalState();
       updateWinnerPaymentCardUI();
       refreshDirectWinnerDropdown();
       pushToCloud();
@@ -887,6 +889,7 @@
         if (data.activeWinnerCardData && data.activeWinnerCardData.name) {
           activeWinnerCardData = data.activeWinnerCardData;
         }
+        localDrawStateUpdatedAt = Date.now();
         applyTheme(currentTheme);
         updateWinnerPaymentCardUI();
         refreshDirectWinnerDropdown();
@@ -972,27 +975,30 @@
     if (!THEMES[currentTheme]) currentTheme = 'saffron';
 
     let defaultMembers = [
-      { id: 1, name: "હરેશભાઈ", phone: "9867255687", upi: "hareshpanchal43-3@okicici", paid: true, won: false, wonMonth: null, wonLabel: "" },
-      { id: 2, name: "પંકજભાઈ", phone: "9820506270", upi: "kp0994219@okicici", paid: true, won: false, wonMonth: null, wonLabel: "" },
-      { id: 3, name: "ચિરાગ", phone: "9819086110", upi: "chirag11137-1@okhdfcbank", paid: true, won: true, wonMonth: 7, wonLabel: "નવેમ્બર ૨૦૨૬ (વીશી ૭)" },
+      { id: 1, name: "હરેશભાઈ", phone: "9867255687", upi: "hareshpanchal43-3@okicici", paid: false, won: false, wonMonth: null, wonLabel: "" },
+      { id: 2, name: "પંકજભાઈ", phone: "9820506270", upi: "kp0994219@okicici", paid: false, won: false, wonMonth: null, wonLabel: "" },
+      { id: 3, name: "ચિરાગ", phone: "9819086110", upi: "chirag11137-1@okhdfcbank", paid: false, won: true, wonMonth: 7, wonLabel: "નવેમ્બર ૨૦૨૬ (વીશી ૭)" },
       { id: 4, name: "કરણ", phone: "7405746630", upi: "7405746630-2@ybl", paid: false, won: true, wonMonth: 4, wonLabel: "ઑગસ્ટ ૨૦૨૬ (વીશી ૪)" },
       { id: 5, name: "કરણ વિનોદભાઈ", phone: "7405746630", upi: "7405746630-2@ybl", paid: false, won: false, wonMonth: null, wonLabel: "" },
-      { id: 6, name: "સુરેશકાકા", phone: "6359230006", upi: "6359230006@pthdfc", paid: true, won: true, wonMonth: 5, wonLabel: "સપ્ટેમ્બર ૨૦૨૬ (વીશી ૫)" },
-      { id: 7, name: "દર્શનભાઈ", phone: "6359230006", upi: "6359230006@pthdfc", paid: true, won: false, wonMonth: null, wonLabel: "" },
+      { id: 6, name: "સુરેશકાકા", phone: "6359230006", upi: "6359230006@pthdfc", paid: false, won: true, wonMonth: 5, wonLabel: "સપ્ટેમ્બર ૨૦૨૬ (વીશી ૫)" },
+      { id: 7, name: "દર્શનભાઈ", phone: "6359230006", upi: "6359230006@pthdfc", paid: false, won: false, wonMonth: null, wonLabel: "" },
       { id: 8, name: "રાજુભાઈ", phone: "9408266159", upi: "mohitpanchal21.mp1@okhdfcbank", paid: false, won: false, wonMonth: null, wonLabel: "" },
       { id: 9, name: "કલ્પેશભાઈ", phone: "9924426511", upi: "panchalkalpesh955@okicici", paid: false, won: true, wonMonth: 3, wonLabel: "જુલાઈ ૨૦૨૬ (વીશી ૩)" },
       { id: 10, name: "પરેશભાઈ", phone: "9320817044", upi: "jpmachinery80@okicici", paid: false, won: true, wonMonth: 6, wonLabel: "ઑક્ટોબર ૨૦૨૬ (વીશી ૬)" },
       { id: 11, name: "જીગ્નેશભાઈ. એ.", phone: "9320817044", upi: "jpmachinery80@okicici", paid: false, won: false, wonMonth: null, wonLabel: "" },
       { id: 12, name: "દિપકભાઈ", phone: "9427351563", upi: "panchaldipak917@okaxis", paid: false, won: true, wonMonth: 1, wonLabel: "મે ૨૦૨૬ (વીશી ૧)" },
-      { id: 13, name: "કિરણભાઈ", phone: "8155985076", upi: "ashapanchal385@okaxis", paid: true, won: false, wonMonth: null, wonLabel: "" },
+      { id: 13, name: "કિરણભાઈ", phone: "8155985076", upi: "ashapanchal385@okaxis", paid: false, won: false, wonMonth: null, wonLabel: "" },
       { id: 14, name: "ભુપેશભાઇ", phone: "9824378168", upi: "9824378168@ptyes", paid: false, won: true, wonMonth: 2, wonLabel: "જૂન ૨૦૨૬ (વીશી ૨)" },
       { id: 15, name: "કેતનભાઈ", phone: "9924649432", upi: "ketanpanchal521@okaxis", paid: false, won: false, wonMonth: null, wonLabel: "" },
-      { id: 16, name: "જીગ્નેશભાઈ. પી.", phone: "9723000669", upi: "panchaljignesh05@oksbi", paid: true, won: false, wonMonth: null, wonLabel: "" }
+      { id: 16, name: "જીગ્નેશભાઈ. પી.", phone: "9723000669", upi: "panchaljignesh05@oksbi", paid: false, won: false, wonMonth: null, wonLabel: "" }
     ];
 
     let members = defaultMembers;
 
     function clearAccidentalMonth8Winner() {
+      if (isCurrentMonthDrawDone && activeWinnerCardData && activeWinnerCardData.name) {
+        return;
+      }
       members.forEach((m) => {
         if (m.wonMonth === 8) {
           m.won = false;
@@ -1000,18 +1006,6 @@
           m.wonLabel = "";
         }
       });
-      if (activeWinnerCardData && activeWinnerCardData.month === 8) {
-        isCurrentMonthDrawDone = false;
-        activeWinnerCardData = {
-          month: null,
-          name: "",
-          phone: "",
-          upi: "",
-          amount: monthlyAmount,
-          drawnOnDay: 10,
-          paymentDueDay: 15
-        };
-      }
     }
 
     function build2026SnapshotFromMembers() {
@@ -1111,6 +1105,11 @@
         localPinUpdatedAt = savedPinTs;
       }
 
+      const savedDrawTs = Number(localStorage.getItem("sachodar_draw_state_updated_at_v1") || 0);
+      if (savedDrawTs > localDrawStateUpdatedAt) {
+        localDrawStateUpdatedAt = savedDrawTs;
+      }
+
       const savedDrawFlag = localStorage.getItem("sachodar_current_draw_done_v1");
       if (savedDrawFlag !== null) {
         isCurrentMonthDrawDone = savedDrawFlag === "true";
@@ -1182,6 +1181,7 @@
       localStorage.setItem('sachodar_theme', currentTheme);
       localStorage.setItem('sachodar_current_draw_done_v1', String(isCurrentMonthDrawDone));
       localStorage.setItem('sachodar_active_winner_v1', JSON.stringify(activeWinnerCardData));
+      localStorage.setItem('sachodar_draw_state_updated_at_v1', String(localDrawStateUpdatedAt));
       localStorage.setItem('sachodar_admin_pin_v1', adminPin);
       localStorage.setItem('sachodar_admin_pin_updated_at_v1', String(localPinUpdatedAt));
       if (archive2026Snapshot) {
@@ -1210,6 +1210,7 @@
           },
           body: JSON.stringify({
             updatedAt: Date.now(),
+            drawStateUpdatedAt: localDrawStateUpdatedAt,
             theme: currentTheme,
             adminPin,
             adminPinUpdatedAt: localPinUpdatedAt,
@@ -1258,6 +1259,9 @@
         }
 
         isSyncingFromCloud = true;
+        const remoteDrawTs = Number(record.drawStateUpdatedAt || record.updatedAt || 0);
+        const shouldAcceptRemoteDrawState = remoteDrawTs >= localDrawStateUpdatedAt;
+
         record.members.forEach((remoteM) => {
           const localM = members.find(x => x.id === remoteM.id);
           if (localM) {
@@ -1265,9 +1269,11 @@
             if (remoteM.phone) localM.phone = remoteM.phone;
             if (remoteM.upi !== undefined) localM.upi = remoteM.upi;
             if (remoteM.paid !== undefined) localM.paid = !!remoteM.paid;
-            if (remoteM.won !== undefined) localM.won = !!remoteM.won;
-            if (remoteM.wonMonth !== undefined) localM.wonMonth = remoteM.wonMonth;
-            if (remoteM.wonLabel !== undefined) localM.wonLabel = remoteM.wonLabel;
+            if (shouldAcceptRemoteDrawState) {
+              if (remoteM.won !== undefined) localM.won = !!remoteM.won;
+              if (remoteM.wonMonth !== undefined) localM.wonMonth = remoteM.wonMonth;
+              if (remoteM.wonLabel !== undefined) localM.wonLabel = remoteM.wonLabel;
+            }
           }
         });
         if (record.theme && THEMES[record.theme]) {
@@ -1281,11 +1287,16 @@
         if (record.archive2026 && Array.isArray(record.archive2026.winners)) {
           archive2026Snapshot = record.archive2026;
         }
-        if (typeof record.isCurrentMonthDrawDone === "boolean") {
-          isCurrentMonthDrawDone = record.isCurrentMonthDrawDone;
-        }
-        if (record.activeWinnerCardData) {
-          activeWinnerCardData = record.activeWinnerCardData;
+        if (shouldAcceptRemoteDrawState) {
+          if (typeof record.isCurrentMonthDrawDone === "boolean") {
+            isCurrentMonthDrawDone = record.isCurrentMonthDrawDone;
+          }
+          if (record.activeWinnerCardData) {
+            activeWinnerCardData = record.activeWinnerCardData;
+          }
+          if (remoteDrawTs > localDrawStateUpdatedAt) {
+            localDrawStateUpdatedAt = remoteDrawTs;
+          }
         }
         clearAccidentalMonth8Winner();
         saveAllLocalState();
@@ -1540,9 +1551,14 @@
         paidContainer.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-2">હજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.</p>';
       }
 
+      const collectedAmount = isCurrentMonthDrawDone
+        ? Math.min(16 * monthlyAmount, paidCount * monthlyAmount)
+        : 0;
+      const pendingAmount = Math.max(0, (16 * monthlyAmount) - collectedAmount);
+
       document.getElementById('paidCountBadge').innerText = `${toGujaratiDigits(paidCount)} સભ્ય પૂર્ણ`;
-      document.getElementById('collectedText').innerText = `₹${(paidCount * monthlyAmount).toLocaleString()}`;
-      document.getElementById('pendingText').innerText = `₹${((16 - paidCount) * monthlyAmount).toLocaleString()}`;
+      document.getElementById('collectedText').innerText = `₹${collectedAmount.toLocaleString()}`;
+      document.getElementById('pendingText').innerText = `₹${pendingAmount.toLocaleString()}`;
 
       const wonCount = members.filter(m => m.won).length;
       const eligibleBadge = document.getElementById('eligibleCountBadge');
@@ -1660,6 +1676,7 @@
       target.wonLabel = "";
       lastDrawnMemberId = null;
       isCurrentMonthDrawDone = false;
+      localDrawStateUpdatedAt = Date.now();
       activeWinnerCardData = {
         month: null,
         name: "",
@@ -1673,6 +1690,7 @@
       document.getElementById('winnerName').innerText = "ડ્રો માટે તૈયાર";
       document.getElementById('drawBtn').innerText = "ડ્રો શરૂ કરો";
       document.getElementById('undoDrawBtn').classList.add('hidden');
+      saveAllLocalState();
       updateWinnerPaymentCardUI();
       refreshDirectWinnerDropdown();
       pushToCloud();
@@ -1691,7 +1709,6 @@
     renderHistory();
     renderArchive2026();
     pullFromCloud();
-    pushToCloud();
     setInterval(pullFromCloud, 30000);
     setInterval(updateWinnerPaymentCardUI, 60000);
   </script>
