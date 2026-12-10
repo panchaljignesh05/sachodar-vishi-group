@@ -149,15 +149,15 @@
         <span id="winnerPayHeaderTitle">વિજેતાની ચુકવણી</span>
       </div>
 
-      <!-- ડ્રો ન થાય ત્યાં સુધી રાહ જોવાનું બોક્સ -->
+      <!-- ડ્રો / સીધી વીશી ન થાય ત્યાં સુધી રાહ જોવાનું બોક્સ -->
       <div id="winnerComingSoonBox" class="bg-white/95 dark:bg-slate-900/95 dark:text-slate-100 backdrop-blur rounded-2xl p-5 shadow-sm text-center space-y-2.5">
         <p id="winnerWaitingHeading" class="text-lg font-black text-amber-600 dark:text-amber-400">ડ્રો બાકી છે</p>
         <div id="nextDrawDateBadge" class="inline-flex items-center gap-1.5 bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-300/70">
           <i class="fa-solid fa-calendar-days text-amber-600 dark:text-amber-300"></i>
-          <span id="nextDrawDateText">ડ્રો થયા પછી વિજેતાનું નામ અને QR દેખાશે</span>
+          <span id="nextDrawDateText">૧૦ તારીખ રાત્રે ૧૦ વાગ્યા પછી ડ્રો</span>
         </div>
         <p id="winnerWaitingSubtext" class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
-          નવો ડ્રો થાય ત્યારે જેનું નામ વિજેતામાં આવે તેની જ ચુકવણી અને QR વિગત અહીં દેખાશે.
+          ડ્રો અથવા સીધી વીશી થાય ત્યારે જેનું નામ વિજેતામાં આવે તેની જ ચુકવણી અને QR વિગત અહીં દેખાશે.
         </p>
       </div>
 
@@ -216,7 +216,7 @@
       <div class="grid grid-cols-2 gap-2 text-center py-3 border-b border-white/20">
         <div class="bg-black/15 rounded-xl p-2.5">
           <p class="text-xs text-white/80">ડ્રો પરિણામ</p>
-          <p id="dashboardWinnerText" class="text-sm font-bold text-white mt-0.5">ડ્રો બાકી</p>
+          <p id="dashboardWinnerText" class="text-sm font-bold text-white mt-0.5">૧૦ તારીખ રાત્રે ૧૦ વાગ્યા પછી</p>
         </div>
         <div class="bg-black/15 rounded-xl p-2.5">
           <p class="text-xs text-white/80">ચુકવણી છેલ્લી મુદત</p>
@@ -450,6 +450,8 @@
       "મે ૨૦૨૭ (વીશી ૧૩)", "જૂન ૨૦૨૭ (વીશી ૧૪)", "જુલાઈ ૨૦૨૭ (વીશી ૧૫)", "ઑગસ્ટ ૨૦૨૭ (વીશી ૧૬)"
     ];
 
+    const DRAW_SCHEDULE_NOTE = "૧૦ તારીખ રાત્રે ૧૦ વાગ્યા પછી ડ્રો";
+
     let adminPin = localStorage.getItem("sachodar_admin_pin_v1") || "1234";
     let localPinUpdatedAt = Number(localStorage.getItem("sachodar_admin_pin_updated_at_v1") || 0);
 
@@ -466,7 +468,6 @@
     let deferredInstallPrompt = null;
     let archive2026Snapshot = null;
 
-    // જ્યાં સુધી ડ્રો ન થાય ત્યાં સુધી કોઈ વિજેતાનું નામ ન દેખાય
     let isCurrentMonthDrawDone = false;
 
     let activeWinnerCardData = {
@@ -512,6 +513,7 @@
       });
     }
 
+    // ડ્રો અથવા સીધી વીશી — બંનેમાં તરત જ વિજેતા બોક્સ (નામ, મોબાઈલ, UPI, QR) અપડેટ થાય
     function applyWinnerSelection(winner, monthNum) {
       members.forEach((item) => {
         if (item.id !== winner.id && item.wonMonth === monthNum) {
@@ -629,10 +631,10 @@
         soonBox.classList.remove("hidden");
         detailsBox.classList.add("hidden");
         if (nextDrawTextEl) {
-          nextDrawTextEl.innerText = "ડ્રો થયા પછી વિજેતાનું નામ અને QR દેખાશે";
+          nextDrawTextEl.innerText = DRAW_SCHEDULE_NOTE;
         }
         if (dashWinnerText) {
-          dashWinnerText.innerText = "ડ્રો બાકી";
+          dashWinnerText.innerText = DRAW_SCHEDULE_NOTE;
         }
         if (qrImg) {
           qrImg.src = "";
