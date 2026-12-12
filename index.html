@@ -252,11 +252,11 @@
         <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp ગ્રુપમાં સ્ક્રીનશોટ મોકલો
       </a>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="sharePaidListWhatsApp()" class="bg-emerald-700 hover:bg-emerald-800 text-white p-3 rounded-xl shadow font-bold text-xs flex items-center justify-center gap-1.5 transition">
-          <i class="fa-solid fa-check-double text-emerald-200 text-sm"></i> ચુકવાઈ ગયેલાનું લિસ્ટ
+        <button type="button" onclick="shareFullSummaryWhatsApp()" class="bg-emerald-700 hover:bg-emerald-800 text-white p-3 rounded-xl shadow font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-check-double text-emerald-200 text-sm"></i> પૂરું લિસ્ટ મોકલો
         </button>
-        <button type="button" onclick="sharePendingListWhatsApp()" class="bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-amber-200 p-3 rounded-xl shadow font-bold text-xs flex items-center justify-center gap-1.5 transition border border-amber-400/30">
-          <i class="fa-solid fa-list-check text-amber-300 text-sm"></i> બાકી સભ્યોનું લિસ્ટ
+        <button type="button" onclick="shareFullSummaryWhatsApp()" class="bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-amber-200 p-3 rounded-xl shadow font-bold text-xs flex items-center justify-center gap-1.5 transition border border-amber-400/30">
+          <i class="fa-solid fa-list-check text-amber-300 text-sm"></i> જમા-બાકી લિસ્ટ
         </button>
       </div>
     </div>
@@ -580,50 +580,50 @@
       return block;
     }
 
-    function sharePaidListWhatsApp() {
+    function formatAlignedMemberLine(index, name) {
+      const cleanName = String(name || "").trim();
+      return `${toGujaratiDigits(index + 1)}. ${cleanName}  —  ₹૧,૫૦૦`;
+    }
+
+    function shareFullSummaryWhatsApp() {
       const paid = members.filter(m => m.paid);
+      const unpaid = members.filter(m => !m.paid);
       const mLabel = MONTH_LABELS_2026_27[(currentMonth || 8) - 1] || `વીશી ${toGujaratiDigits(currentMonth || 8)}`;
       const winnerBlock = getWinnerWhatsAppBlock();
+      const appUrl = location.href.split("#")[0];
 
-      if (!paid.length) {
-        const noPaidMsg = `*સાચોદર વિસી ગ્રુપ — ચુકવાઈ ગયેલ યાદી* 🙏\n🗓️ ${mLabel}\n${winnerBlock}\nહજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.\n\n💰 કુલ જમા રકમ: ₹૦`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(noPaidMsg)}`, "_blank");
-        return;
-      }
+      const paidLines = paid.length
+        ? paid.map((m, i) => formatAlignedMemberLine(i, m.name)).join("\n")
+        : "કોઈ નહીં";
 
-      const lines = paid.map((m, i) => `${toGujaratiDigits(i + 1)}. ${m.name} — ₹૧,૫૦૦`);
+      const unpaidLines = unpaid.length
+        ? unpaid.map((m, i) => formatAlignedMemberLine(i, m.name)).join("\n")
+        : "કોઈ નહીં";
+
       const totalCollected = paid.length * monthlyAmount;
+      const totalPending = unpaid.length * monthlyAmount;
+
       const msg =
-        `*સાચોદર વિસી ગ્રુપ — ચુકવાઈ ગયેલ યાદી* 🙏\n` +
+        `*સાચોદર વિસી ગ્રુપ — હિસાબ યાદી* 🙏\n` +
         `🗓️ ${mLabel}\n` +
         `${winnerBlock}\n` +
-        `${lines.join("\n")}\n\n` +
-        `💰 કુલ જમા રકમ: ₹${totalCollected.toLocaleString()}`;
+        `✅ જમા સભ્યો (${toGujaratiDigits(paid.length)}):\n` +
+        `${paidLines}\n\n` +
+        `⏳ બાકી સભ્યો (${toGujaratiDigits(unpaid.length)}):\n` +
+        `${unpaidLines}\n\n` +
+        `💰 કુલ જમા રકમ: ₹${totalCollected.toLocaleString()}\n` +
+        `💰 કુલ બાકી રકમ: ₹${totalPending.toLocaleString()}\n\n` +
+        `🔗 એપ લિંક: ${appUrl}`;
 
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
+    function sharePaidListWhatsApp() {
+      shareFullSummaryWhatsApp();
+    }
+
     function sharePendingListWhatsApp() {
-      const unpaid = members.filter(m => !m.paid);
-      const mLabel = MONTH_LABELS_2026_27[(currentMonth || 8) - 1] || `વીશી ${toGujaratiDigits(currentMonth || 8)}`;
-      const winnerBlock = getWinnerWhatsAppBlock();
-
-      if (!unpaid.length) {
-        const allPaidMsg = `*સાચોદર વિસી ગ્રુપ — બાકી યાદી* 🙏\n🗓️ ${mLabel}\n${winnerBlock}\nબધા સભ્યોની ચુકવણી પૂર્ણ થઈ ગઈ છે!\n\n💰 કુલ બાકી રકમ: ₹૦`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(allPaidMsg)}`, "_blank");
-        return;
-      }
-
-      const lines = unpaid.map((m, i) => `${toGujaratiDigits(i + 1)}. ${m.name} — ₹૧,૫૦૦`);
-      const totalPending = unpaid.length * monthlyAmount;
-      const msg =
-        `*સાચોદર વિસી ગ્રુપ — બાકી યાદી* 🙏\n` +
-        `🗓️ ${mLabel}\n` +
-        `${winnerBlock}\n` +
-        `${lines.join("\n")}\n\n` +
-        `💰 કુલ બાકી રકમ: ₹${totalPending.toLocaleString()}`;
-
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      shareFullSummaryWhatsApp();
     }
 
     function saveCurrentMonthPaymentArchive() {
