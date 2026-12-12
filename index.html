@@ -38,8 +38,8 @@
       top: 50px;
       right: 10px;
       width: max-content;
-      min-width: 132px;
-      max-width: 148px;
+      min-width: 145px;
+      max-width: 175px;
       z-index: 60;
       display: none;
       flex-direction: column;
@@ -117,6 +117,7 @@
         <i id="refreshSyncIcon" class="fa-solid fa-rotate text-[9px]"></i> રિફ્રેશ
       </button>
       <span id="adminBadge" class="hidden text-[10px] bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-full shadow">એડમિન મોડ</span>
+      <span id="winnerAutoBadge" class="hidden text-[10px] bg-amber-400 text-slate-950 font-black px-2.5 py-1 rounded-full shadow">🏆 વિજેતા અપડેટ સક્રિય (૧૦–૧૬ તારીખ)</span>
     </div>
     
     <div id="headerMoreWrap" class="absolute right-3 top-4 flex items-center gap-1.5">
@@ -140,6 +141,12 @@
       <button onclick="openSettingsModal()" class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow flex items-center gap-1">
         <i class="fa-solid fa-gear"></i> સેટિંગ્સ &amp; UPI
       </button>
+    </div>
+
+    <!-- વિજેતા ઓટો-સક્રિય બેનર (૧૦ થી ૧૬ તારીખ દરમિયાન) -->
+    <div id="winnerAutoBanner" class="hidden bg-amber-400 text-slate-950 rounded-2xl p-3 shadow-md flex items-center gap-2">
+      <i class="fa-solid fa-crown text-base shrink-0"></i>
+      <span id="winnerAutoBannerText" class="text-xs font-black">વિજેતા માટે ૧૦ થી ૧૬ તારીખ સુધી પેમેન્ટ અપડેટ ખુલ્લું છે</span>
     </div>
 
     <!-- 🌟 વિજેતાને પેમેન્ટ કાર્ડ (QR કોડ સાથે) -->
@@ -302,12 +309,12 @@
 
     <!-- 👥 ૧૬ સભ્યોની યાદી & ચુકવણી ખાતાવહી -->
     <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700 transition-colors duration-300">
-      <div class="flex justify-between items-center mb-2.5">
+      <div class="flex justify-between items-center mb-2.5 gap-2">
         <div>
           <h3 class="font-bold text-slate-800 dark:text-slate-100 text-sm">૧૬ સભ્યોની યાદી &amp; સંપર્ક</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">ટેપ કરીને પેમેન્ટ અપડેટ કરો</p>
+          <p id="memberActionHint" class="text-[11px] text-slate-500 dark:text-slate-400">ટેપ કરીને પેમેન્ટ અપડેટ કરો</p>
         </div>
-        <span class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg" id="adminNotice">જોવાની પરવાનગી</span>
+        <span class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg whitespace-nowrap" id="adminNotice">જોવાની પરવાનગી</span>
       </div>
 
       <!-- શોધ અને ફિલ્ટર -->
@@ -486,6 +493,57 @@
       deferredInstallPrompt = e;
     });
 
+    // દર મહિનાની ૧૦ થી ૧૬ તારીખ સુધી જ વિજેતાને ક્લિક કરવાની છૂટ (PIN કે નામ વગર ઓટોમેટિક)
+    function isWithinWinnerPaymentWindow() {
+      const todayDay = new Date().getDate();
+      return todayDay >= 10 && todayDay <= 16;
+    }
+
+    function getActiveWinnerMember() {
+      if (isCurrentMonthDrawDone && activeWinnerCardData && activeWinnerCardData.name) {
+        const matched = members.find(m => m.name === activeWinnerCardData.name);
+        if (matched) return matched;
+      }
+      return members.find(m => m.wonMonth === currentMonth) || null;
+    }
+
+    function isAutoWinnerPaymentActive() {
+      const winnerObj = getActiveWinnerMember();
+      return Boolean(isCurrentMonthDrawDone && winnerObj && isWithinWinnerPaymentWindow());
+    }
+
+    function syncRoleUI() {
+      const winnerObj = getActiveWinnerMember();
+      const autoActive = !isAdmin && isAutoWinnerPaymentActive();
+
+      document.getElementById('adminText').innerText = isAdmin ? 'એડમિન મોડ' : 'લૉગિન';
+      document.getElementById('menuLoginLabel').innerText = isAdmin ? 'લૉગઆઉટ' : 'લૉગિન / એડમિન';
+
+      document.getElementById('adminPanelBanner').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminBadge').classList.toggle('hidden', !isAdmin);
+
+      document.getElementById('winnerAutoBanner').classList.toggle('hidden', !autoActive);
+      document.getElementById('winnerAutoBadge').classList.toggle('hidden', !autoActive);
+      if (autoActive && winnerObj) {
+        document.getElementById('winnerAutoBannerText').innerText =
+          `🏆 ${winnerObj.name} ના નામે અપડેટ છે: ૧૦ થી ૧૬ તારીખ સુધી પેમેન્ટ બટન સક્રિય`;
+      }
+
+      if (isAdmin) {
+        document.getElementById('adminNotice').innerText = 'ફેરફાર સક્રિય';
+        document.getElementById('memberActionHint').innerText = 'ટેપ કરીને પેમેન્ટ અપડેટ કરો';
+      } else if (autoActive && winnerObj) {
+        document.getElementById('adminNotice').innerText = `વિજેતા: ${winnerObj.name}`;
+        document.getElementById('memberActionHint').innerText = '૧૦ થી ૧૬ તારીખ સુધી જેના પૈસા જમા થાય તેના પર ક્લિક કરો';
+      } else {
+        document.getElementById('adminNotice').innerText = 'જોવાની પરવાનગી';
+        document.getElementById('memberActionHint').innerText = '૧૦ થી ૧૬ તારીખ સુધી વિજેતા પેમેન્ટ અપડેટ કરી શકે છે';
+      }
+
+      document.getElementById('adminDrawCallBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('undoDrawBtn').classList.toggle('hidden', !(isAdmin && lastDrawnMemberId));
+    }
+
     function getShortMonthLabel(monthNum) {
       const fullLabel = MONTH_LABELS_2026_27[monthNum - 1] || `વીશી ${toGujaratiDigits(monthNum)}`;
       return fullLabel.replace(/\s*\(વીશી.*?\)\s*$/, "");
@@ -561,8 +619,8 @@
         btn.disabled = false;
         btn.innerText = "ડ્રો પૂર્ણ થયો";
       }
-      document.getElementById("undoDrawBtn").classList.remove("hidden");
       saveAllLocalState();
+      syncRoleUI();
       renderCurrentMonthHeader();
       updateWinnerPaymentCardUI();
       refreshDirectWinnerDropdown();
@@ -827,15 +885,7 @@
           return;
         }
         isAdmin = true;
-        document.getElementById('adminText').innerText = 'એડમિન મોડ';
-        document.getElementById('menuLoginLabel').innerText = 'લૉગઆઉટ';
-        document.getElementById('adminNotice').innerText = 'ફેરફાર સક્રિય';
-        document.getElementById('adminPanelBanner').classList.remove('hidden');
-        document.getElementById('adminBadge').classList.remove('hidden');
-        document.getElementById('adminDrawCallBtn').classList.remove('hidden');
-        if (lastDrawnMemberId) {
-          document.getElementById('undoDrawBtn').classList.remove('hidden');
-        }
+        syncRoleUI();
         refreshDirectWinnerDropdown();
         renderMembers();
         renderArchive2026();
@@ -910,6 +960,7 @@
         }
         localDrawStateUpdatedAt = Date.now();
         applyTheme(currentTheme);
+        syncRoleUI();
         renderCurrentMonthHeader();
         updateWinnerPaymentCardUI();
         refreshDirectWinnerDropdown();
@@ -1335,6 +1386,7 @@
         clearAccidentalMonth8Winner();
         saveAllLocalState();
         applyTheme(currentTheme);
+        syncRoleUI();
         renderCurrentMonthHeader();
         updateWinnerPaymentCardUI();
         refreshDirectWinnerDropdown();
@@ -1497,6 +1549,7 @@
     }
 
     function renderMembers() {
+      syncRoleUI();
       const container = document.getElementById('membersList');
       const paidContainer = document.getElementById('paidMembersListContainer');
       const searchInput = document.getElementById('memberSearchInput');
@@ -1525,7 +1578,7 @@
                 <p class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">₹૧,૫૦૦ જમા થયેલ ✔</p>
               </div>
             </div>
-            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-300">પૂર્ણ</span>
+            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-300 whitespace-nowrap">પૂર્ણ</span>
           `;
           paidContainer.appendChild(paidDiv);
         }
@@ -1548,14 +1601,16 @@
           ? `<a href="${buildReminderUrl(m)}" target="_blank" title="રિમાઈન્ડર મોકલો" class="text-amber-600 hover:text-amber-700 dark:text-amber-400"><i class="fa-solid fa-bell text-xs"></i></a>`
           : "";
 
+        const canTogglePay = isAdmin || isAutoWinnerPaymentActive();
+
         div.innerHTML = `
-          <div class="flex justify-between items-center">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full ${m.won ? 'bg-amber-100 text-amber-800' : 'bg-orange-100 text-orange-600'} font-bold flex items-center justify-center text-xs shadow-sm">${m.id}</span>
-              <div>
-                <p class="font-bold text-slate-900 dark:text-slate-100 text-sm flex items-center gap-1.5">
-                  ${m.name}
-                  ${m.won ? `<span class="bg-amber-100 text-amber-800 text-[10px] px-1.5 py-0.2 rounded font-medium">🏆 ${m.wonLabel}</span>` : ''}
+          <div class="flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-full shrink-0 ${m.won ? 'bg-amber-100 text-amber-800' : 'bg-orange-100 text-orange-600'} font-bold flex items-center justify-center text-xs shadow-sm">${m.id}</span>
+              <div class="min-w-0">
+                <p class="font-bold text-slate-900 dark:text-slate-100 text-sm flex flex-wrap items-center gap-1.5">
+                  <span>${m.name}</span>
+                  ${m.won ? `<span class="bg-amber-100 text-amber-800 text-[10px] px-1.5 py-0.5 rounded font-medium">🏆 ${m.wonLabel}</span>` : ''}
                 </p>
                 <div class="flex items-center gap-2.5 mt-0.5">
                   <a href="tel:${m.phone}" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1">
@@ -1568,10 +1623,10 @@
                 </div>
               </div>
             </div>
-            <div>
-              ${isAdmin ? 
-                `<button onclick="togglePayment(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm ${m.paid ? 'bg-green-600 text-white' : 'bg-red-500 text-white'}">${m.paid ? 'ચુકવાઈ ગઈ' : 'બાકી છે'}</button>` :
-                `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold ${m.paid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${m.paid ? 'ચુકવણી પૂર્ણ' : 'બાકી'}</span>`
+            <div class="shrink-0">
+              ${canTogglePay ? 
+                `<button onclick="togglePayment(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm whitespace-nowrap ${m.paid ? 'bg-green-600 text-white' : 'bg-red-500 text-white'}">${m.paid ? 'ચુકવાઈ ગઈ' : 'બાકી છે'}</button>` :
+                `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold whitespace-nowrap inline-block ${m.paid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${m.paid ? 'ચુકવણી પૂર્ણ' : 'બાકી'}</span>`
               }
             </div>
           </div>
@@ -1632,7 +1687,9 @@
     }
 
     function togglePayment(idx) {
-      if (!isAdmin) return;
+      if (!isAdmin && !isAutoWinnerPaymentActive()) {
+        return;
+      }
       members[idx].paid = !members[idx].paid;
       pushToCloud();
       renderMembers();
@@ -1641,26 +1698,12 @@
     function toggleAdmin() {
       if (isAdmin) {
         isAdmin = false;
-        document.getElementById('adminText').innerText = 'લૉગિન';
-        document.getElementById('menuLoginLabel').innerText = 'લૉગિન / એડમિન';
-        document.getElementById('adminNotice').innerText = 'જોવાની પરવાનગી';
-        document.getElementById('adminPanelBanner').classList.add('hidden');
-        document.getElementById('adminBadge').classList.add('hidden');
-        document.getElementById('adminDrawCallBtn').classList.add('hidden');
-        document.getElementById('undoDrawBtn').classList.add('hidden');
+        syncRoleUI();
       } else {
         const pin = prompt("એડમિન PIN દાખલ કરો:");
         if (pin === adminPin) {
           isAdmin = true;
-          document.getElementById('adminText').innerText = 'એડમિન મોડ';
-          document.getElementById('menuLoginLabel').innerText = 'લૉગઆઉટ';
-          document.getElementById('adminNotice').innerText = 'ફેરફાર સક્રિય';
-          document.getElementById('adminPanelBanner').classList.remove('hidden');
-          document.getElementById('adminBadge').classList.remove('hidden');
-          document.getElementById('adminDrawCallBtn').classList.remove('hidden');
-          if (lastDrawnMemberId) {
-            document.getElementById('undoDrawBtn').classList.remove('hidden');
-          }
+          syncRoleUI();
           alert("એડમિન લૉગિન સફળ!");
         } else {
           alert("ખોટો PIN! ફરી પ્રયત્ન કરો.");
@@ -1729,8 +1772,8 @@
 
       document.getElementById('winnerName').innerText = "ડ્રો માટે તૈયાર";
       document.getElementById('drawBtn').innerText = "ડ્રો શરૂ કરો";
-      document.getElementById('undoDrawBtn').classList.add('hidden');
       saveAllLocalState();
+      syncRoleUI();
       renderCurrentMonthHeader();
       updateWinnerPaymentCardUI();
       refreshDirectWinnerDropdown();
@@ -1744,6 +1787,7 @@
     clearAccidentalMonth8Winner();
     saveAllLocalState();
     applyTheme(currentTheme);
+    syncRoleUI();
     renderCurrentMonthHeader();
     updateWinnerPaymentCardUI();
     refreshDirectWinnerDropdown();
@@ -1752,7 +1796,11 @@
     renderArchive2026();
     pullFromCloud();
     setInterval(pullFromCloud, 30000);
-    setInterval(updateWinnerPaymentCardUI, 60000);
+    setInterval(() => {
+      updateWinnerPaymentCardUI();
+      syncRoleUI();
+      renderMembers();
+    }, 60000);
   </script>
 
   <!-- Firebase Google Sign-In SDK -->
