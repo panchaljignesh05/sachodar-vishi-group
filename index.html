@@ -12,11 +12,11 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ea580c" id="metaThemeColor">
   
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
   </script>
-  <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; }
 
@@ -248,7 +248,7 @@
 
     <!-- 🟢 WhatsApp ગ્રુપ બટનો -->
     <div class="space-y-2">
-      <a href="[https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6](https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6)" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-xl shadow-md font-bold text-sm flex items-center justify-center gap-2 transition">
+      <a href="https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-xl shadow-md font-bold text-sm flex items-center justify-center gap-2 transition">
         <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp ગ્રુપમાં સ્ક્રીનશોટ મોકલો
       </a>
       <div class="grid grid-cols-2 gap-2">
@@ -313,7 +313,7 @@
         </div>
       </div>
 
-      <a id="adminDrawCallBtn" href="[https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6](https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6)" target="_blank" onclick="alert('WhatsApp ગ્રુપ ખુલ્યા પછી ઉપરના Call બટનથી ગ્રુપ કૉલ શરૂ કરો.');" class="hidden w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs shadow flex items-center justify-center gap-1.5 transition">
+      <a id="adminDrawCallBtn" href="https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6" target="_blank" onclick="alert('WhatsApp ગ્રુપ ખુલ્યા પછી ઉપરના Call બટનથી ગ્રુપ કૉલ શરૂ કરો.');" class="hidden w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs shadow flex items-center justify-center gap-1.5 transition">
         <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp ગ્રુપ કૉલ (ડ્રો માટે)
       </a>
       <button type="button" onclick="undoLastDraw()" id="undoDrawBtn" class="hidden w-full mt-2 bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 font-bold py-2 rounded-xl text-xs transition">
@@ -580,60 +580,9 @@
       return block;
     }
 
-    // દરેક ગુજરાતી અક્ષર અને માત્રાની વાસ્તવિક વિઝ્યુઅલ પહોળાઈ ગણીને બરાબર જગ્યા ગોઠવે છે
-    function getVisualCols(str) {
-      let cols = 0;
-      for (const ch of String(str)) {
-        const cp = ch.codePointAt(0);
-        // Zero-width / combining marks (વિરામ, અનુસ્વાર, વિસર્ગ, માત્રાઓ જે અક્ષરની ઉપર/નીચે લાગે છે)
-        if (
-          cp === 0x0A81 || cp === 0x0A82 || cp === 0x0ABC || cp === 0x0ACD ||
-          cp === 0x0AC1 || cp === 0x0AC2 || cp === 0x0AC3 || cp === 0x0AC4 ||
-          cp === 0x0AC5 || cp === 0x0AC7 || cp === 0x0AC8 || cp === 0x200C || cp === 0x200D
-        ) {
-          cols += 0;
-        }
-        // કાનો / હ્રસ્વ-દીર્ઘ ઈ / ઓ / ઔ ની બાજુની ઊભી રેખા
-        else if (
-          cp === 0x0A83 || cp === 0x0ABE || cp === 0x0ABF || cp === 0x0AC0 ||
-          cp === 0x0AC9 || cp === 0x0ACB || cp === 0x0ACC
-        ) {
-          cols += 0.5;
-        }
-        // Gujarati consonants, independent vowels, digits
-        else if (cp >= 0x0A80 && cp <= 0x0AFF) {
-          cols += 1.4;
-        }
-        // Space, dot, ASCII characters
-        else {
-          cols += 1;
-        }
-      }
-      return cols;
-    }
-
-    function formatMonoMemberLines(list) {
-      if (!list.length) return "કોઈ નહીં";
-      const rows = list.map((m, i) => {
-        const numPart = `${toGujaratiDigits(i + 1)}.`.padEnd(4, " ");
-        const prefix = `${numPart}${String(m.name || "").trim()}`;
-        return {
-          prefix,
-          visualW: getVisualCols(prefix),
-          amt: "₹૧,૫૦૦"
-        };
-      });
-      const targetCol = Math.ceil(Math.max(...rows.map(r => r.visualW))) + 3;
-      return rows
-        .map(r => {
-          const padCount = Math.max(2, Math.round(targetCol - r.visualW));
-          return `${r.prefix}${" ".repeat(padCount)}${r.amt}`;
-        })
-        .join("\n");
-    }
-
-    function wrapMonoBlock(text) {
-      return `\`\`\`\n${text}\n\`\`\``;
+    function formatAlignedMemberLine(index, name) {
+      const cleanName = String(name || "").trim();
+      return `${toGujaratiDigits(index + 1)}. ${cleanName}  —  ₹૧,૫૦૦`;
     }
 
     function shareFullSummaryWhatsApp() {
@@ -643,25 +592,30 @@
       const winnerBlock = getWinnerWhatsAppBlock();
       const appUrl = location.href.split("#")[0];
 
-      const paidBlock = wrapMonoBlock(formatMonoMemberLines(paid));
-      const unpaidBlock = wrapMonoBlock(formatMonoMemberLines(unpaid));
+      const paidLines = paid.length
+        ? paid.map((m, i) => formatAlignedMemberLine(i, m.name)).join("\n")
+        : "કોઈ નહીં";
 
-      const totalCollectedGuj = toGujaratiDigits((paid.length * monthlyAmount).toLocaleString("en-IN"));
-      const totalPendingGuj = toGujaratiDigits((unpaid.length * monthlyAmount).toLocaleString("en-IN"));
+      const unpaidLines = unpaid.length
+        ? unpaid.map((m, i) => formatAlignedMemberLine(i, m.name)).join("\n")
+        : "કોઈ નહીં";
+
+      const totalCollected = paid.length * monthlyAmount;
+      const totalPending = unpaid.length * monthlyAmount;
 
       const msg =
         `*સાચોદર વિસી ગ્રુપ — હિસાબ યાદી* 🙏\n` +
         `🗓️ ${mLabel}\n` +
         `${winnerBlock}\n` +
         `✅ જમા સભ્યો (${toGujaratiDigits(paid.length)}):\n` +
-        `${paidBlock}\n\n` +
+        `${paidLines}\n\n` +
         `⏳ બાકી સભ્યો (${toGujaratiDigits(unpaid.length)}):\n` +
-        `${unpaidBlock}\n\n` +
-        `🟢 કુલ જમા રકમ: ₹${totalCollectedGuj}\n` +
-        `🔴 કુલ બાકી રકમ: ₹${totalPendingGuj}\n\n` +
+        `${unpaidLines}\n\n` +
+        `💰 કુલ જમા રકમ: ₹${totalCollected.toLocaleString()}\n` +
+        `💰 કુલ બાકી રકમ: ₹${totalPending.toLocaleString()}\n\n` +
         `🔗 એપ લિંક: ${appUrl}`;
 
-      window.open(`[https://wa.me/?text=$](https://wa.me/?text=$){encodeURIComponent(msg)}`, "_blank");
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function sharePaidListWhatsApp() {
@@ -894,7 +848,7 @@
 
       if (qrImg) {
         const qrPayload = `UPI: ${activeWinnerCardData.upi || ""} | Name: ${activeWinnerCardData.name || ""} | Amount: ${activeWinnerCardData.amount || 1500}`;
-        qrImg.src = `[https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=$](https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=$){encodeURIComponent(qrPayload)}`;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrPayload)}`;
       }
     }
 
@@ -1035,7 +989,7 @@
           return;
         }
       } catch (_) {}
-      window.open(`[https://wa.me/?text=$](https://wa.me/?text=$){encodeURIComponent(`${shareText}\n${shareUrl}`)}`, "_blank");
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`, "_blank");
     }
 
     function handleMenuSettings() {
@@ -1482,7 +1436,7 @@
       saveAllLocalState();
       if (!isCloudConfigured() || isSyncingFromCloud) return;
       try {
-        const res = await fetch(`[https://api.jsonbin.io/v3/b/$](https://api.jsonbin.io/v3/b/$){CLOUD_CONFIG.binId}`, {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${CLOUD_CONFIG.binId}`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
@@ -1526,7 +1480,7 @@
       const icon = document.getElementById("refreshSyncIcon");
       if (showSpin && icon) icon.classList.add("fa-spin");
       try {
-        const res = await fetch(`[https://api.jsonbin.io/v3/b/$](https://api.jsonbin.io/v3/b/$){CLOUD_CONFIG.binId}/latest`, {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${CLOUD_CONFIG.binId}/latest`, {
           headers: { "X-Master-Key": CLOUD_CONFIG.accessKey }
         });
         if (!res.ok) {
@@ -1749,7 +1703,7 @@
     function buildReminderUrl(member) {
       const mNum = toGujaratiDigits(currentMonth || 8);
       const msg = `નમસ્તે ${member.name}, સાચોદર વિસી ગ્રુપ (મહિનો ${mNum}) ની ₹૧,૫૦૦ ની રકમ બાકી છે. કૃપા કરીને સમયસર ચુકવણી કરી સ્ક્રીનશોટ ગ્રુપમાં મોકલશો.`;
-      return `[https://wa.me/91$](https://wa.me/91$){member.phone}?text=${encodeURIComponent(msg)}`;
+      return `https://wa.me/91${member.phone}?text=${encodeURIComponent(msg)}`;
     }
 
     function renderMembers() {
@@ -1820,7 +1774,7 @@
                   <a href="tel:${m.phone}" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1 text-[11px]">
                     <i class="fa-solid fa-phone text-[10px]"></i> ${m.phone}
                   </a>
-                  <a href="[https://wa.me/91$](https://wa.me/91$){m.phone}" target="_blank" class="text-green-600 hover:text-green-700">
+                  <a href="https://wa.me/91${m.phone}" target="_blank" class="text-green-600 hover:text-green-700">
                     <i class="fa-brands fa-whatsapp text-xs"></i>
                   </a>
                   ${reminderBtn}
@@ -2009,7 +1963,7 @@
 
   <!-- Firebase Google Sign-In SDK -->
   <script type="module">
-    import { initializeApp } from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js)";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -2017,7 +1971,7 @@
       signInWithRedirect,
       onAuthStateChanged,
       signOut
-    } from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js)";
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     window._fbSignInWithPopup = signInWithPopup;
     window._fbSignInWithRedirect = signInWithRedirect;
