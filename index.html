@@ -573,18 +573,17 @@
       const winnerLine = winnerObj ? `🏆 વિજેતા: ${winnerObj.name}\n` : "";
 
       if (!paid.length) {
-        const noPaidMsg = `*સાચોદર વિસી ગ્રુપ* 🙏\n${mLabel}\n${winnerLine}હજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.`;
+        const noPaidMsg = `*સાચોદર વિસી ગ્રુપ — ચુકવાઈ ગયેલ યાદી* 🙏\n📅 ${mLabel}\n${winnerLine}\nહજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.\n\n💰 કુલ જમા રકમ: ₹૦`;
         window.open(`https://wa.me/?text=${encodeURIComponent(noPaidMsg)}`, "_blank");
         return;
       }
 
-      const lines = paid.map((m, i) => `${toGujaratiDigits(i + 1)}. ${m.name} - ₹૧,૫૦૦ ✔`);
+      const lines = paid.map((m, i) => `${toGujaratiDigits(i + 1)}. ${m.name} — ₹૧,૫૦૦`);
       const totalCollected = paid.length * monthlyAmount;
       const msg =
         `*સાચોદર વિસી ગ્રુપ — ચુકવાઈ ગયેલ યાદી* 🙏\n` +
         `📅 ${mLabel}\n` +
-        `${winnerLine}` +
-        `✅ જમા થયેલ સભ્યો (${toGujaratiDigits(paid.length)} / ૧૬):\n` +
+        `${winnerLine}\n` +
         `${lines.join("\n")}\n\n` +
         `💰 કુલ જમા રકમ: ₹${totalCollected.toLocaleString()}`;
 
@@ -598,21 +597,19 @@
       const winnerLine = winnerObj ? `🏆 વિજેતા: ${winnerObj.name}\n` : "";
 
       if (!unpaid.length) {
-        const allPaidMsg = `*સાચોદર વિસી ગ્રુપ* 🙏\n${mLabel}\n${winnerLine}✅ બધા સભ્યોની ₹૧,૫૦૦ ની ચુકવણી પૂર્ણ થઈ ગઈ છે!`;
+        const allPaidMsg = `*સાચોદર વિસી ગ્રુપ — બાકી યાદી* 🙏\n📅 ${mLabel}\n${winnerLine}\nબધા સભ્યોની ચુકવણી પૂર્ણ થઈ ગઈ છે!\n\n💰 કુલ બાકી રકમ: ₹૦`;
         window.open(`https://wa.me/?text=${encodeURIComponent(allPaidMsg)}`, "_blank");
         return;
       }
 
-      const lines = unpaid.map((m, i) => `${toGujaratiDigits(i + 1)}. ${m.name} (${m.phone}) - ₹૧,૫૦૦`);
+      const lines = unpaid.map((m, i) => `${toGujaratiDigits(i + 1)}. ${m.name} — ₹૧,૫૦૦`);
       const totalPending = unpaid.length * monthlyAmount;
       const msg =
         `*સાચોદર વિસી ગ્રુપ — બાકી યાદી* 🙏\n` +
         `📅 ${mLabel}\n` +
-        `${winnerLine}` +
-        `⏳ બાકી સભ્યો (${toGujaratiDigits(unpaid.length)}):\n` +
+        `${winnerLine}\n` +
         `${lines.join("\n")}\n\n` +
-        `💰 કુલ બાકી રકમ: ₹${totalPending.toLocaleString()}\n` +
-        `કૃપા કરીને સમયસર ચુકવણી કરી સ્ક્રીનશોટ ગ્રુપમાં મોકલશો.`;
+        `💰 કુલ બાકી રકમ: ₹${totalPending.toLocaleString()}`;
 
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
