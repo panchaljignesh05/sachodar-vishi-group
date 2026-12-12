@@ -584,16 +584,16 @@
       const upiVal = (winnerObj && winnerObj.upi) || (activeWinnerCardData && activeWinnerCardData.upi) || "";
       const phoneVal = (winnerObj && winnerObj.phone) || (activeWinnerCardData && activeWinnerCardData.phone) || "";
 
-      let block = `🏆 વિજેતા: ${winnerName}\n`;
-      if (upiVal) block += `💳 UPI: ${upiVal}\n`;
-      if (phoneVal) block += `📞 મોબાઈલ: ${phoneVal}\n`;
+      let block = `🏆 *વિજેતા: ${winnerName}*\n`;
+      if (upiVal) block += `💳 *UPI: ${upiVal}*\n`;
+      if (phoneVal) block += `📞 *મોબાઈલ: ${phoneVal}*\n`;
       return block;
     }
 
     function buildCleanLine(index, name) {
       const numStr = toGujaratiDigits(index + 1) + ".";
       const cleanName = String(name || "").trim();
-      return `${numStr} ${cleanName} — ₹૧,૫૦૦`;
+      return `${numStr}  ₹૧,૫૦૦  —  ${cleanName}`;
     }
 
     function shareFullSummaryWhatsApp() {
@@ -605,26 +605,26 @@
 
       const paidLines = paid.length
         ? paid.map((m, i) => buildCleanLine(i, m.name)).join("\n")
-        : "કોઈ નહીં";
+        : "*કોઈ નહીં*";
 
       const unpaidLines = unpaid.length
         ? unpaid.map((m, i) => buildCleanLine(i, m.name)).join("\n")
-        : "કોઈ નહીં";
+        : "*કોઈ નહીં*";
 
       const totalCollectedGuj = toGujaratiDigits((paid.length * monthlyAmount).toLocaleString("en-IN"));
       const totalPendingGuj = toGujaratiDigits((unpaid.length * monthlyAmount).toLocaleString("en-IN"));
 
       const totalsBlock =
-        `🟢 કુલ જમા રકમ:  ₹${totalCollectedGuj}\n` +
-        `🔴 કુલ બાકી રકમ:  ₹${totalPendingGuj}`;
+        `🟢 *કુલ જમા:  ₹${totalCollectedGuj}*\n` +
+        `🔴 *કુલ બાકી:  ₹${totalPendingGuj}*`;
 
       const msg =
         `*સાચોદર વિસી ગ્રુપ — હિસાબ યાદી* 🙏\n` +
-        `🗓️ ${mLabel}\n` +
+        `🗓️ *${mLabel}*\n` +
         `${winnerBlock}\n` +
-        `✅ જમા સભ્યો (${toGujaratiDigits(paid.length)}):\n` +
+        `*✅ જમા સભ્યો (${toGujaratiDigits(paid.length)}):*\n` +
         `${paidLines}\n\n` +
-        `⏳ બાકી સભ્યો (${toGujaratiDigits(unpaid.length)}):\n` +
+        `*⏳ બાકી સભ્યો (${toGujaratiDigits(unpaid.length)}):*\n` +
         `${unpaidLines}\n\n` +
         `${totalsBlock}\n\n` +
         `🔗 એપ લિંક: ${appUrl}`;
