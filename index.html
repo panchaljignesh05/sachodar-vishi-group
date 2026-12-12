@@ -12,11 +12,11 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ea580c" id="metaThemeColor">
   
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
   </script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; }
     .hidden { display: none !important; }
@@ -258,7 +258,7 @@
 
     <!-- 🟢 WhatsApp ગ્રુપ બટનો -->
     <div class="space-y-2">
-      <a href="https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-xl shadow-md font-bold text-sm flex items-center justify-center gap-2 transition">
+      <a href="[https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6](https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6)" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-xl shadow-md font-bold text-sm flex items-center justify-center gap-2 transition">
         <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp ગ્રુપમાં સ્ક્રીનશોટ મોકલો
       </a>
       <div class="grid grid-cols-2 gap-2">
@@ -323,7 +323,7 @@
         </div>
       </div>
 
-      <a id="adminDrawCallBtn" href="https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6" target="_blank" onclick="alert('WhatsApp ગ્રુપ ખુલ્યા પછી ઉપરના Call બટનથી ગ્રુપ કૉલ શરૂ કરો.');" class="hidden w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs shadow flex items-center justify-center gap-1.5 transition">
+      <a id="adminDrawCallBtn" href="[https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6](https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6)" target="_blank" onclick="alert('WhatsApp ગ્રુપ ખુલ્યા પછી ઉપરના Call બટનથી ગ્રુપ કૉલ શરૂ કરો.');" class="hidden w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs shadow flex items-center justify-center gap-1.5 transition">
         <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp ગ્રુપ કૉલ (ડ્રો માટે)
       </a>
       <button type="button" onclick="undoLastDraw()" id="undoDrawBtn" class="hidden w-full mt-2 bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 font-bold py-2 rounded-xl text-xs transition">
@@ -590,10 +590,55 @@
       return block;
     }
 
-    function buildCleanLine(index, name) {
-      const numStr = toGujaratiDigits(index + 1) + ".";
-      const cleanName = String(name || "").trim();
-      return `${numStr} ${cleanName}  —  ₹૧,૫૦૦`;
+    function measureGujaratiWidth(str) {
+      let w = 0;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        // Zero-width combining marks (ઉપર-નીચે લાગતી માત્રાઓ અને હલંત)
+        if (
+          c === 2689 || c === 2690 || c === 2748 || c === 2765 ||
+          c === 2753 || c === 2754 || c === 2755 || c === 2756 ||
+          c === 2757 || c === 2759 || c === 2760 || c === 8204 || c === 8205
+        ) {
+          w += 0;
+        }
+        // કાનો અને હ્રસ્વ-દીર્ઘ ઈ / ઓ / ઔ ની બાજુની ઊભી રેખા
+        else if (
+          c === 2691 || c === 2750 || c === 2751 || c === 2752 ||
+          c === 2761 || c === 2763 || c === 2764
+        ) {
+          w += 0.5;
+        }
+        // ગુજરાતી મૂળાક્ષરો અને અંકો
+        else if (c >= 2688 && c <= 2815) {
+          w += 1.45;
+        }
+        // સાદી જગ્યા અને અંગ્રેજી અક્ષર/બિંદુ
+        else {
+          w += 1;
+        }
+      }
+      return w;
+    }
+
+    function formatMonoAlignedBlock(list) {
+      if (!list.length) return "કોઈ નહીં";
+      const rows = list.map((m, i) => {
+        const numCol = (toGujaratiDigits(i + 1) + ".").padEnd(4, " ");
+        const leftPart = numCol + String(m.name || "").trim();
+        return {
+          leftPart: leftPart,
+          width: measureGujaratiWidth(leftPart)
+        };
+      });
+      const maxW = Math.max.apply(null, rows.map(r => r.width));
+      const targetCol = Math.ceil(maxW) + 3;
+      const lines = rows.map(r => {
+        const spaces = Math.max(2, Math.round(targetCol - r.width));
+        return r.leftPart + " ".repeat(spaces) + "₹૧,૫૦૦";
+      });
+      return "```\n" + lines.join("\n") + "\n```";
     }
 
     function shareFullSummaryWhatsApp() {
@@ -603,13 +648,8 @@
       const winnerBlock = getWinnerWhatsAppBlock();
       const appUrl = location.href.split("#")[0];
 
-      const paidLines = paid.length
-        ? paid.map((m, i) => buildCleanLine(i, m.name)).join("\n")
-        : "કોઈ નહીં";
-
-      const unpaidLines = unpaid.length
-        ? unpaid.map((m, i) => buildCleanLine(i, m.name)).join("\n")
-        : "કોઈ નહીં";
+      const paidBlock = formatMonoAlignedBlock(paid);
+      const unpaidBlock = formatMonoAlignedBlock(unpaid);
 
       const totalCollectedGuj = toGujaratiDigits((paid.length * monthlyAmount).toLocaleString("en-IN"));
       const totalPendingGuj = toGujaratiDigits((unpaid.length * monthlyAmount).toLocaleString("en-IN"));
@@ -619,14 +659,14 @@
         `🗓️ ${mLabel}\n` +
         `${winnerBlock}\n` +
         `✅ જમા સભ્યો (${toGujaratiDigits(paid.length)}):\n` +
-        `${paidLines}\n\n` +
+        `${paidBlock}\n\n` +
         `⏳ બાકી સભ્યો (${toGujaratiDigits(unpaid.length)}):\n` +
-        `${unpaidLines}\n\n` +
+        `${unpaidBlock}\n\n` +
         `🟢 કુલ જમા રકમ: ₹${totalCollectedGuj}\n` +
         `🔴 કુલ બાકી રકમ: ₹${totalPendingGuj}\n\n` +
         `🔗 એપ લિંક: ${appUrl}`;
 
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      window.open(`[https://wa.me/?text=$](https://wa.me/?text=$){encodeURIComponent(msg)}`, "_blank");
     }
 
     function sharePaidListWhatsApp() {
@@ -859,7 +899,7 @@
 
       if (qrImg) {
         const qrPayload = `UPI: ${activeWinnerCardData.upi || ""} | Name: ${activeWinnerCardData.name || ""} | Amount: ${activeWinnerCardData.amount || 1500}`;
-        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrPayload)}`;
+        qrImg.src = `[https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=$](https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=$){encodeURIComponent(qrPayload)}`;
       }
     }
 
@@ -1000,7 +1040,7 @@
           return;
         }
       } catch (_) {}
-      window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`, "_blank");
+      window.open(`[https://wa.me/?text=$](https://wa.me/?text=$){encodeURIComponent(`${shareText}\n${shareUrl}`)}`, "_blank");
     }
 
     function handleMenuSettings() {
@@ -1447,7 +1487,7 @@
       saveAllLocalState();
       if (!isCloudConfigured() || isSyncingFromCloud) return;
       try {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${CLOUD_CONFIG.binId}`, {
+        const res = await fetch(`[https://api.jsonbin.io/v3/b/$](https://api.jsonbin.io/v3/b/$){CLOUD_CONFIG.binId}`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
@@ -1491,7 +1531,7 @@
       const icon = document.getElementById("refreshSyncIcon");
       if (showSpin && icon) icon.classList.add("fa-spin");
       try {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${CLOUD_CONFIG.binId}/latest`, {
+        const res = await fetch(`[https://api.jsonbin.io/v3/b/$](https://api.jsonbin.io/v3/b/$){CLOUD_CONFIG.binId}/latest`, {
           headers: { "X-Master-Key": CLOUD_CONFIG.accessKey }
         });
         if (!res.ok) {
@@ -1714,7 +1754,7 @@
     function buildReminderUrl(member) {
       const mNum = toGujaratiDigits(currentMonth || 8);
       const msg = `નમસ્તે ${member.name}, સાચોદર વિસી ગ્રુપ (મહિનો ${mNum}) ની ₹૧,૫૦૦ ની રકમ બાકી છે. કૃપા કરીને સમયસર ચુકવણી કરી સ્ક્રીનશોટ ગ્રુપમાં મોકલશો.`;
-      return `https://wa.me/91${member.phone}?text=${encodeURIComponent(msg)}`;
+      return `[https://wa.me/91$](https://wa.me/91$){member.phone}?text=${encodeURIComponent(msg)}`;
     }
 
     function renderMembers() {
@@ -1785,7 +1825,7 @@
                   <a href="tel:${m.phone}" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1 text-[11px]">
                     <i class="fa-solid fa-phone text-[10px]"></i> ${m.phone}
                   </a>
-                  <a href="https://wa.me/91${m.phone}" target="_blank" class="text-green-600 hover:text-green-700">
+                  <a href="[https://wa.me/91$](https://wa.me/91$){m.phone}" target="_blank" class="text-green-600 hover:text-green-700">
                     <i class="fa-brands fa-whatsapp text-xs"></i>
                   </a>
                   ${reminderBtn}
@@ -1974,7 +2014,7 @@
 
   <!-- Firebase Google Sign-In SDK -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { initializeApp } from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js)";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -1982,7 +2022,7 @@
       signInWithRedirect,
       onAuthStateChanged,
       signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    } from "[https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js)";
 
     window._fbSignInWithPopup = signInWithPopup;
     window._fbSignInWithRedirect = signInWithRedirect;
