@@ -566,14 +566,27 @@
       document.getElementById('undoDrawBtn').classList.toggle('hidden', !(isAdmin && lastDrawnMemberId));
     }
 
+    function getWinnerWhatsAppBlock() {
+      const winnerObj = getActiveWinnerMember();
+      const winnerName = (winnerObj && winnerObj.name) || (activeWinnerCardData && activeWinnerCardData.name) || "";
+      if (!winnerName) return "";
+
+      const upiVal = (winnerObj && winnerObj.upi) || (activeWinnerCardData && activeWinnerCardData.upi) || "";
+      const phoneVal = (winnerObj && winnerObj.phone) || (activeWinnerCardData && activeWinnerCardData.phone) || "";
+
+      let block = `🏆 વિજેતા: ${winnerName}\n`;
+      if (upiVal) block += `💳 UPI: ${upiVal}\n`;
+      if (phoneVal) block += `📞 મોબાઈલ: ${phoneVal}\n`;
+      return block;
+    }
+
     function sharePaidListWhatsApp() {
       const paid = members.filter(m => m.paid);
       const mLabel = MONTH_LABELS_2026_27[(currentMonth || 8) - 1] || `વીશી ${toGujaratiDigits(currentMonth || 8)}`;
-      const winnerObj = getActiveWinnerMember();
-      const winnerLine = winnerObj ? `🏆 વિજેતા: ${winnerObj.name}\n` : "";
+      const winnerBlock = getWinnerWhatsAppBlock();
 
       if (!paid.length) {
-        const noPaidMsg = `*સાચોદર વિસી ગ્રુપ — ચુકવાઈ ગયેલ યાદી* 🙏\n🗓️ ${mLabel}\n${winnerLine}\nહજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.\n\n💰 કુલ જમા રકમ: ₹૦`;
+        const noPaidMsg = `*સાચોદર વિસી ગ્રુપ — ચુકવાઈ ગયેલ યાદી* 🙏\n🗓️ ${mLabel}\n${winnerBlock}\nહજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.\n\n💰 કુલ જમા રકમ: ₹૦`;
         window.open(`https://wa.me/?text=${encodeURIComponent(noPaidMsg)}`, "_blank");
         return;
       }
@@ -583,7 +596,7 @@
       const msg =
         `*સાચોદર વિસી ગ્રુપ — ચુકવાઈ ગયેલ યાદી* 🙏\n` +
         `🗓️ ${mLabel}\n` +
-        `${winnerLine}\n` +
+        `${winnerBlock}\n` +
         `${lines.join("\n")}\n\n` +
         `💰 કુલ જમા રકમ: ₹${totalCollected.toLocaleString()}`;
 
@@ -593,11 +606,10 @@
     function sharePendingListWhatsApp() {
       const unpaid = members.filter(m => !m.paid);
       const mLabel = MONTH_LABELS_2026_27[(currentMonth || 8) - 1] || `વીશી ${toGujaratiDigits(currentMonth || 8)}`;
-      const winnerObj = getActiveWinnerMember();
-      const winnerLine = winnerObj ? `🏆 વિજેતા: ${winnerObj.name}\n` : "";
+      const winnerBlock = getWinnerWhatsAppBlock();
 
       if (!unpaid.length) {
-        const allPaidMsg = `*સાચોદર વિસી ગ્રુપ — બાકી યાદી* 🙏\n🗓️ ${mLabel}\n${winnerLine}\nબધા સભ્યોની ચુકવણી પૂર્ણ થઈ ગઈ છે!\n\n💰 કુલ બાકી રકમ: ₹૦`;
+        const allPaidMsg = `*સાચોદર વિસી ગ્રુપ — બાકી યાદી* 🙏\n🗓️ ${mLabel}\n${winnerBlock}\nબધા સભ્યોની ચુકવણી પૂર્ણ થઈ ગઈ છે!\n\n💰 કુલ બાકી રકમ: ₹૦`;
         window.open(`https://wa.me/?text=${encodeURIComponent(allPaidMsg)}`, "_blank");
         return;
       }
@@ -607,7 +619,7 @@
       const msg =
         `*સાચોદર વિસી ગ્રુપ — બાકી યાદી* 🙏\n` +
         `🗓️ ${mLabel}\n` +
-        `${winnerLine}\n` +
+        `${winnerBlock}\n` +
         `${lines.join("\n")}\n\n` +
         `💰 કુલ બાકી રકમ: ₹${totalPending.toLocaleString()}`;
 
