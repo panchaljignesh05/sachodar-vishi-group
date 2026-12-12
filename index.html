@@ -133,14 +133,19 @@
   <main class="max-w-md mx-auto p-4 space-y-4">
 
     <!-- એડમિન માસ્ટર બેનર -->
-    <div id="adminPanelBanner" class="hidden bg-amber-500 text-slate-900 rounded-2xl p-3 shadow-md flex justify-between items-center">
+    <div id="adminPanelBanner" class="hidden bg-amber-500 text-slate-900 rounded-2xl p-3 shadow-md flex justify-between items-center gap-2">
       <div class="flex items-center gap-2 text-xs font-bold">
         <i class="fa-solid fa-sliders text-base"></i>
         <span>એડમિન કંટ્રોલ સક્રિય</span>
       </div>
-      <button onclick="openSettingsModal()" class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow flex items-center gap-1">
-        <i class="fa-solid fa-gear"></i> સેટિંગ્સ &amp; UPI
-      </button>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="saveCurrentMonthPaymentArchive()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-bold shadow flex items-center gap-1 whitespace-nowrap">
+          <i class="fa-solid fa-bookmark"></i> મહિનો સેવ
+        </button>
+        <button onclick="openSettingsModal()" class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow flex items-center gap-1 whitespace-nowrap">
+          <i class="fa-solid fa-gear"></i> સેટિંગ્સ
+        </button>
+      </div>
     </div>
 
     <!-- વિજેતા ઓટો-સક્રિય બેનર (૧૦ થી ૧૬ તારીખ દરમિયાન) -->
@@ -176,7 +181,7 @@
             <p id="winnerPayUpiText" class="text-xs text-blue-700 dark:text-blue-400 font-mono font-bold mt-0.5 break-all">UPI: -</p>
             <p id="winnerPayPhoneText" class="text-xs text-slate-700 dark:text-slate-300 font-semibold mt-0.5">મોબાઇલ: -</p>
           </div>
-          <span class="bg-emerald-100 text-emerald-800 text-sm font-black px-3 py-1 rounded-xl shadow-sm">
+          <span class="bg-emerald-100 text-emerald-800 text-sm font-black px-3 py-1 rounded-xl shadow-sm whitespace-nowrap">
             ₹૧,૫૦૦
           </span>
         </div>
@@ -241,10 +246,20 @@
       </div>
     </div>
 
-    <!-- 🟢 WhatsApp ગ્રુપ બટન -->
-    <a href="https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-xl shadow-md font-bold text-sm flex items-center justify-center gap-2 transition">
-      <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp ગ્રુપમાં સ્ક્રીનશોટ મોકલો
-    </a>
+    <!-- 🟢 WhatsApp ગ્રુપ બટનો -->
+    <div class="space-y-2">
+      <a href="https://chat.whatsapp.com/C1kkzwpNif1LdXRiK6r5m6" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-xl shadow-md font-bold text-sm flex items-center justify-center gap-2 transition">
+        <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp ગ્રુપમાં સ્ક્રીનશોટ મોકલો
+      </a>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="sharePaidListWhatsApp()" class="bg-emerald-700 hover:bg-emerald-800 text-white p-3 rounded-xl shadow font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-check-double text-emerald-200 text-sm"></i> ચુકવાઈ ગયેલાનું લિસ્ટ
+        </button>
+        <button type="button" onclick="sharePendingListWhatsApp()" class="bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-amber-200 p-3 rounded-xl shadow font-bold text-xs flex items-center justify-center gap-1.5 transition border border-amber-400/30">
+          <i class="fa-solid fa-list-check text-amber-300 text-sm"></i> બાકી સભ્યોનું લિસ્ટ
+        </button>
+      </div>
+    </div>
 
     <!-- 🌟 જમા થયેલ સભ્યોની યાદી (PAID LIST) -->
     <div id="paidSectionCard" class="bg-emerald-50 dark:bg-slate-800 border-2 border-emerald-300 dark:border-emerald-700 rounded-2xl p-4 shadow-sm transition-colors duration-300">
@@ -327,7 +342,7 @@
         </div>
       </div>
 
-      <div class="space-y-2.5 max-h-96 overflow-y-auto pr-1" id="membersList"></div>
+      <div class="space-y-2 max-h-96 overflow-y-auto pr-1" id="membersList"></div>
     </div>
 
     <!-- 📜 ૧૬ મહિનાનો વિજેતા રેકોર્ડ -->
@@ -350,7 +365,7 @@
             <i class="fa-solid fa-box-archive text-amber-500"></i> જૂનો રેકોર્ડ: સત્ર ૨૦૨૬–૨૦૨૭
           </h3>
           <p class="text-[11px] font-bold text-amber-700 dark:text-amber-300 mt-0.5">માસિક હપ્તો: ₹૧,૫૦૦ | કુલ વીશી: ₹૨૪,૦૦૦</p>
-          <p id="archive2026StatusText" class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">હાલનો ૨૦૨૬–૨૦૨૭ રેકોર્ડ અહીં સુરક્ષિત જોઈ શકાય છે</p>
+          <p id="archive2026StatusText" class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">હાલનો ૨૦૨૬–૨૦૨૭ રેકોર્ડ અને મહિનાવાર ચુકવણી હિસાબ</p>
         </div>
         <button type="button" onclick="closeArchive2026Modal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg p-1">
           <i class="fa-solid fa-xmark"></i>
@@ -359,7 +374,14 @@
 
       <div id="archive2026List" class="space-y-1.5 text-xs overflow-y-auto py-3 pr-1 flex-1"></div>
 
-      <div class="pt-2.5 border-t border-slate-200 dark:border-slate-700 space-y-2">
+      <div id="monthlyLedgerArchiveSection" class="border-t border-slate-200 dark:border-slate-700 pt-2.5 space-y-1.5 max-h-40 overflow-y-auto pr-1">
+        <p class="text-[11px] font-bold text-amber-700 dark:text-amber-300">
+          <i class="fa-solid fa-receipt mr-1"></i> સાચવેલ મહિનાવાર ચુકવણી હિસાબ:
+        </p>
+        <div id="monthlyLedgerArchiveList" class="space-y-1.5 text-[11px]"></div>
+      </div>
+
+      <div class="pt-2.5 border-t border-slate-200 dark:border-slate-700 space-y-2 mt-2">
         <button type="button" id="archive2026SnapshotBtn" onclick="saveCurrentTo2026Archive()" class="hidden w-full bg-slate-800 hover:bg-slate-900 dark:bg-amber-500 dark:text-slate-950 text-white font-bold py-2 rounded-xl text-[11px] shadow transition">
           <i class="fa-solid fa-shield-halved mr-1"></i> ૨૦૨૬–૨૦૨૭ રેકોર્ડ આર્કાઇવમાં લોક/સેવ કરો
         </button>
@@ -475,6 +497,7 @@
     let lastDrawnMemberId = null;
     let deferredInstallPrompt = null;
     let archive2026Snapshot = null;
+    let monthlyLedgerHistory = [];
 
     let isCurrentMonthDrawDone = false;
 
@@ -493,7 +516,6 @@
       deferredInstallPrompt = e;
     });
 
-    // દર મહિનાની ૧૦ થી ૧૬ તારીખ સુધી જ વિજેતાને ક્લિક કરવાની છૂટ (PIN કે નામ વગર ઓટોમેટિક)
     function isWithinWinnerPaymentWindow() {
       const todayDay = new Date().getDate();
       return todayDay >= 10 && todayDay <= 16;
@@ -544,6 +566,90 @@
       document.getElementById('undoDrawBtn').classList.toggle('hidden', !(isAdmin && lastDrawnMemberId));
     }
 
+    function sharePaidListWhatsApp() {
+      const paid = members.filter(m => m.paid);
+      const mLabel = MONTH_LABELS_2026_27[(currentMonth || 8) - 1] || `વીશી ${toGujaratiDigits(currentMonth || 8)}`;
+      const winnerObj = getActiveWinnerMember();
+      const winnerLine = winnerObj ? `🏆 વિજેતા: ${winnerObj.name}\n` : "";
+
+      if (!paid.length) {
+        const noPaidMsg = `*સાચોદર વિસી ગ્રુપ* 🙏\n${mLabel}\n${winnerLine}હજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(noPaidMsg)}`, "_blank");
+        return;
+      }
+
+      const lines = paid.map((m, i) => `${toGujaratiDigits(i + 1)}. ${m.name} - ₹૧,૫૦૦ ✔`);
+      const totalCollected = paid.length * monthlyAmount;
+      const msg =
+        `*સાચોદર વિસી ગ્રુપ — ચુકવાઈ ગયેલ યાદી* 🙏\n` +
+        `📅 ${mLabel}\n` +
+        `${winnerLine}` +
+        `✅ જમા થયેલ સભ્યો (${toGujaratiDigits(paid.length)} / ૧૬):\n` +
+        `${lines.join("\n")}\n\n` +
+        `💰 કુલ જમા રકમ: ₹${totalCollected.toLocaleString()}`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function sharePendingListWhatsApp() {
+      const unpaid = members.filter(m => !m.paid);
+      const mLabel = MONTH_LABELS_2026_27[(currentMonth || 8) - 1] || `વીશી ${toGujaratiDigits(currentMonth || 8)}`;
+      const winnerObj = getActiveWinnerMember();
+      const winnerLine = winnerObj ? `🏆 વિજેતા: ${winnerObj.name}\n` : "";
+
+      if (!unpaid.length) {
+        const allPaidMsg = `*સાચોદર વિસી ગ્રુપ* 🙏\n${mLabel}\n${winnerLine}✅ બધા સભ્યોની ₹૧,૫૦૦ ની ચુકવણી પૂર્ણ થઈ ગઈ છે!`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(allPaidMsg)}`, "_blank");
+        return;
+      }
+
+      const lines = unpaid.map((m, i) => `${toGujaratiDigits(i + 1)}. ${m.name} (${m.phone}) - ₹૧,૫૦૦`);
+      const totalPending = unpaid.length * monthlyAmount;
+      const msg =
+        `*સાચોદર વિસી ગ્રુપ — બાકી યાદી* 🙏\n` +
+        `📅 ${mLabel}\n` +
+        `${winnerLine}` +
+        `⏳ બાકી સભ્યો (${toGujaratiDigits(unpaid.length)}):\n` +
+        `${lines.join("\n")}\n\n` +
+        `💰 કુલ બાકી રકમ: ₹${totalPending.toLocaleString()}\n` +
+        `કૃપા કરીને સમયસર ચુકવણી કરી સ્ક્રીનશોટ ગ્રુપમાં મોકલશો.`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function saveCurrentMonthPaymentArchive() {
+      if (!isAdmin) return;
+      const mNum = currentMonth || 8;
+      const mLabel = MONTH_LABELS_2026_27[mNum - 1] || `વીશી ${toGujaratiDigits(mNum)}`;
+      const winnerObj = getActiveWinnerMember();
+      const paidList = members.filter(m => m.paid).map(m => m.name);
+      const unpaidList = members.filter(m => !m.paid).map(m => m.name);
+      const collectedAmt = paidList.length * monthlyAmount;
+
+      const entry = {
+        month: mNum,
+        monthLabel: mLabel,
+        winnerName: winnerObj ? winnerObj.name : "-",
+        paidCount: paidList.length,
+        collectedAmount: collectedAmt,
+        paidMembers: paidList,
+        unpaidMembers: unpaidList,
+        savedAt: new Date().toLocaleDateString("gu-IN")
+      };
+
+      const existingIdx = monthlyLedgerHistory.findIndex(x => x.month === mNum);
+      if (existingIdx >= 0) {
+        monthlyLedgerHistory[existingIdx] = entry;
+      } else {
+        monthlyLedgerHistory.unshift(entry);
+      }
+
+      saveAllLocalState();
+      pushToCloud();
+      renderArchive2026();
+      alert(`${mLabel} નો ચુકવણી હિસાબ (જમા: ${toGujaratiDigits(paidList.length)} સભ્ય | ₹${collectedAmt.toLocaleString()}) જૂના રેકોર્ડમાં સેવ થઈ ગયો!`);
+    }
+
     function getShortMonthLabel(monthNum) {
       const fullLabel = MONTH_LABELS_2026_27[monthNum - 1] || `વીશી ${toGujaratiDigits(monthNum)}`;
       return fullLabel.replace(/\s*\(વીશી.*?\)\s*$/, "");
@@ -592,6 +698,7 @@
           item.wonMonth = null;
           item.wonLabel = "";
         }
+        item.paid = (item.id === winner.id);
       });
 
       winner.won = true;
@@ -649,11 +756,11 @@
         return;
       }
       const mLabel = MONTH_LABELS_2026_27[monthNum - 1] || `વીશી ${toGujaratiDigits(monthNum)}`;
-      if (!confirm(`શું તમે ડ્રો કર્યા વિના "${winner.name}" ને ${mLabel} ની વીશી સીધી આપવા માંગો છો?`)) return;
-      if (!confirm(`છેલ્લી ખાતરી: ${mLabel} માટે "${winner.name}" નું નામ વિજેતા તરીકે કાયમ માટે નોંધાઈ જશે. શું તમે આગળ વધવા માંગો છો?`)) return;
+      if (!confirm(`શું તમે ડ્રો કર્યા વિના "${winner.name}" ને ${mLabel} ની વીશી સીધી આપવા માંગો છો? (બધા સભ્યો ફરી 'બાકી' થશે અને ${winner.name} નું ₹૧,૫૦૦ જમા ગણાશે)`)) return;
+      if (!confirm(`છેલ્લી ખાતરી: ${mLabel} માટે "${winner.name}" નું નામ વિજેતા તરીકે નોંધાઈ જશે. શું તમે આગળ વધવા માંગો છો?`)) return;
 
       applyWinnerSelection(winner, monthNum);
-      alert(`${mLabel} ની વીશી ડ્રો વિના "${winner.name}" ના નામે સેટ થઈ ગઈ છે!`);
+      alert(`${mLabel} ની વીશી "${winner.name}" ના નામે સેટ થઈ ગઈ છે! બધા સભ્યો ફરી 'બાકી' થઈ ગયા છે અને ${winner.name} નું ₹૧,૫૦૦ જમા થયેલ છે.`);
     }
 
     function saveNewAdminPin() {
@@ -731,8 +838,8 @@
       if (dashWinnerText) dashWinnerText.innerText = `🏆 વિજેતા: ${activeWinnerCardData.name}`;
 
       if (qrImg) {
-        const upiUri = `upi://pay?pa=${encodeURIComponent(activeWinnerCardData.upi || "")}&pn=${encodeURIComponent(activeWinnerCardData.name || "Winner")}&am=${activeWinnerCardData.amount || 1500}&cu=INR`;
-        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiUri)}`;
+        const qrPayload = `UPI: ${activeWinnerCardData.upi || ""} | Name: ${activeWinnerCardData.name || ""} | Amount: ${activeWinnerCardData.amount || 1500}`;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrPayload)}`;
       }
     }
 
@@ -902,6 +1009,7 @@
         monthlyAmount,
         theme: currentTheme,
         archive2026: archive2026Snapshot,
+        monthlyLedgerHistory,
         isCurrentMonthDrawDone,
         activeWinnerCardData,
         members
@@ -950,6 +1058,9 @@
         }
         if (data.archive2026 && Array.isArray(data.archive2026.winners)) {
           archive2026Snapshot = data.archive2026;
+        }
+        if (Array.isArray(data.monthlyLedgerHistory)) {
+          monthlyLedgerHistory = data.monthlyLedgerHistory;
         }
         if (typeof data.isCurrentMonthDrawDone === "boolean") {
           isCurrentMonthDrawDone = data.isCurrentMonthDrawDone;
@@ -1102,6 +1213,7 @@
 
     function renderArchive2026() {
       const listEl = document.getElementById("archive2026List");
+      const ledgerListEl = document.getElementById("monthlyLedgerArchiveList");
       const statusEl = document.getElementById("archive2026StatusText");
       const snapBtn = document.getElementById("archive2026SnapshotBtn");
       if (!listEl || !statusEl) return;
@@ -1132,6 +1244,28 @@
         `;
         listEl.appendChild(item);
       });
+
+      if (ledgerListEl) {
+        ledgerListEl.innerHTML = "";
+        if (!monthlyLedgerHistory.length) {
+          ledgerListEl.innerHTML = `<p class="text-[10px] text-slate-400 italic">હજુ કોઈ મહિનાનો ચુકવણી હિસાબ સેવ થયેલ નથી.</p>`;
+        } else {
+          monthlyLedgerHistory.forEach((entry) => {
+            const box = document.createElement("div");
+            box.className = "p-2 rounded-lg bg-amber-50/70 dark:bg-slate-800 border border-amber-200/70 dark:border-slate-700 space-y-1";
+            box.innerHTML = `
+              <div class="flex justify-between font-bold text-slate-800 dark:text-slate-100">
+                <span>${entry.monthLabel} — 🏆 ${entry.winnerName}</span>
+                <span class="text-emerald-700 dark:text-emerald-400">₹${Number(entry.collectedAmount || 0).toLocaleString()} (${toGujaratiDigits(entry.paidCount || 0)}/૧૬)</span>
+              </div>
+              <p class="text-[10px] text-slate-600 dark:text-slate-300 break-words">
+                <b>જમા:</b> ${(entry.paidMembers && entry.paidMembers.length) ? entry.paidMembers.join(", ") : "કોઈ નહીં"}
+              </p>
+            `;
+            ledgerListEl.appendChild(box);
+          });
+        }
+      }
     }
 
     function openArchive2026Modal() {
@@ -1214,6 +1348,16 @@
         } catch (_) {}
       }
 
+      const savedLedgerHistory = localStorage.getItem("sachodar_monthly_ledger_v1");
+      if (savedLedgerHistory) {
+        try {
+          const parsedLedger = JSON.parse(savedLedgerHistory);
+          if (Array.isArray(parsedLedger)) {
+            monthlyLedgerHistory = parsedLedger;
+          }
+        } catch (_) {}
+      }
+
       const savedMemberDetails = localStorage.getItem('sachodar_member_details_v1');
       if (savedMemberDetails) {
         const detailsMap = JSON.parse(savedMemberDetails);
@@ -1264,6 +1408,7 @@
       localStorage.setItem('sachodar_draw_state_updated_at_v1', String(localDrawStateUpdatedAt));
       localStorage.setItem('sachodar_admin_pin_v1', adminPin);
       localStorage.setItem('sachodar_admin_pin_updated_at_v1', String(localPinUpdatedAt));
+      localStorage.setItem('sachodar_monthly_ledger_v1', JSON.stringify(monthlyLedgerHistory));
       if (archive2026Snapshot) {
         localStorage.setItem('sachodar_archive_2026_2027_v1', JSON.stringify(archive2026Snapshot));
       }
@@ -1296,6 +1441,7 @@
             adminPin,
             adminPinUpdatedAt: localPinUpdatedAt,
             archive2026: archive2026Snapshot,
+            monthlyLedgerHistory,
             isCurrentMonthDrawDone,
             activeWinnerCardData,
             members: members.map(m => ({
@@ -1367,6 +1513,9 @@
         }
         if (record.archive2026 && Array.isArray(record.archive2026.winners)) {
           archive2026Snapshot = record.archive2026;
+        }
+        if (Array.isArray(record.monthlyLedgerHistory) && record.monthlyLedgerHistory.length) {
+          monthlyLedgerHistory = record.monthlyLedgerHistory;
         }
         if (shouldAcceptRemoteDrawState) {
           if (typeof record.isCurrentMonthDrawDone === "boolean") {
@@ -1595,7 +1744,7 @@
         if (!matchesFilter || !matchesQuery) return;
 
         const div = document.createElement('div');
-        div.className = "p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 text-xs border border-slate-100 dark:border-slate-700 flex flex-col gap-2";
+        div.className = "p-2.5 rounded-xl bg-slate-50 dark:bg-slate-700/50 text-xs border border-slate-100 dark:border-slate-700 flex flex-col gap-1.5";
 
         const reminderBtn = !m.paid
           ? `<a href="${buildReminderUrl(m)}" target="_blank" title="રિમાઈન્ડર મોકલો" class="text-amber-600 hover:text-amber-700 dark:text-amber-400"><i class="fa-solid fa-bell text-xs"></i></a>`
@@ -1604,20 +1753,20 @@
         const canTogglePay = isAdmin || isAutoWinnerPaymentActive();
 
         div.innerHTML = `
-          <div class="flex justify-between items-center gap-2">
+          <div class="flex justify-between items-center gap-1.5">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-7 h-7 rounded-full shrink-0 ${m.won ? 'bg-amber-100 text-amber-800' : 'bg-orange-100 text-orange-600'} font-bold flex items-center justify-center text-xs shadow-sm">${m.id}</span>
+              <span class="w-6 h-6 rounded-full shrink-0 ${m.won ? 'bg-amber-100 text-amber-800' : 'bg-orange-100 text-orange-600'} font-bold flex items-center justify-center text-[11px] shadow-sm">${m.id}</span>
               <div class="min-w-0">
-                <p class="font-bold text-slate-900 dark:text-slate-100 text-sm flex flex-wrap items-center gap-1.5">
+                <p class="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm flex flex-wrap items-center gap-1">
                   <span>${m.name}</span>
                   ${m.won ? `<span class="bg-amber-100 text-amber-800 text-[10px] px-1.5 py-0.5 rounded font-medium">🏆 ${m.wonLabel}</span>` : ''}
                 </p>
-                <div class="flex items-center gap-2.5 mt-0.5">
-                  <a href="tel:${m.phone}" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1">
+                <div class="flex items-center gap-2 mt-0.5">
+                  <a href="tel:${m.phone}" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1 text-[11px]">
                     <i class="fa-solid fa-phone text-[10px]"></i> ${m.phone}
                   </a>
                   <a href="https://wa.me/91${m.phone}" target="_blank" class="text-green-600 hover:text-green-700">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
                   </a>
                   ${reminderBtn}
                 </div>
@@ -1625,8 +1774,8 @@
             </div>
             <div class="shrink-0">
               ${canTogglePay ? 
-                `<button onclick="togglePayment(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm whitespace-nowrap ${m.paid ? 'bg-green-600 text-white' : 'bg-red-500 text-white'}">${m.paid ? 'ચુકવાઈ ગઈ' : 'બાકી છે'}</button>` :
-                `<span class="px-2.5 py-1 rounded-md text-[11px] font-bold whitespace-nowrap inline-block ${m.paid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${m.paid ? 'ચુકવણી પૂર્ણ' : 'બાકી'}</span>`
+                `<button onclick="togglePayment(${idx})" class="px-2 py-1 rounded-md text-[11px] font-bold transition shadow-sm whitespace-nowrap ${m.paid ? 'bg-green-600 text-white' : 'bg-red-500 text-white'}">${m.paid ? 'ચુકવાઈ ગઈ' : 'બાકી છે'}</button>` :
+                `<span class="px-2 py-1 rounded-md text-[10px] font-bold whitespace-nowrap inline-block ${m.paid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${m.paid ? 'ચુકવણી પૂર્ણ' : 'બાકી'}</span>`
               }
             </div>
           </div>
@@ -1724,7 +1873,7 @@
         alert("તમામ ૧૬ સભ્યો વિજેતા બની ચૂક્યા છે!");
         return;
       }
-      if (!confirm("શું તમે ખરેખર આ મહિનાનો લકી ડ્રો શરૂ કરવા માંગો છો?")) {
+      if (!confirm("શું તમે ખરેખર આ મહિનાનો લકી ડ્રો શરૂ કરવા માંગો છો? (બધા સભ્યો ફરી 'બાકી' થશે અને નવા વિજેતાનું ₹૧,૫૦૦ જમા ગણાશે)")) {
         return;
       }
       if (!confirm("છેલ્લી ખાતરી: એકવાર ડ્રો શરૂ થયા પછી વિજેતા નક્કી થઈ જશે. શું તમે ડ્રો ચલાવવા માંગો છો?")) {
