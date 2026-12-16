@@ -786,7 +786,7 @@
       alert(`${mLabel} ની વીશી "${winner.name}" ના નામે સેટ થઈ ગઈ છે! બધા સભ્યો ફરી 'બાકી' થઈ ગયા છે અને ${winner.name} નું ₹૧,૫૦૦ જમા થયેલ છે.`);
     }
 
-    function saveNewAdminPin() {
+    async function saveNewAdminPin() {
       if (!isAdmin) return;
       const inp = document.getElementById("newAdminPinInput");
       if (!inp) return;
@@ -795,12 +795,13 @@
         alert("કૃપા કરીને ઓછામાં ઓછા 4 અંકનો નવો PIN દાખલ કરો.");
         return;
       }
+      const nowTs = Date.now();
       adminPin = nextPin;
-      localPinUpdatedAt = Date.now();
+      localPinUpdatedAt = nowTs;
       localStorage.setItem("sachodar_admin_pin_v1", adminPin);
       localStorage.setItem("sachodar_admin_pin_updated_at_v1", String(localPinUpdatedAt));
       inp.value = "";
-      pushToCloud();
+      await pushToCloud();
       alert("નવો એડમિન PIN સફળતાપૂર્વક સેવ થઈ ગયો છે!");
     }
 
@@ -812,7 +813,9 @@
     function updateWinnerPaymentCardUI() {
       const titleEl = document.getElementById("winnerPayHeaderTitle");
       const soonBox = document.getElementById("winnerComingSoonBox");
+      const headingEl = document.getElementById("winnerWaitingHeading");
       const nextDrawTextEl = document.getElementById("nextDrawDateText");
+      const subtextEl = document.getElementById("winnerWaitingSubtext");
       const detailsBox = document.getElementById("winnerPayDetailsBox");
       const nameEl = document.getElementById("winnerPayName");
       const upiEl = document.getElementById("winnerPayUpiText");
@@ -822,7 +825,11 @@
 
       if (!soonBox || !detailsBox) return;
 
+      const todayDay = new Date().getDate();
+      const isAfter16th = todayDay > 16;
+
       const hasWinnerToShow = Boolean(
+        !isAfter16th &&
         isCurrentMonthDrawDone &&
         activeWinnerCardData &&
         activeWinnerCardData.name &&
@@ -831,12 +838,21 @@
 
       if (!hasWinnerToShow) {
         if (titleEl) {
-          titleEl.innerText = "વિજેતાની ચુકવણી";
+          titleEl.innerText = isAfter16th ? "આવતી વિશી — ચુકવણી" : "વિજેતાની ચુકવણી";
         }
         soonBox.classList.remove("hidden");
         detailsBox.classList.add("hidden");
+
+        if (headingEl) {
+          headingEl.innerText = isAfter16th ? "આવતી વિશી માટે ડ્રો બાકી છે" : "ડ્રો બાકી છે";
+        }
         if (nextDrawTextEl) {
           nextDrawTextEl.innerText = DRAW_SCHEDULE_NOTE;
+        }
+        if (subtextEl) {
+          subtextEl.innerText = isAfter16th
+            ? "૧૬ તારીખ પૂર્ણ થઈ છે. આવતી વિશીનો ડ્રો થાય ત્યારે નવા વિજેતાની QR વિગત અહીં દેખાશે."
+            : "ડ્રો અથવા સીધી વીશી થાય ત્યારે જેનું નામ વિજેતામાં આવે તેની જ ચુકવણી અને QR વિગત અહીં દેખાશે.";
         }
         if (dashWinnerText) {
           dashWinnerText.innerText = DRAW_SCHEDULE_NOTE;
@@ -1529,10 +1545,13 @@
         if (record.theme && THEMES[record.theme]) {
           currentTheme = record.theme;
         }
+        const remotePin = record.adminPin ? String(record.adminPin).trim() : "";
         const remotePinTs = Number(record.adminPinUpdatedAt || 0);
-        if (record.adminPin && String(record.adminPin).length >= 4 && remotePinTs > localPinUpdatedAt) {
-          adminPin = String(record.adminPin);
+        if (remotePin.length >= 4 && remotePinTs > 0 && remotePinTs > localPinUpdatedAt) {
+          adminPin = remotePin;
           localPinUpdatedAt = remotePinTs;
+          localStorage.setItem("sachodar_admin_pin_v1", adminPin);
+          localStorage.setItem("sachodar_admin_pin_updated_at_v1", String(localPinUpdatedAt));
         }
         if (record.archive2026 && Array.isArray(record.archive2026.winners)) {
           archive2026Snapshot = record.archive2026;
