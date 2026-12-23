@@ -394,7 +394,7 @@
 
       <div id="archive2026List" class="space-y-1.5 text-xs overflow-y-auto py-3 pr-1 flex-1"></div>
 
-      <div id="monthlyLedgerArchiveSection" class="border-t border-slate-200 dark:border-slate-700 pt-2.5 space-y-1.5 max-h-40 overflow-y-auto pr-1">
+      <div id="monthlyLedgerArchiveSection" class="border-t border-slate-200 dark:border-slate-700 pt-2.5 space-y-1.5 max-h-48 overflow-y-auto pr-1">
         <p class="text-[11px] font-bold text-amber-700 dark:text-amber-300">
           <i class="fa-solid fa-receipt mr-1"></i> સાચવેલ મહિનાવાર ચુકવણી હિસાબ:
         </p>
@@ -650,7 +650,7 @@
       shareFullSummaryWhatsApp();
     }
 
-    function saveCurrentMonthPaymentArchive() {
+    async function saveCurrentMonthPaymentArchive() {
       if (!isAdmin) return;
       const mNum = currentMonth || 8;
       const mLabel = MONTH_LABELS_2026_27[mNum - 1] || `વીશી ${toGujaratiDigits(mNum)}`;
@@ -678,7 +678,7 @@
       }
 
       saveAllLocalState();
-      pushToCloud();
+      await pushToCloud();
       renderArchive2026();
       alert(`${mLabel} નો ચુકવણી હિસાબ (જમા: ${toGujaratiDigits(paidList.length)} સભ્ય | ₹${collectedAmt.toLocaleString()}) જૂના રેકોર્ડમાં સેવ થઈ ગયો!`);
     }
@@ -1057,6 +1057,8 @@
         currentMonth,
         monthlyAmount,
         theme: currentTheme,
+        adminPin,
+        adminPinUpdatedAt: localPinUpdatedAt,
         archive2026: archive2026Snapshot,
         monthlyLedgerHistory,
         isCurrentMonthDrawDone,
@@ -1099,6 +1101,10 @@
             if (rm.wonLabel !== undefined) lm.wonLabel = rm.wonLabel;
           }
         });
+        if (data.adminPin && String(data.adminPin).trim().length >= 4) {
+          adminPin = String(data.adminPin).trim();
+          localPinUpdatedAt = Date.now();
+        }
         if (data.currentMonth) {
           currentMonth = Number(data.currentMonth) || currentMonth;
         }
@@ -1119,6 +1125,7 @@
           if (activeWinnerCardData.month) currentMonth = Number(activeWinnerCardData.month) || currentMonth;
         }
         localDrawStateUpdatedAt = Date.now();
+        saveAllLocalState();
         applyTheme(currentTheme);
         syncRoleUI();
         renderCurrentMonthHeader();
@@ -1218,7 +1225,7 @@
       { id: 10, name: "પરેશભાઈ", phone: "9320817044", upi: "jpmachinery80@okicici", paid: false, won: true, wonMonth: 6, wonLabel: "ઑક્ટોબર ૨૦૨૬ (વીશી ૬)" },
       { id: 11, name: "જીગ્નેશભાઈ. એ.", phone: "9320817044", upi: "jpmachinery80@okicici", paid: false, won: false, wonMonth: null, wonLabel: "" },
       { id: 12, name: "દિપકભાઈ", phone: "9427351563", upi: "panchaldipak917@okaxis", paid: false, won: true, wonMonth: 1, wonLabel: "મે ૨૦૨૬ (વીશી ૧)" },
-      { id: 13, name: "કિરણભાઈ", phone: "8155985076", upi: "ashapanchal385@okaxis", paid: false, won: false, wonMonth: null, wonLabel: "" },
+      { id: 13, name: "કિરણભાઈ", phone: "8155985076", upi: "ashapanchal385@okaxis", paid: false, won: true, wonMonth: 8, wonLabel: "ડિસેમ્બર ૨૦૨૬ (વીશી ૮)" },
       { id: 14, name: "ભુપેશભાઇ", phone: "9824378168", upi: "9824378168@ptyes", paid: false, won: true, wonMonth: 2, wonLabel: "જૂન ૨૦૨૬ (વીશી ૨)" },
       { id: 15, name: "કેતનભાઈ", phone: "9924649432", upi: "ketanpanchal521@okaxis", paid: false, won: false, wonMonth: null, wonLabel: "" },
       { id: 16, name: "જીગ્નેશભાઈ. પી.", phone: "9723000669", upi: "panchaljignesh05@oksbi", paid: false, won: false, wonMonth: null, wonLabel: "" }
@@ -1227,16 +1234,7 @@
     let members = defaultMembers;
 
     function clearAccidentalMonth8Winner() {
-      if (isCurrentMonthDrawDone && activeWinnerCardData && activeWinnerCardData.name) {
-        return;
-      }
-      members.forEach((m) => {
-        if (m.wonMonth === 8) {
-          m.won = false;
-          m.wonMonth = null;
-          m.wonLabel = "";
-        }
-      });
+      return;
     }
 
     function build2026SnapshotFromMembers() {
@@ -1271,9 +1269,17 @@
         snapBtn.classList.toggle("hidden", !isAdmin);
       }
 
-      const sourceWinners = (archive2026Snapshot && Array.isArray(archive2026Snapshot.winners))
+      const liveWinners = build2026SnapshotFromMembers().winners;
+      const snapWinners = (archive2026Snapshot && Array.isArray(archive2026Snapshot.winners))
         ? archive2026Snapshot.winners
-        : build2026SnapshotFromMembers().winners;
+        : [];
+      const sourceWinners = liveWinners.map((row) => {
+        const snapRow = snapWinners.find(s => s.month === row.month);
+        return {
+          ...row,
+          winnerName: row.winnerName || (snapRow ? snapRow.winnerName : null)
+        };
+      });
 
       if (archive2026Snapshot && archive2026Snapshot.savedAt) {
         statusEl.innerText = "૨૦૨૬–૨૦૨૭ રેકોર્ડ આર્કાઇવમાં સુરક્ષિત સાચવેલ છે";
@@ -1328,11 +1334,11 @@
       if (modal) modal.classList.add("hidden");
     }
 
-    function saveCurrentTo2026Archive() {
+    async function saveCurrentTo2026Archive() {
       if (!isAdmin) return;
       archive2026Snapshot = build2026SnapshotFromMembers();
       localStorage.setItem("sachodar_archive_2026_2027_v1", JSON.stringify(archive2026Snapshot));
-      pushToCloud();
+      await pushToCloud();
       renderArchive2026();
       alert("૨૦૨૬–૨૦૨૭ નો રેકોર્ડ (હપ્તો ₹૧,૫૦૦ | કુલ વીશી ₹૨૪,૦૦૦) આર્કાઇવમાં સુરક્ષિત સાચવી લેવામાં આવ્યો છે.");
     }
@@ -1536,15 +1542,17 @@
 
         isSyncingFromCloud = true;
         const remoteDrawTs = Number(record.drawStateUpdatedAt || record.updatedAt || 0);
-        const shouldAcceptRemoteDrawState = remoteDrawTs > localDrawStateUpdatedAt;
+        const shouldAcceptRemoteDrawState = !isAdmin && (remoteDrawTs > localDrawStateUpdatedAt);
 
         record.members.forEach((remoteM) => {
           const localM = members.find(x => x.id === remoteM.id);
           if (localM) {
-            if (remoteM.name) localM.name = remoteM.name;
-            if (remoteM.phone) localM.phone = remoteM.phone;
-            if (remoteM.upi !== undefined) localM.upi = remoteM.upi;
-            if (remoteM.paid !== undefined) localM.paid = !!remoteM.paid;
+            if (!isAdmin) {
+              if (remoteM.name) localM.name = remoteM.name;
+              if (remoteM.phone) localM.phone = remoteM.phone;
+              if (remoteM.upi !== undefined) localM.upi = remoteM.upi;
+              if (remoteM.paid !== undefined) localM.paid = !!remoteM.paid;
+            }
             if (shouldAcceptRemoteDrawState) {
               if (remoteM.won !== undefined) localM.won = !!remoteM.won;
               if (remoteM.wonMonth !== undefined) localM.wonMonth = remoteM.wonMonth;
@@ -1552,22 +1560,31 @@
             }
           }
         });
-        if (record.theme && THEMES[record.theme]) {
+        if (!isAdmin && record.theme && THEMES[record.theme]) {
           currentTheme = record.theme;
         }
         const remotePin = record.adminPin ? String(record.adminPin).trim() : "";
         const remotePinTs = Number(record.adminPinUpdatedAt || 0);
-        if (remotePin.length >= 4 && remotePinTs > 0 && remotePinTs > localPinUpdatedAt) {
+        if (!isAdmin && remotePin.length >= 4 && remotePinTs > 0 && remotePinTs > localPinUpdatedAt) {
           adminPin = remotePin;
           localPinUpdatedAt = remotePinTs;
           localStorage.setItem("sachodar_admin_pin_v1", adminPin);
           localStorage.setItem("sachodar_admin_pin_updated_at_v1", String(localPinUpdatedAt));
         }
         if (record.archive2026 && Array.isArray(record.archive2026.winners)) {
-          archive2026Snapshot = record.archive2026;
+          if (!archive2026Snapshot) {
+            archive2026Snapshot = record.archive2026;
+          }
         }
         if (Array.isArray(record.monthlyLedgerHistory) && record.monthlyLedgerHistory.length) {
-          monthlyLedgerHistory = record.monthlyLedgerHistory;
+          if (!monthlyLedgerHistory.length) {
+            monthlyLedgerHistory = record.monthlyLedgerHistory;
+          } else {
+            record.monthlyLedgerHistory.forEach((remoteEntry) => {
+              const exists = monthlyLedgerHistory.some(e => e.month === remoteEntry.month);
+              if (!exists) monthlyLedgerHistory.push(remoteEntry);
+            });
+          }
         }
         if (shouldAcceptRemoteDrawState) {
           if (typeof record.isCurrentMonthDrawDone === "boolean") {
