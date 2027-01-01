@@ -77,53 +77,39 @@
       display: none !important;
     }
 
-    /* Polished 3D Tile Cards (Light + Dark) */
-    .tile-3d {
-      position: relative;
-      border-radius: 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 10px 22px -8px rgba(15, 23, 42, 0.22),
-        0 3px 0 -1px rgba(15, 23, 42, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .dark .tile-3d {
-      border-color: rgba(251, 191, 36, 0.2);
-      box-shadow:
-        0 14px 28px -10px rgba(0, 0, 0, 0.7),
-        0 3px 0 -1px rgba(2, 6, 23, 0.9),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    }
-
-    #adminPanelBanner,
-    #winnerAutoBanner,
+    /* Always-on 3D Cards & Buttons (Guest + Admin) */
+    main > div,
+    main > section,
     #winnerPayCard,
     #dashboardCard,
     #paidSectionCard,
     #drawSectionCard,
-    main > .bg-white {
+    main .bg-white,
+    main .dark\:bg-slate-800 {
       position: relative;
       overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(251, 191, 36, 0.28);
       box-shadow:
-        0 12px 24px -10px rgba(15, 23, 42, 0.2),
-        0 3px 0 rgba(15, 23, 42, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        0 12px 24px -10px rgba(15, 23, 42, 0.25),
+        0 4px 0 rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .dark #adminPanelBanner,
-    .dark #winnerAutoBanner,
+    .dark main > div,
+    .dark main > section,
     .dark #winnerPayCard,
     .dark #dashboardCard,
     .dark #paidSectionCard,
     .dark #drawSectionCard,
-    .dark main > .bg-white {
+    .dark main .bg-white,
+    .dark main .dark\:bg-slate-800 {
+      border-color: rgba(251, 191, 36, 0.32);
       box-shadow:
-        0 14px 28px -12px rgba(0, 0, 0, 0.72),
-        0 3px 0 rgba(2, 6, 23, 0.88),
-        inset 0 1px 0 rgba(251, 191, 36, 0.1);
+        0 16px 32px -12px rgba(0, 0, 0, 0.85),
+        0 4px 0 rgba(2, 6, 23, 0.98),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
     }
 
     #winnerPayCard::before,
@@ -135,38 +121,49 @@
       pointer-events: none;
     }
 
-    /* Clean subtle lift on member rows without heavy button blocks */
-    #membersList > div,
-    #paidMembersListContainer > div {
+    /* Guest & Admin primary 3D buttons */
+    main a[href*="whatsapp.com"],
+    main > .space-y-2 button,
+    #drawBtn,
+    #winnerPayDetailsBox button,
+    #btnMoreMenu,
+    header a,
+    header button {
+      position: relative;
+      transform: translateY(0);
       box-shadow:
-        0 2px 0 rgba(15, 23, 42, 0.07),
-        0 5px 10px -6px rgba(15, 23, 42, 0.14);
+        0 3px 0 rgba(15, 23, 42, 0.35),
+        0 7px 14px -4px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
     }
 
-    .dark #membersList > div,
-    .dark #paidMembersListContainer > div {
+    .dark main a[href*="whatsapp.com"],
+    .dark main > .space-y-2 button,
+    .dark #drawBtn,
+    .dark #winnerPayDetailsBox button,
+    .dark #btnMoreMenu,
+    .dark header a,
+    .dark header button {
       box-shadow:
-        0 2px 0 rgba(2, 6, 23, 0.7),
-        0 6px 12px -6px rgba(0, 0, 0, 0.5);
+        0 3px 0 rgba(2, 6, 23, 0.92),
+        0 8px 16px -4px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
     }
 
-    /* Admin login + main UI 3D override */
-    :is(#adminPanelBanner, #winnerAutoBanner, #winnerPayCard, #dashboardCard, #paidSectionCard, #drawSectionCard, main > .bg-white) {
-      transform: translateY(-1px);
-      box-shadow:
-        0 14px 28px -10px rgba(15, 23, 42, 0.28),
-        0 4px 0 rgba(15, 23, 42, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+    main a[href*="whatsapp.com"]:active,
+    main > .space-y-2 button:active,
+    #drawBtn:active,
+    #winnerPayDetailsBox button:active,
+    #btnMoreMenu:active,
+    header a:active,
+    header button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.3) !important;
     }
 
-    .dark :is(#adminPanelBanner, #winnerAutoBanner, #winnerPayCard, #dashboardCard, #paidSectionCard, #drawSectionCard, main > .bg-white) {
-      box-shadow:
-        0 16px 32px -12px rgba(0, 0, 0, 0.8),
-        0 4px 0 rgba(2, 6, 23, 0.96),
-        inset 0 1px 0 rgba(251, 191, 36, 0.18) !important;
-    }
-
-    :is(#adminPanelBanner button, #drawBtn, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, main > .space-y-2 > a, main > .space-y-2 button, #winnerPayDetailsBox button) {
+    /* Admin login 3D override */
+    :is(#adminPanelBanner button, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, #archive2026Modal button, #settingsModal button) {
       transform: translateY(0);
       box-shadow:
         0 3px 0 rgba(15, 23, 42, 0.32),
@@ -175,18 +172,33 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
     }
 
-    .dark :is(#adminPanelBanner button, #drawBtn, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, main > .space-y-2 > a, main > .space-y-2 button, #winnerPayDetailsBox button) {
+    .dark :is(#adminPanelBanner button, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, #archive2026Modal button, #settingsModal button) {
       box-shadow:
         0 3px 0 rgba(2, 6, 23, 0.92),
         0 8px 16px -4px rgba(0, 0, 0, 0.68),
         inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
     }
 
-    :is(#adminPanelBanner button, #drawBtn, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, main > .space-y-2 > a, main > .space-y-2 button, #winnerPayDetailsBox button):active {
+    :is(#adminPanelBanner button, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, #archive2026Modal button, #settingsModal button):active {
       transform: translateY(2px);
       box-shadow:
         0 1px 0 rgba(15, 23, 42, 0.3),
         0 2px 5px rgba(15, 23, 42, 0.2) !important;
+    }
+
+    /* Member row subtle tile lift */
+    #membersList > div,
+    #paidMembersListContainer > div {
+      box-shadow:
+        0 2px 0 rgba(15, 23, 42, 0.08),
+        0 6px 12px -6px rgba(15, 23, 42, 0.16);
+    }
+
+    .dark #membersList > div,
+    .dark #paidMembersListContainer > div {
+      box-shadow:
+        0 2px 0 rgba(2, 6, 23, 0.78),
+        0 7px 14px -6px rgba(0, 0, 0, 0.58);
     }
   </style>
 </head>
