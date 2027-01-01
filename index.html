@@ -134,7 +134,7 @@
         <i id="refreshSyncIcon" class="fa-solid fa-rotate text-[9px]"></i> રિફ્રેશ
       </button>
       <span id="adminBadge" class="hidden text-[10px] bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-full shadow">એડમિન મોડ</span>
-      <span id="winnerAutoBadge" class="hidden text-[10px] bg-amber-400 text-slate-950 font-black px-2.5 py-1 rounded-full shadow">🏆 વિજેતા અપડેટ સક્રિય (૧૦–૧૬ તારીખ)</span>
+      <span id="winnerAutoBadge" class="hidden text-[10px] bg-amber-400 text-slate-950 font-black px-2.5 py-1 rounded-full shadow">🏆 વિજેતા અપડેટ સક્રિય (૧૦–૧૫ તારીખ)</span>
     </div>
     
     <div id="headerMoreWrap" class="absolute right-3 top-4 flex items-center gap-1.5">
@@ -165,10 +165,10 @@
       </div>
     </div>
 
-    <!-- વિજેતા ઓટો-સક્રિય બેનર (૧૦ થી ૧૬ તારીખ દરમિયાન) -->
+    <!-- વિજેતા ઓટો-સક્રિય બેનર (૧૦ થી ૧૫ તારીખ દરમિયાન) -->
     <div id="winnerAutoBanner" class="hidden bg-amber-400 text-slate-950 rounded-2xl p-3 shadow-md flex items-center gap-2">
       <i class="fa-solid fa-crown text-base shrink-0"></i>
-      <span id="winnerAutoBannerText" class="text-xs font-black">વિજેતા માટે ૧૦ થી ૧૬ તારીખ સુધી પેમેન્ટ અપડેટ ખુલ્લું છે</span>
+      <span id="winnerAutoBannerText" class="text-xs font-black">વિજેતા માટે ૧૦ થી ૧૫ તારીખ સુધી પેમેન્ટ અપડેટ ખુલ્લું છે</span>
     </div>
 
     <!-- 🌟 વિજેતાને પેમેન્ટ કાર્ડ (QR કોડ સાથે) -->
@@ -180,13 +180,13 @@
 
       <!-- ડ્રો / સીધી વીશી ન થાય ત્યાં સુધી રાહ જોવાનું બોક્સ -->
       <div id="winnerComingSoonBox" class="bg-white/95 dark:bg-slate-900/95 dark:text-slate-100 backdrop-blur rounded-2xl p-5 shadow-sm text-center space-y-2.5">
-        <p id="winnerWaitingHeading" class="text-lg font-black text-amber-600 dark:text-amber-400">Next Vishi Coming Soon</p>
+        <p id="winnerWaitingHeading" class="text-lg font-black text-amber-600 dark:text-amber-400">ડ્રો બાકી છે</p>
         <div id="nextDrawDateBadge" class="inline-flex items-center gap-1.5 bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-300/70">
           <i class="fa-solid fa-calendar-days text-amber-600 dark:text-amber-300"></i>
           <span id="nextDrawDateText">૧૦ તારીખ રાત્રે ૧૦ વાગ્યા પછી ડ્રો</span>
         </div>
         <p id="winnerWaitingSubtext" class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
-          ૧૬ તારીખ પછી આવતી વિશીની ૧૦મી તારીખ સુધી અહીં ચુકવણી/QR બંધ રહેશે.
+          ડ્રો અથવા સીધી વીશી થાય ત્યારે જેનું નામ વિજેતામાં આવે તેની જ ચુકવણી અને QR વિગત અહીં દેખાશે.
         </p>
       </div>
 
@@ -508,6 +508,7 @@
 
     let activeWinnerCardData = {
       month: null,
+      cycleKey: "",
       name: "",
       phone: "",
       upi: "",
@@ -521,17 +522,27 @@
       deferredInstallPrompt = e;
     });
 
-    function isWithinWinnerPaymentWindow() {
-      const todayDay = new Date().getDate();
-      return todayDay >= 10 && todayDay <= 15;
+    function isWithinWinnerPaymentWindow(now = new Date()) {
+      const y = now.getFullYear();
+      const m = now.getMonth();
+      const start = new Date(y, m, 10, 0, 0, 0, 0);
+      const end = new Date(y, m, 15, 23, 59, 59, 999);
+      return now >= start && now <= end;
+    }
+
+    function getCurrentCycleKey(monthNum = currentMonth, dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = dateObj.getMonth() + 1;
+      const vishiNo = Number(monthNum) || 0;
+      return `${y}-${m}-M${vishiNo}`;
     }
 
     function isNextVishiReadyForBanner() {
-      const day = new Date().getDate();
-      if (day < 10 || day > 15) return false;
+      if (!isWithinWinnerPaymentWindow()) return false;
       if (!isCurrentMonthDrawDone || !activeWinnerCardData || !activeWinnerCardData.name) return false;
       const winnerMonth = Number(activeWinnerCardData.month || currentMonth || 0);
-      return winnerMonth >= 1 && winnerMonth <= 16;
+      if (winnerMonth < 1 || winnerMonth > 16) return false;
+      return activeWinnerCardData.cycleKey === getCurrentCycleKey(winnerMonth);
     }
 
     function getActiveWinnerMember() {
@@ -544,7 +555,7 @@
 
     function isAutoWinnerPaymentActive() {
       const winnerObj = getActiveWinnerMember();
-      return Boolean(isCurrentMonthDrawDone && winnerObj && isWithinWinnerPaymentWindow());
+      return Boolean(isNextVishiReadyForBanner() && winnerObj);
     }
 
     function syncRoleUI() {
@@ -732,6 +743,7 @@
 
       activeWinnerCardData = {
         month: monthNum,
+        cycleKey: getCurrentCycleKey(monthNum),
         name: winner.name,
         phone: winner.phone,
         upi: winner.upi,
@@ -823,30 +835,29 @@
 
       if (!soonBox || !detailsBox) return;
 
-      const todayDay = new Date().getDate();
-      const isOutsideWindow = todayDay < 10 || todayDay > 15;
+      const isOutsideWindow = !isWithinWinnerPaymentWindow();
       const hasWinnerToShow = isNextVishiReadyForBanner();
 
       if (!hasWinnerToShow) {
         if (titleEl) {
-          titleEl.innerText = isOutsideWindow ? "Next Vishi Coming Soon" : "વિજેતાની ચુકવણી";
+          titleEl.innerText = isOutsideWindow ? "આવતી વિશી ટૂંક સમયમાં" : "વિજેતાની ચુકવણી";
         }
         soonBox.classList.remove("hidden");
         detailsBox.classList.add("hidden");
 
         if (headingEl) {
-          headingEl.innerText = isOutsideWindow ? "Next Vishi Coming Soon" : "ડ્રો બાકી છે";
+          headingEl.innerText = isOutsideWindow ? "આવતી વિશી ટૂંક સમયમાં" : "ડ્રો બાકી છે";
         }
         if (nextDrawTextEl) {
           nextDrawTextEl.innerText = DRAW_SCHEDULE_NOTE;
         }
         if (subtextEl) {
           subtextEl.innerText = isOutsideWindow
-            ? "૧૬ તારીખથી આવતી વિશીની ૧૦મી તારીખ ન થાય ત્યાં સુધી ચુકવણી/QR બેનર ખાલી રહેશે."
+            ? "૧૫મી તારીખ રાત્રે ૧૨ વાગ્યા પછી આવતી વિશીની ૧૦મી તારીખ ન થાય ત્યાં સુધી ચુકવણી/QR બેનર ખાલી રહેશે."
             : "ડ્રો અથવા સીધી વીશી થાય ત્યારે જેનું નામ વિજેતામાં આવે તેની જ ચુકવણી અને QR વિગત અહીં દેખાશે.";
         }
         if (dashWinnerText) {
-          dashWinnerText.innerText = isOutsideWindow ? "Next Vishi Coming Soon" : DRAW_SCHEDULE_NOTE;
+          dashWinnerText.innerText = DRAW_SCHEDULE_NOTE;
         }
         if (qrImg) {
           qrImg.src = "";
@@ -1087,6 +1098,9 @@
         if (data.activeWinnerCardData && data.activeWinnerCardData.name) {
           activeWinnerCardData = data.activeWinnerCardData;
           if (activeWinnerCardData.month) currentMonth = Number(activeWinnerCardData.month) || currentMonth;
+          if (!activeWinnerCardData.cycleKey && isCurrentMonthDrawDone) {
+            activeWinnerCardData.cycleKey = getCurrentCycleKey(activeWinnerCardData.month || currentMonth);
+          }
         }
         localDrawStateUpdatedAt = Date.now();
         saveAllLocalState();
@@ -1176,8 +1190,6 @@
     ];
 
     let members = defaultMembers;
-
-    function clearAccidentalMonth8Winner() { return; }
 
     function build2026SnapshotFromMembers() {
       const winners = [];
@@ -1315,6 +1327,18 @@
             }
           }
         } catch (_) {}
+      }
+
+      if (
+        isCurrentMonthDrawDone &&
+        activeWinnerCardData &&
+        activeWinnerCardData.cycleKey !== getCurrentCycleKey(activeWinnerCardData.month || currentMonth)
+      ) {
+        isCurrentMonthDrawDone = false;
+        activeWinnerCardData = {
+          month: null, cycleKey: "", name: "", phone: "", upi: "",
+          amount: monthlyAmount, drawnOnDay: 10, paymentDueDay: 15
+        };
       }
 
       const savedArchive = localStorage.getItem("sachodar_archive_2026_2027_v1");
@@ -1493,6 +1517,17 @@
           if (record.currentMonth) currentMonth = Number(record.currentMonth) || currentMonth;
           if (isCurrentMonthDrawDone && activeWinnerCardData && activeWinnerCardData.month) {
             currentMonth = Number(activeWinnerCardData.month) || currentMonth;
+          }
+          if (
+            isCurrentMonthDrawDone &&
+            activeWinnerCardData &&
+            activeWinnerCardData.cycleKey !== getCurrentCycleKey(activeWinnerCardData.month || currentMonth)
+          ) {
+            isCurrentMonthDrawDone = false;
+            activeWinnerCardData = {
+              month: null, cycleKey: "", name: "", phone: "", upi: "",
+              amount: monthlyAmount, drawnOnDay: 10, paymentDueDay: 15
+            };
           }
           localDrawStateUpdatedAt = remoteDrawTs;
         }
@@ -1794,7 +1829,7 @@
       lastDrawnMemberId = null;
       isCurrentMonthDrawDone = false;
       localDrawStateUpdatedAt = Date.now();
-      activeWinnerCardData = { month: null, name: "", phone: "", upi: "", amount: monthlyAmount, drawnOnDay: 10, paymentDueDay: 15 };
+      activeWinnerCardData = { month: null, cycleKey: "", name: "", phone: "", upi: "", amount: monthlyAmount, drawnOnDay: 10, paymentDueDay: 15 };
 
       document.getElementById('winnerName').innerText = "ડ્રો માટે તૈયાર";
       document.getElementById('drawBtn').innerText = "ડ્રો શરૂ કરો";
