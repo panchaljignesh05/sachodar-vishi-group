@@ -135,53 +135,6 @@
       pointer-events: none;
     }
 
-    /* Soft / Light 3D Tactile Buttons (primary actions only) */
-    #drawBtn,
-    main > .space-y-2 > a[href*="whatsapp.com"],
-    main > .space-y-2 button,
-    #adminPanelBanner button,
-    #archive2026Modal button,
-    #settingsModal button {
-      position: relative;
-      transform: translateY(0);
-      box-shadow:
-        0 2px 0 rgba(15, 23, 42, 0.24),
-        0 5px 10px -4px rgba(15, 23, 42, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
-    }
-
-    .dark #drawBtn,
-    .dark main > .space-y-2 > a[href*="whatsapp.com"],
-    .dark main > .space-y-2 button,
-    .dark #adminPanelBanner button,
-    .dark #archive2026Modal button,
-    .dark #settingsModal button {
-      box-shadow:
-        0 2px 0 rgba(2, 6, 23, 0.78),
-        0 6px 12px -4px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    #drawBtn:hover,
-    main > .space-y-2 > a[href*="whatsapp.com"]:hover,
-    main > .space-y-2 button:hover,
-    #adminPanelBanner button:hover {
-      filter: brightness(1.03);
-    }
-
-    #drawBtn:active,
-    main > .space-y-2 > a[href*="whatsapp.com"]:active,
-    main > .space-y-2 button:active,
-    #adminPanelBanner button:active,
-    #archive2026Modal button:active,
-    #settingsModal button:active {
-      transform: translateY(2px);
-      box-shadow:
-        0 1px 0 rgba(15, 23, 42, 0.22),
-        0 2px 4px rgba(15, 23, 42, 0.16);
-    }
-
     /* Clean subtle lift on member rows without heavy button blocks */
     #membersList > div,
     #paidMembersListContainer > div {
@@ -195,6 +148,45 @@
       box-shadow:
         0 2px 0 rgba(2, 6, 23, 0.7),
         0 6px 12px -6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Admin login + main UI 3D override */
+    :is(#adminPanelBanner, #winnerAutoBanner, #winnerPayCard, #dashboardCard, #paidSectionCard, #drawSectionCard, main > .bg-white) {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 28px -10px rgba(15, 23, 42, 0.28),
+        0 4px 0 rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+    }
+
+    .dark :is(#adminPanelBanner, #winnerAutoBanner, #winnerPayCard, #dashboardCard, #paidSectionCard, #drawSectionCard, main > .bg-white) {
+      box-shadow:
+        0 16px 32px -12px rgba(0, 0, 0, 0.8),
+        0 4px 0 rgba(2, 6, 23, 0.96),
+        inset 0 1px 0 rgba(251, 191, 36, 0.18) !important;
+    }
+
+    :is(#adminPanelBanner button, #drawBtn, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, main > .space-y-2 > a, main > .space-y-2 button, #winnerPayDetailsBox button) {
+      transform: translateY(0);
+      box-shadow:
+        0 3px 0 rgba(15, 23, 42, 0.32),
+        0 7px 14px -4px rgba(15, 23, 42, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .dark :is(#adminPanelBanner button, #drawBtn, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, main > .space-y-2 > a, main > .space-y-2 button, #winnerPayDetailsBox button) {
+      box-shadow:
+        0 3px 0 rgba(2, 6, 23, 0.92),
+        0 8px 16px -4px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+
+    :is(#adminPanelBanner button, #drawBtn, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, main > .space-y-2 > a, main > .space-y-2 button, #winnerPayDetailsBox button):active {
+      transform: translateY(2px);
+      box-shadow:
+        0 1px 0 rgba(15, 23, 42, 0.3),
+        0 2px 5px rgba(15, 23, 42, 0.2) !important;
     }
   </style>
 </head>
