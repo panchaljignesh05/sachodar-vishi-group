@@ -77,57 +77,14 @@
       display: none !important;
     }
 
-    /* Always-on 3D Cards & Buttons (Guest + Admin) */
-    main > div,
-    main > section,
-    #winnerPayCard,
-    #dashboardCard,
-    #paidSectionCard,
-    #drawSectionCard,
-    main .bg-white,
-    main .dark\:bg-slate-800 {
-      position: relative;
-      overflow: hidden;
-      border-radius: 1rem;
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      box-shadow:
-        0 12px 24px -10px rgba(15, 23, 42, 0.25),
-        0 4px 0 rgba(15, 23, 42, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .dark main > div,
-    .dark main > section,
-    .dark #winnerPayCard,
-    .dark #dashboardCard,
-    .dark #paidSectionCard,
-    .dark #drawSectionCard,
-    .dark main .bg-white,
-    .dark main .dark\:bg-slate-800 {
-      border-color: rgba(251, 191, 36, 0.32);
-      box-shadow:
-        0 16px 32px -12px rgba(0, 0, 0, 0.85),
-        0 4px 0 rgba(2, 6, 23, 0.98),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-    }
-
-    #winnerPayCard::before,
-    #dashboardCard::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55%);
-      pointer-events: none;
-    }
-
-    /* Force Visible 3D Depth (Guest + Admin) */
+    /* Outer 3D Cards (Guest + Admin) */
     #winnerPayCard,
     #dashboardCard,
     #paidSectionCard,
     #drawSectionCard,
     main > .bg-white,
     main > .dark\:bg-slate-800 {
+      position: relative;
       border-top: 2px solid rgba(255, 255, 255, 0.55) !important;
       border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
       border-right: 1px solid rgba(15, 23, 42, 0.35) !important;
@@ -149,12 +106,104 @@
       box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.9) !important;
     }
 
+    /* Recessed 3D Draw Display Box */
+    #drawBox {
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.22),
+        0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    .dark #drawBox {
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(251, 191, 36, 0.22) !important;
+    }
+
+    /* Search Input 3D Inset */
+    #memberSearchInput {
+      border-top: 1px solid rgba(15, 23, 42, 0.25) !important;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.45) !important;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.16) !important;
+    }
+    .dark #memberSearchInput {
+      border-top: 1px solid #020617 !important;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28) !important;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.78) !important;
+    }
+
+    /* Filter Tabs 3D Tactile Pills */
+    #filterBtn-all,
+    #filterBtn-unpaid,
+    #filterBtn-paid {
+      border-top: 1px solid rgba(255, 255, 255, 0.35) !important;
+      border-bottom: 3px solid rgba(15, 23, 42, 0.45) !important;
+      box-shadow: 0 5px 10px -4px rgba(0, 0, 0, 0.35) !important;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .dark #filterBtn-all,
+    .dark #filterBtn-unpaid,
+    .dark #filterBtn-paid {
+      border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border-bottom: 3px solid #020617 !important;
+      box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.75) !important;
+    }
+    #filterBtn-all:active,
+    #filterBtn-unpaid:active,
+    #filterBtn-paid:active {
+      transform: translateY(2px) !important;
+      border-bottom-width: 1px !important;
+    }
+
+    /* Inner Member & Paid Cards 3D Tiles (Guest + Admin) */
+    #membersList > div,
+    #paidMembersListContainer > div,
+    #historyList > div {
+      position: relative;
+      border-radius: 0.9rem !important;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+      border-left: 1px solid rgba(255, 255, 255, 0.35) !important;
+      border-right: 1px solid rgba(15, 23, 42, 0.18) !important;
+      border-bottom: 4px solid rgba(15, 23, 42, 0.25) !important;
+      box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.22) !important;
+    }
+
+    .dark #membersList > div,
+    .dark #paidMembersListContainer > div,
+    .dark #historyList > div {
+      background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%) !important;
+      border-top: 1.5px solid rgba(251, 191, 36, 0.35) !important;
+      border-left: 1px solid rgba(251, 191, 36, 0.16) !important;
+      border-right: 1px solid rgba(2, 6, 23, 0.9) !important;
+      border-bottom: 4px solid #020617 !important;
+      box-shadow: 0 10px 20px -6px rgba(0, 0, 0, 0.85) !important;
+    }
+
+    /* Status Pill & Action Button inside Member Row (Guest + Admin) */
+    #membersList .shrink-0 > button,
+    #membersList .shrink-0 > span,
+    #paidMembersListContainer span.rounded-full {
+      display: inline-block;
+      border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+      border-bottom: 3px solid rgba(15, 23, 42, 0.35) !important;
+      box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.3) !important;
+    }
+    #membersList .shrink-0 > button:active {
+      transform: translateY(2px) !important;
+      border-bottom-width: 1px !important;
+    }
+
+    /* Primary 3D Buttons */
     main a[href*="whatsapp.com"],
     main > .space-y-2 button,
     #drawBtn,
     #winnerPayDetailsBox button,
-    #btnMoreMenu {
-      border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+    #btnMoreMenu,
+    #adminPanelBanner button,
+    #undoDrawBtn,
+    #adminDrawCallBtn,
+    #adminDirectWinnerBox button,
+    #archive2026Modal button,
+    #settingsModal button {
+      border-top: 1.5px solid rgba(255, 255, 255, 0.45) !important;
       border-bottom: 4px solid rgba(15, 23, 42, 0.55) !important;
       box-shadow: 0 10px 18px -6px rgba(0, 0, 0, 0.45) !important;
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
@@ -164,48 +213,15 @@
     main > .space-y-2 button:active,
     #drawBtn:active,
     #winnerPayDetailsBox button:active,
-    #btnMoreMenu:active {
+    #btnMoreMenu:active,
+    #adminPanelBanner button:active,
+    #undoDrawBtn:active,
+    #adminDrawCallBtn:active,
+    #adminDirectWinnerBox button:active,
+    #archive2026Modal button:active,
+    #settingsModal button:active {
       transform: translateY(3px) !important;
       border-bottom-width: 1px !important;
-    }
-
-    /* Admin login 3D override */
-    :is(#adminPanelBanner button, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, #archive2026Modal button, #settingsModal button) {
-      transform: translateY(0);
-      box-shadow:
-        0 3px 0 rgba(15, 23, 42, 0.32),
-        0 7px 14px -4px rgba(15, 23, 42, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
-    }
-
-    .dark :is(#adminPanelBanner button, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, #archive2026Modal button, #settingsModal button) {
-      box-shadow:
-        0 3px 0 rgba(2, 6, 23, 0.92),
-        0 8px 16px -4px rgba(0, 0, 0, 0.68),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-    }
-
-    :is(#adminPanelBanner button, #undoDrawBtn, #adminDrawCallBtn, #adminDirectWinnerBox button, #membersList button, #archive2026Modal button, #settingsModal button):active {
-      transform: translateY(2px);
-      box-shadow:
-        0 1px 0 rgba(15, 23, 42, 0.3),
-        0 2px 5px rgba(15, 23, 42, 0.2) !important;
-    }
-
-    /* Member row subtle tile lift */
-    #membersList > div,
-    #paidMembersListContainer > div {
-      box-shadow:
-        0 2px 0 rgba(15, 23, 42, 0.08),
-        0 6px 12px -6px rgba(15, 23, 42, 0.16);
-    }
-
-    .dark #membersList > div,
-    .dark #paidMembersListContainer > div {
-      box-shadow:
-        0 2px 0 rgba(2, 6, 23, 0.78),
-        0 7px 14px -6px rgba(0, 0, 0, 0.58);
     }
   </style>
 </head>
