@@ -76,6 +76,101 @@
     #schoolSessionBadge {
       display: none !important;
     }
+
+    /* 3D Tile Cards & Tactile Buttons (Light + Dark) */
+    .tile-3d {
+      position: relative;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 10px 22px -6px rgba(15, 23, 42, 0.22),
+        0 4px 0 -1px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dark .tile-3d {
+      border-color: rgba(251, 191, 36, 0.18);
+      box-shadow:
+        0 14px 28px -8px rgba(0, 0, 0, 0.68),
+        0 4px 0 -1px rgba(2, 6, 23, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    #winnerPayCard,
+    #dashboardCard,
+    #paidSectionCard,
+    #drawSectionCard,
+    main > .bg-white {
+      position: relative;
+      box-shadow:
+        0 12px 24px -8px rgba(15, 23, 42, 0.2),
+        0 4px 0 rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dark #winnerPayCard,
+    .dark #dashboardCard,
+    .dark #paidSectionCard,
+    .dark #drawSectionCard,
+    .dark main > .bg-white {
+      box-shadow:
+        0 14px 28px -10px rgba(0, 0, 0, 0.72),
+        0 4px 0 rgba(2, 6, 23, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    /* 3D Tactile Buttons */
+    button,
+    a[href*="whatsapp.com"] {
+      position: relative;
+      transform: translateY(0);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    main button,
+    main a[href*="whatsapp.com"],
+    #archive2026Modal button,
+    #settingsModal button {
+      box-shadow:
+        0 4px 0 rgba(15, 23, 42, 0.28),
+        0 8px 14px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .dark main button,
+    .dark main a[href*="whatsapp.com"],
+    .dark #archive2026Modal button,
+    .dark #settingsModal button {
+      box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.75),
+        0 8px 16px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    main button:active,
+    main a[href*="whatsapp.com"]:active,
+    #archive2026Modal button:active,
+    #settingsModal button:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 rgba(15, 23, 42, 0.28),
+        0 2px 5px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Member row subtle tile lift */
+    #membersList > div,
+    #paidMembersListContainer > div {
+      box-shadow:
+        0 3px 0 rgba(15, 23, 42, 0.08),
+        0 6px 12px -6px rgba(15, 23, 42, 0.15);
+    }
+
+    .dark #membersList > div,
+    .dark #paidMembersListContainer > div {
+      box-shadow:
+        0 3px 0 rgba(2, 6, 23, 0.75),
+        0 6px 14px -6px rgba(0, 0, 0, 0.55);
+    }
   </style>
 </head>
 <body id="appBody" class="pb-28 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
