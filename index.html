@@ -109,8 +109,6 @@
 
   <!-- 🌅 હેડર -->
   <header id="appHeader" class="village-sunset-header text-white p-5 shadow-2xl text-center relative flex flex-col items-center justify-center border-b-2 border-amber-400/90 transition-all duration-300">
-    
-    <!-- ડાબી બાજુએ નાનું જૂનો રેકોર્ડ બટન -->
     <div class="absolute left-3 top-4">
       <button type="button" onclick="openArchive2026Modal()" title="જૂનો રેકોર્ડ: સત્ર ૨૦૨૬–૨૦૨૭" class="bg-black/50 hover:bg-black/70 backdrop-blur-sm px-2.5 py-1.5 rounded-full text-[11px] font-bold text-amber-200 flex items-center gap-1 transition border border-white/30 shadow">
         <i class="fa-solid fa-box-archive text-amber-300 text-[10px]"></i>
@@ -118,7 +116,6 @@
       </button>
     </div>
 
-    <!-- ગોલ્ડન SV લોગો -->
     <div class="relative mb-2">
       <img src="IMG-20261031-WA9497.jpg" alt="સાચોદર વિસી લોગો" class="w-20 h-20 rounded-full border-2 border-amber-300 shadow-2xl object-cover ring-4 ring-amber-400/50">
     </div>
@@ -183,13 +180,13 @@
 
       <!-- ડ્રો / સીધી વીશી ન થાય ત્યાં સુધી રાહ જોવાનું બોક્સ -->
       <div id="winnerComingSoonBox" class="bg-white/95 dark:bg-slate-900/95 dark:text-slate-100 backdrop-blur rounded-2xl p-5 shadow-sm text-center space-y-2.5">
-        <p id="winnerWaitingHeading" class="text-lg font-black text-amber-600 dark:text-amber-400">ડ્રો બાકી છે</p>
+        <p id="winnerWaitingHeading" class="text-lg font-black text-amber-600 dark:text-amber-400">Next Vishi Coming Soon</p>
         <div id="nextDrawDateBadge" class="inline-flex items-center gap-1.5 bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-300/70">
           <i class="fa-solid fa-calendar-days text-amber-600 dark:text-amber-300"></i>
           <span id="nextDrawDateText">૧૦ તારીખ રાત્રે ૧૦ વાગ્યા પછી ડ્રો</span>
         </div>
         <p id="winnerWaitingSubtext" class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
-          ડ્રો અથવા સીધી વીશી થાય ત્યારે જેનું નામ વિજેતામાં આવે તેની જ ચુકવણી અને QR વિગત અહીં દેખાશે.
+          ૧૬ તારીખ પછી આવતી વિશીની ૧૦મી તારીખ સુધી અહીં ચુકવણી/QR બંધ રહેશે.
         </p>
       </div>
 
@@ -319,7 +316,6 @@
         ડ્રો શરૂ કરો
       </button>
 
-      <!-- એડમિન માટે ગમે તે મહિનાની સીધી વીશી ફાળવવાનો વિકલ્પ -->
       <div id="adminDirectWinnerBox" class="hidden mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-700 text-left space-y-2">
         <p class="text-[11px] font-bold text-amber-700 dark:text-amber-300">
           <i class="fa-solid fa-hand-holding-dollar mr-1"></i> ડ્રો વિના સીધી વીશી આપો (મહિનો &amp; સભ્ય પસંદ કરો):
@@ -352,7 +348,6 @@
         <span class="text-xs text-slate-500 bg-slate-100 dark:bg-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg whitespace-nowrap" id="adminNotice">જોવાની પરવાનગી</span>
       </div>
 
-      <!-- શોધ અને ફિલ્ટર -->
       <div class="space-y-2 mb-3">
         <input type="text" id="memberSearchInput" oninput="renderMembers()" placeholder="નામ અથવા નંબર શોધો..." class="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100">
         <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
@@ -415,7 +410,6 @@
   <!-- ⚙️ એડમિન માસ્ટર સેટિંગ્સ મોડલ -->
   <div id="settingsModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
-      
       <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-3">
         <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
           <i id="settingsModalIcon" class="fa-solid fa-palette text-orange-500"></i> એડમિન સેટિંગ્સ &amp; UPI ID
@@ -425,7 +419,6 @@
         </button>
       </div>
 
-      <!-- ૧. થીમ -->
       <div class="space-y-2">
         <label class="text-xs font-bold text-slate-700 dark:text-slate-300">૧. એપ કલર થીમ:</label>
         <div class="grid grid-cols-2 gap-2">
@@ -444,7 +437,6 @@
         </div>
       </div>
 
-      <!-- ૨. સભ્યની વિગત -->
       <div class="space-y-2 border-t border-slate-200 dark:border-slate-700 pt-3">
         <label class="text-xs font-bold text-slate-700 dark:text-slate-300">૨. સભ્યની વિગત અને UPI ID સુધારો:</label>
         <select id="selectMemberToEdit" class="w-full text-xs p-2 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-800 dark:text-white" onchange="loadMemberToForm()"></select>
@@ -456,7 +448,6 @@
         </button>
       </div>
 
-      <!-- ૩. એડમિન PIN બદલો -->
       <div class="space-y-2 border-t border-slate-200 dark:border-slate-700 pt-3">
         <label class="text-xs font-bold text-slate-700 dark:text-slate-300">૩. એડમિન PIN બદલો:</label>
         <input type="password" id="newAdminPinInput" maxlength="10" class="w-full text-xs p-2 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-800 dark:text-white" placeholder="નવો PIN દાખલ કરો (ઓછામાં ઓછા 4 અંક)">
@@ -470,7 +461,6 @@
           સેટિંગ્સ બંધ કરો
         </button>
       </div>
-
     </div>
   </div>
 
@@ -486,11 +476,6 @@
       projectId: "sachodar-vishi-group",
       appId: "1:889466171741:web:e61c0606bfa35de045b8b4"
     };
-
-    const GUJARATI_MONTHS = [
-      "જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન",
-      "જુલાઈ", "ઑગસ્ટ", "સપ્ટેમ્બર", "ઑક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"
-    ];
 
     const MONTH_LABELS_2026_27 = [
       "મે ૨૦૨૬ (વીશી ૧)", "જૂન ૨૦૨૬ (વીશી ૨)", "જુલાઈ ૨૦૨૬ (વીશી ૩)", "ઑગસ્ટ ૨૦૨૬ (વીશી ૪)",
@@ -538,7 +523,16 @@
 
     function isWithinWinnerPaymentWindow() {
       const todayDay = new Date().getDate();
-      return todayDay >= 10 && todayDay <= 16;
+      return todayDay >= 10 && todayDay <= 15;
+    }
+
+    function isNextVishiReadyForBanner() {
+      const today = new Date();
+      const day = today.getDate();
+      if (day < 10 || day > 15) return false;
+      if (!isCurrentMonthDrawDone || !activeWinnerCardData || !activeWinnerCardData.name) return false;
+      const winnerMonth = Number(activeWinnerCardData.month || currentMonth || 0);
+      return winnerMonth >= 1 && winnerMonth <= 16;
     }
 
     function getActiveWinnerMember() {
@@ -568,7 +562,7 @@
       document.getElementById('winnerAutoBadge').classList.toggle('hidden', !autoActive);
       if (autoActive && winnerObj) {
         document.getElementById('winnerAutoBannerText').innerText =
-          `🏆 ${winnerObj.name} ના નામે અપડેટ છે: ૧૦ થી ૧૬ તારીખ સુધી પેમેન્ટ બટન સક્રિય`;
+          `🏆 ${winnerObj.name} ના નામે અપડેટ છે: ૧૦ થી ૧૫ તારીખ સુધી પેમેન્ટ બટન સક્રિય`;
       }
 
       if (isAdmin) {
@@ -576,10 +570,10 @@
         document.getElementById('memberActionHint').innerText = 'ટેપ કરીને પેમેન્ટ અપડેટ કરો';
       } else if (autoActive && winnerObj) {
         document.getElementById('adminNotice').innerText = `વિજેતા: ${winnerObj.name}`;
-        document.getElementById('memberActionHint').innerText = '૧૦ થી ૧૬ તારીખ સુધી જેના પૈસા જમા થાય તેના પર ક્લિક કરો';
+        document.getElementById('memberActionHint').innerText = '૧૦ થી ૧૫ તારીખ સુધી જેના પૈસા જમા થાય તેના પર ક્લિક કરો';
       } else {
         document.getElementById('adminNotice').innerText = 'જોવાની પરવાનગી';
-        document.getElementById('memberActionHint').innerText = '૧૦ થી ૧૬ તારીખ સુધી વિજેતા પેમેન્ટ અપડેટ કરી શકે છે';
+        document.getElementById('memberActionHint').innerText = '૧૦ થી ૧૫ તારીખ સુધી વિજેતા પેમેન્ટ અપડેટ કરી શકે છે';
       }
 
       document.getElementById('adminDrawCallBtn').classList.toggle('hidden', !isAdmin);
@@ -587,6 +581,7 @@
     }
 
     function getWinnerWhatsAppBlock() {
+      if (!isNextVishiReadyForBanner()) return "";
       const winnerObj = getActiveWinnerMember();
       const winnerName = (winnerObj && winnerObj.name) || (activeWinnerCardData && activeWinnerCardData.name) || "";
       if (!winnerName) return "";
@@ -642,13 +637,8 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    function sharePaidListWhatsApp() {
-      shareFullSummaryWhatsApp();
-    }
-
-    function sharePendingListWhatsApp() {
-      shareFullSummaryWhatsApp();
-    }
+    function sharePaidListWhatsApp() { shareFullSummaryWhatsApp(); }
+    function sharePendingListWhatsApp() { shareFullSummaryWhatsApp(); }
 
     async function saveCurrentMonthPaymentArchive() {
       if (!isAdmin) return;
@@ -671,11 +661,8 @@
       };
 
       const existingIdx = monthlyLedgerHistory.findIndex(x => x.month === mNum);
-      if (existingIdx >= 0) {
-        monthlyLedgerHistory[existingIdx] = entry;
-      } else {
-        monthlyLedgerHistory.unshift(entry);
-      }
+      if (existingIdx >= 0) monthlyLedgerHistory[existingIdx] = entry;
+      else monthlyLedgerHistory.unshift(entry);
 
       saveAllLocalState();
       await pushToCloud();
@@ -793,7 +780,7 @@
       if (!confirm(`છેલ્લી ખાતરી: ${mLabel} માટે "${winner.name}" નું નામ વિજેતા તરીકે નોંધાઈ જશે. શું તમે આગળ વધવા માંગો છો?`)) return;
 
       applyWinnerSelection(winner, monthNum);
-      alert(`${mLabel} ની વીશી "${winner.name}" ના નામે સેટ થઈ ગઈ છે! બધા સભ્યો ફરી 'બાકી' થઈ ગયા છે અને ${winner.name} નું ₹૧,૫૦૦ જમા થયેલ છે.`);
+      alert(`${mLabel} ની વીશી "${winner.name}" ના નામે સેટ થઈ ગઈ છે!`);
     }
 
     async function saveNewAdminPin() {
@@ -836,36 +823,29 @@
       if (!soonBox || !detailsBox) return;
 
       const todayDay = new Date().getDate();
-      const isAfter16th = todayDay > 16;
-
-      const hasWinnerToShow = Boolean(
-        !isAfter16th &&
-        isCurrentMonthDrawDone &&
-        activeWinnerCardData &&
-        activeWinnerCardData.name &&
-        activeWinnerCardData.name.trim().length > 0
-      );
+      const isOutsideWindow = todayDay < 10 || todayDay > 15;
+      const hasWinnerToShow = isNextVishiReadyForBanner();
 
       if (!hasWinnerToShow) {
         if (titleEl) {
-          titleEl.innerText = isAfter16th ? "આવતી વિશી — ચુકવણી" : "વિજેતાની ચુકવણી";
+          titleEl.innerText = isOutsideWindow ? "Next Vishi Coming Soon" : "વિજેતાની ચુકવણી";
         }
         soonBox.classList.remove("hidden");
         detailsBox.classList.add("hidden");
 
         if (headingEl) {
-          headingEl.innerText = isAfter16th ? "આવતી વિશી માટે ડ્રો બાકી છે" : "ડ્રો બાકી છે";
+          headingEl.innerText = isOutsideWindow ? "Next Vishi Coming Soon" : "ડ્રો બાકી છે";
         }
         if (nextDrawTextEl) {
           nextDrawTextEl.innerText = DRAW_SCHEDULE_NOTE;
         }
         if (subtextEl) {
-          subtextEl.innerText = isAfter16th
-            ? "૧૬ તારીખ પૂર્ણ થઈ છે. આવતી વિશીનો ડ્રો થાય ત્યારે નવા વિજેતાની QR વિગત અહીં દેખાશે."
+          subtextEl.innerText = isOutsideWindow
+            ? "૧૬ તારીખથી આવતી વિશીની ૧૦મી તારીખ ન થાય ત્યાં સુધી ચુકવણી/QR બેનર ખાલી રહેશે."
             : "ડ્રો અથવા સીધી વીશી થાય ત્યારે જેનું નામ વિજેતામાં આવે તેની જ ચુકવણી અને QR વિગત અહીં દેખાશે.";
         }
         if (dashWinnerText) {
-          dashWinnerText.innerText = DRAW_SCHEDULE_NOTE;
+          dashWinnerText.innerText = isOutsideWindow ? "Next Vishi Coming Soon" : DRAW_SCHEDULE_NOTE;
         }
         if (qrImg) {
           qrImg.src = "";
@@ -893,17 +873,15 @@
     }
 
     function copyWinnerPhone() {
-      if (!isCurrentMonthDrawDone || !activeWinnerCardData.phone) return;
-      const phone = activeWinnerCardData.phone || "";
-      navigator.clipboard.writeText(phone);
-      alert(`${activeWinnerCardData.name} નો નંબર કૉપી થઈ ગયો: ${phone}\nહવે Google Pay અથવા PhonePe માં નંબર નાખીને ચૂકવી શકો છો!`);
+      if (!isNextVishiReadyForBanner() || !activeWinnerCardData.phone) return;
+      navigator.clipboard.writeText(activeWinnerCardData.phone);
+      alert(`${activeWinnerCardData.name} નો નંબર કૉપી થઈ ગયો: ${activeWinnerCardData.phone}`);
     }
 
     function copyWinnerUpi() {
-      if (!isCurrentMonthDrawDone || !activeWinnerCardData.upi) return;
-      const upi = activeWinnerCardData.upi || "";
-      navigator.clipboard.writeText(upi);
-      alert(`${activeWinnerCardData.name} ની UPI ID કૉપી થઈ ગઈ!\nહવે GPay / PhonePe માં પેસ્ટ કરો!`);
+      if (!isNextVishiReadyForBanner() || !activeWinnerCardData.upi) return;
+      navigator.clipboard.writeText(activeWinnerCardData.upi);
+      alert(`${activeWinnerCardData.name} ની UPI ID કૉપી થઈ ગઈ!`);
     }
 
     function isFirebaseConfigured() {
@@ -934,11 +912,7 @@
 
     async function handleMenuGmailAuth() {
       closeMoreMenu();
-      if (!isFirebaseConfigured()) {
-        alert("Coming soon");
-        return;
-      }
-      if (!firebaseAuthInstance || !firebaseGoogleProvider) {
+      if (!isFirebaseConfigured() || !firebaseAuthInstance || !firebaseGoogleProvider) {
         alert("Coming soon");
         return;
       }
@@ -988,10 +962,7 @@
       }
     });
 
-    function handleMenuLogin() {
-      closeMoreMenu();
-      toggleAdmin();
-    }
+    function handleMenuLogin() { closeMoreMenu(); toggleAdmin(); }
 
     async function handleMenuInstall() {
       closeMoreMenu();
@@ -1105,21 +1076,11 @@
           adminPin = String(data.adminPin).trim();
           localPinUpdatedAt = Date.now();
         }
-        if (data.currentMonth) {
-          currentMonth = Number(data.currentMonth) || currentMonth;
-        }
-        if (data.theme && THEMES[data.theme]) {
-          currentTheme = data.theme;
-        }
-        if (data.archive2026 && Array.isArray(data.archive2026.winners)) {
-          archive2026Snapshot = data.archive2026;
-        }
-        if (Array.isArray(data.monthlyLedgerHistory)) {
-          monthlyLedgerHistory = data.monthlyLedgerHistory;
-        }
-        if (typeof data.isCurrentMonthDrawDone === "boolean") {
-          isCurrentMonthDrawDone = data.isCurrentMonthDrawDone;
-        }
+        if (data.currentMonth) currentMonth = Number(data.currentMonth) || currentMonth;
+        if (data.theme && THEMES[data.theme]) currentTheme = data.theme;
+        if (data.archive2026 && Array.isArray(data.archive2026.winners)) archive2026Snapshot = data.archive2026;
+        if (Array.isArray(data.monthlyLedgerHistory)) monthlyLedgerHistory = data.monthlyLedgerHistory;
+        if (typeof data.isCurrentMonthDrawDone === "boolean") isCurrentMonthDrawDone = data.isCurrentMonthDrawDone;
         if (data.activeWinnerCardData && data.activeWinnerCardData.name) {
           activeWinnerCardData = data.activeWinnerCardData;
           if (activeWinnerCardData.month) currentMonth = Number(activeWinnerCardData.month) || currentMonth;
@@ -1144,67 +1105,47 @@
 
     const THEMES = {
       saffron: {
-        isDark: false,
-        metaColor: "#ea580c",
-        bodyBg: "bg-slate-50 text-slate-900",
-        headerTop: "rgba(234, 88, 12, 0.34)",
-        headerMid: "rgba(180, 83, 9, 0.45)",
+        isDark: false, metaColor: "#ea580c", bodyBg: "bg-slate-50 text-slate-900",
+        headerTop: "rgba(234, 88, 12, 0.34)", headerMid: "rgba(180, 83, 9, 0.45)",
         headerBorder: "border-amber-400/90",
         winnerCard: "bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 border-amber-300",
         dashboardCard: "bg-gradient-to-br from-orange-500 to-orange-600 text-white",
         drawBtn: "bg-orange-600 hover:bg-orange-700 text-white",
-        drawIcon: "text-orange-500",
-        drawBox: "bg-orange-50 border-orange-300",
-        winnerName: "text-orange-600",
-        badge: "bg-orange-100 text-orange-700",
+        drawIcon: "text-orange-500", drawBox: "bg-orange-50 border-orange-300",
+        winnerName: "text-orange-600", badge: "bg-orange-100 text-orange-700",
         closeBtn: "bg-orange-600 hover:bg-orange-700 text-white"
       },
       blue: {
-        isDark: false,
-        metaColor: "#1d4ed8",
-        bodyBg: "bg-sky-50 text-slate-900",
-        headerTop: "rgba(30, 58, 138, 0.42)",
-        headerMid: "rgba(3, 105, 161, 0.50)",
+        isDark: false, metaColor: "#1d4ed8", bodyBg: "bg-sky-50 text-slate-900",
+        headerTop: "rgba(30, 58, 138, 0.42)", headerMid: "rgba(3, 105, 161, 0.50)",
         headerBorder: "border-sky-300/90",
         winnerCard: "bg-gradient-to-r from-blue-600 to-sky-600 text-white border-sky-300",
         dashboardCard: "bg-gradient-to-br from-blue-700 to-sky-700 text-white",
         drawBtn: "bg-blue-700 hover:bg-blue-800 text-white",
-        drawIcon: "text-blue-600",
-        drawBox: "bg-blue-50 border-blue-300",
-        winnerName: "text-blue-700",
-        badge: "bg-blue-100 text-blue-800",
+        drawIcon: "text-blue-600", drawBox: "bg-blue-50 border-blue-300",
+        winnerName: "text-blue-700", badge: "bg-blue-100 text-blue-800",
         closeBtn: "bg-blue-700 hover:bg-blue-800 text-white"
       },
       green: {
-        isDark: false,
-        metaColor: "#047857",
-        bodyBg: "bg-emerald-50/60 text-slate-900",
-        headerTop: "rgba(20, 83, 45, 0.42)",
-        headerMid: "rgba(4, 120, 87, 0.50)",
+        isDark: false, metaColor: "#047857", bodyBg: "bg-emerald-50/60 text-slate-900",
+        headerTop: "rgba(20, 83, 45, 0.42)", headerMid: "rgba(4, 120, 87, 0.50)",
         headerBorder: "border-emerald-300/90",
         winnerCard: "bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-emerald-300",
         dashboardCard: "bg-gradient-to-br from-emerald-700 to-teal-700 text-white",
         drawBtn: "bg-emerald-700 hover:bg-emerald-800 text-white",
-        drawIcon: "text-emerald-600",
-        drawBox: "bg-emerald-50 border-emerald-300",
-        winnerName: "text-emerald-700",
-        badge: "bg-emerald-100 text-emerald-800",
+        drawIcon: "text-emerald-600", drawBox: "bg-emerald-50 border-emerald-300",
+        winnerName: "text-emerald-700", badge: "bg-emerald-100 text-emerald-800",
         closeBtn: "bg-emerald-700 hover:bg-emerald-800 text-white"
       },
       dark: {
-        isDark: true,
-        metaColor: "#0f172a",
-        bodyBg: "bg-slate-950 text-slate-100",
-        headerTop: "rgba(15, 23, 42, 0.58)",
-        headerMid: "rgba(30, 41, 59, 0.65)",
+        isDark: true, metaColor: "#0f172a", bodyBg: "bg-slate-950 text-slate-100",
+        headerTop: "rgba(15, 23, 42, 0.58)", headerMid: "rgba(30, 41, 59, 0.65)",
         headerBorder: "border-amber-400/90",
         winnerCard: "bg-gradient-to-r from-slate-900 to-slate-800 text-amber-300 border-amber-400",
         dashboardCard: "bg-gradient-to-br from-slate-900 to-slate-800 text-amber-200 border border-amber-500/30",
         drawBtn: "bg-amber-500 hover:bg-amber-400 text-slate-950",
-        drawIcon: "text-amber-400",
-        drawBox: "bg-slate-900 border-amber-500/50",
-        winnerName: "text-amber-400",
-        badge: "bg-amber-500/20 text-amber-300",
+        drawIcon: "text-amber-400", drawBox: "bg-slate-900 border-amber-500/50",
+        winnerName: "text-amber-400", badge: "bg-amber-500/20 text-amber-300",
         closeBtn: "bg-amber-500 hover:bg-amber-400 text-slate-950"
       }
     };
@@ -1233,9 +1174,7 @@
 
     let members = defaultMembers;
 
-    function clearAccidentalMonth8Winner() {
-      return;
-    }
+    function clearAccidentalMonth8Winner() { return; }
 
     function build2026SnapshotFromMembers() {
       const winners = [];
@@ -1265,9 +1204,7 @@
       const snapBtn = document.getElementById("archive2026SnapshotBtn");
       if (!listEl || !statusEl) return;
 
-      if (snapBtn) {
-        snapBtn.classList.toggle("hidden", !isAdmin);
-      }
+      if (snapBtn) snapBtn.classList.toggle("hidden", !isAdmin);
 
       const liveWinners = build2026SnapshotFromMembers().winners;
       const snapWinners = (archive2026Snapshot && Array.isArray(archive2026Snapshot.winners))
@@ -1275,17 +1212,12 @@
         : [];
       const sourceWinners = liveWinners.map((row) => {
         const snapRow = snapWinners.find(s => s.month === row.month);
-        return {
-          ...row,
-          winnerName: row.winnerName || (snapRow ? snapRow.winnerName : null)
-        };
+        return { ...row, winnerName: row.winnerName || (snapRow ? snapRow.winnerName : null) };
       });
 
-      if (archive2026Snapshot && archive2026Snapshot.savedAt) {
-        statusEl.innerText = "૨૦૨૬–૨૦૨૭ રેકોર્ડ આર્કાઇવમાં સુરક્ષિત સાચવેલ છે";
-      } else {
-        statusEl.innerText = "હાલનો ૨૦૨૬–૨૦૨૭ રેકોર્ડ અહીં સુરક્ષિત જોઈ શકાય છે";
-      }
+      statusEl.innerText = (archive2026Snapshot && archive2026Snapshot.savedAt)
+        ? "૨૦૨૬–૨૦૨૭ રેકોર્ડ આર્કાઇવમાં સુરક્ષિત સાચવેલ છે"
+        : "હાલનો ૨૦૨૬–૨૦૨૭ રેકોર્ડ અહીં સુરક્ષિત જોઈ શકાય છે";
 
       listEl.innerHTML = "";
       sourceWinners.forEach((row) => {
@@ -1325,13 +1257,11 @@
 
     function openArchive2026Modal() {
       renderArchive2026();
-      const modal = document.getElementById("archive2026Modal");
-      if (modal) modal.classList.remove("hidden");
+      document.getElementById("archive2026Modal")?.classList.remove("hidden");
     }
 
     function closeArchive2026Modal() {
-      const modal = document.getElementById("archive2026Modal");
-      if (modal) modal.classList.add("hidden");
+      document.getElementById("archive2026Modal")?.classList.add("hidden");
     }
 
     async function saveCurrentTo2026Archive() {
@@ -1340,7 +1270,7 @@
       localStorage.setItem("sachodar_archive_2026_2027_v1", JSON.stringify(archive2026Snapshot));
       await pushToCloud();
       renderArchive2026();
-      alert("૨૦૨૬–૨૦૨૭ નો રેકોર્ડ (હપ્તો ₹૧,૫૦૦ | કુલ વીશી ₹૨૪,૦૦૦) આર્કાઇવમાં સુરક્ષિત સાચવી લેવામાં આવ્યો છે.");
+      alert("૨૦૨૬–૨૦૨૭ નો રેકોર્ડ આર્કાઇવમાં સુરક્ષિત સાચવી લેવામાં આવ્યો છે.");
     }
 
     function setSyncBadge(mode, label) {
@@ -1357,28 +1287,18 @@
 
     function applyLocalSavedState() {
       const savedMonth = Number(localStorage.getItem("sachodar_current_month_v1") || 0);
-      if (savedMonth >= 1 && savedMonth <= 16) {
-        currentMonth = savedMonth;
-      }
+      if (savedMonth >= 1 && savedMonth <= 16) currentMonth = savedMonth;
 
       const savedPin = localStorage.getItem("sachodar_admin_pin_v1");
-      if (savedPin && savedPin.length >= 4) {
-        adminPin = savedPin;
-      }
+      if (savedPin && savedPin.length >= 4) adminPin = savedPin;
       const savedPinTs = Number(localStorage.getItem("sachodar_admin_pin_updated_at_v1") || 0);
-      if (savedPinTs > localPinUpdatedAt) {
-        localPinUpdatedAt = savedPinTs;
-      }
+      if (savedPinTs > localPinUpdatedAt) localPinUpdatedAt = savedPinTs;
 
       const savedDrawTs = Number(localStorage.getItem("sachodar_draw_state_updated_at_v1") || 0);
-      if (savedDrawTs > localDrawStateUpdatedAt) {
-        localDrawStateUpdatedAt = savedDrawTs;
-      }
+      if (savedDrawTs > localDrawStateUpdatedAt) localDrawStateUpdatedAt = savedDrawTs;
 
       const savedDrawFlag = localStorage.getItem("sachodar_current_draw_done_v1");
-      if (savedDrawFlag !== null) {
-        isCurrentMonthDrawDone = savedDrawFlag === "true";
-      }
+      if (savedDrawFlag !== null) isCurrentMonthDrawDone = savedDrawFlag === "true";
 
       const savedActiveWinner = localStorage.getItem("sachodar_active_winner_v1");
       if (savedActiveWinner) {
@@ -1397,9 +1317,7 @@
       if (savedArchive) {
         try {
           const parsedArchive = JSON.parse(savedArchive);
-          if (parsedArchive && Array.isArray(parsedArchive.winners)) {
-            archive2026Snapshot = parsedArchive;
-          }
+          if (parsedArchive && Array.isArray(parsedArchive.winners)) archive2026Snapshot = parsedArchive;
         } catch (_) {}
       }
 
@@ -1407,9 +1325,7 @@
       if (savedLedgerHistory) {
         try {
           const parsedLedger = JSON.parse(savedLedgerHistory);
-          if (Array.isArray(parsedLedger)) {
-            monthlyLedgerHistory = parsedLedger;
-          }
+          if (Array.isArray(parsedLedger)) monthlyLedgerHistory = parsedLedger;
         } catch (_) {}
       }
 
@@ -1445,9 +1361,7 @@
     }
 
     function saveAllLocalState() {
-      const payMap = {};
-      const detailsMap = {};
-      const winMap = {};
+      const payMap = {}, detailsMap = {}, winMap = {};
       members.forEach((m) => {
         payMap[m.id] = m.paid;
         detailsMap[m.id] = { name: m.name, phone: m.phone, upi: m.upi };
@@ -1471,10 +1385,8 @@
 
     function isCloudConfigured() {
       return (
-        CLOUD_CONFIG.binId &&
-        CLOUD_CONFIG.accessKey &&
-        !CLOUD_CONFIG.binId.startsWith("PASTE_") &&
-        !CLOUD_CONFIG.accessKey.startsWith("PASTE_")
+        CLOUD_CONFIG.binId && CLOUD_CONFIG.accessKey &&
+        !CLOUD_CONFIG.binId.startsWith("PASTE_") && !CLOUD_CONFIG.accessKey.startsWith("PASTE_")
       );
     }
 
@@ -1500,45 +1412,29 @@
             isCurrentMonthDrawDone,
             activeWinnerCardData,
             members: members.map(m => ({
-              id: m.id,
-              name: m.name,
-              phone: m.phone,
-              upi: m.upi,
-              paid: m.paid,
-              won: m.won,
-              wonMonth: m.wonMonth,
-              wonLabel: m.wonLabel
+              id: m.id, name: m.name, phone: m.phone, upi: m.upi,
+              paid: m.paid, won: m.won, wonMonth: m.wonMonth, wonLabel: m.wonLabel
             }))
           })
         });
-        if (res.ok) setSyncBadge("live", "લાઈવ સિંક");
-        else setSyncBadge("offline", "ઓફલાઈન કેશ");
+        setSyncBadge(res.ok ? "live" : "offline", res.ok ? "લાઈવ સિંક" : "ઓફલાઈન કેશ");
       } catch (_) {
         setSyncBadge("offline", "ઓફલાઈન કેશ");
       }
     }
 
     async function pullFromCloud(showSpin = false) {
-      if (!isCloudConfigured()) {
-        setSyncBadge("offline", "ઓફલાઈન કેશ");
-        return;
-      }
+      if (!isCloudConfigured()) { setSyncBadge("offline", "ઓફલાઈન કેશ"); return; }
       const icon = document.getElementById("refreshSyncIcon");
       if (showSpin && icon) icon.classList.add("fa-spin");
       try {
         const res = await fetch(`https://api.jsonbin.io/v3/b/${CLOUD_CONFIG.binId}/latest`, {
           headers: { "X-Master-Key": CLOUD_CONFIG.accessKey }
         });
-        if (!res.ok) {
-          setSyncBadge("offline", "ઓફલાઈન કેશ");
-          return;
-        }
+        if (!res.ok) { setSyncBadge("offline", "ઓફલાઈન કેશ"); return; }
         const json = await res.json();
         const record = json && json.record;
-        if (!record || !Array.isArray(record.members)) {
-          setSyncBadge("live", "લાઈવ સિંક");
-          return;
-        }
+        if (!record || !Array.isArray(record.members)) { setSyncBadge("live", "લાઈવ સિંક"); return; }
 
         isSyncingFromCloud = true;
         const remoteDrawTs = Number(record.drawStateUpdatedAt || record.updatedAt || 0);
@@ -1560,9 +1456,8 @@
             }
           }
         });
-        if (!isAdmin && record.theme && THEMES[record.theme]) {
-          currentTheme = record.theme;
-        }
+        if (!isAdmin && record.theme && THEMES[record.theme]) currentTheme = record.theme;
+
         const remotePin = record.adminPin ? String(record.adminPin).trim() : "";
         const remotePinTs = Number(record.adminPinUpdatedAt || 0);
         if (!isAdmin && remotePin.length >= 4 && remotePinTs > 0 && remotePinTs > localPinUpdatedAt) {
@@ -1571,37 +1466,28 @@
           localStorage.setItem("sachodar_admin_pin_v1", adminPin);
           localStorage.setItem("sachodar_admin_pin_updated_at_v1", String(localPinUpdatedAt));
         }
-        if (record.archive2026 && Array.isArray(record.archive2026.winners)) {
-          if (!archive2026Snapshot) {
-            archive2026Snapshot = record.archive2026;
-          }
+        if (record.archive2026 && Array.isArray(record.archive2026.winners) && !archive2026Snapshot) {
+          archive2026Snapshot = record.archive2026;
         }
         if (Array.isArray(record.monthlyLedgerHistory) && record.monthlyLedgerHistory.length) {
-          if (!monthlyLedgerHistory.length) {
-            monthlyLedgerHistory = record.monthlyLedgerHistory;
-          } else {
+          if (!monthlyLedgerHistory.length) monthlyLedgerHistory = record.monthlyLedgerHistory;
+          else {
             record.monthlyLedgerHistory.forEach((remoteEntry) => {
-              const exists = monthlyLedgerHistory.some(e => e.month === remoteEntry.month);
-              if (!exists) monthlyLedgerHistory.push(remoteEntry);
+              if (!monthlyLedgerHistory.some(e => e.month === remoteEntry.month)) {
+                monthlyLedgerHistory.push(remoteEntry);
+              }
             });
           }
         }
         if (shouldAcceptRemoteDrawState) {
-          if (typeof record.isCurrentMonthDrawDone === "boolean") {
-            isCurrentMonthDrawDone = record.isCurrentMonthDrawDone;
-          }
-          if (record.activeWinnerCardData) {
-            activeWinnerCardData = record.activeWinnerCardData;
-          }
-          if (record.currentMonth) {
-            currentMonth = Number(record.currentMonth) || currentMonth;
-          }
+          if (typeof record.isCurrentMonthDrawDone === "boolean") isCurrentMonthDrawDone = record.isCurrentMonthDrawDone;
+          if (record.activeWinnerCardData) activeWinnerCardData = record.activeWinnerCardData;
+          if (record.currentMonth) currentMonth = Number(record.currentMonth) || currentMonth;
           if (isCurrentMonthDrawDone && activeWinnerCardData && activeWinnerCardData.month) {
             currentMonth = Number(activeWinnerCardData.month) || currentMonth;
           }
           localDrawStateUpdatedAt = remoteDrawTs;
         }
-        clearAccidentalMonth8Winner();
         saveAllLocalState();
         applyTheme(currentTheme);
         syncRoleUI();
@@ -1620,66 +1506,41 @@
       }
     }
 
-    function manualRefreshSync() {
-      pullFromCloud(true);
-    }
+    function manualRefreshSync() { pullFromCloud(true); }
 
     function applyTheme(themeName) {
       const cfg = THEMES[themeName] || THEMES.saffron;
       currentTheme = themeName in THEMES ? themeName : 'saffron';
       localStorage.setItem('sachodar_theme', currentTheme);
 
-      const htmlEl = document.documentElement;
-      const body = document.getElementById('appBody');
+      document.documentElement.classList.toggle('dark', cfg.isDark);
+      document.getElementById('appBody').className = `pb-28 ${cfg.bodyBg} transition-colors duration-300`;
+
       const header = document.getElementById('appHeader');
-      const winnerCard = document.getElementById('winnerPayCard');
-      const dash = document.getElementById('dashboardCard');
-      const drawBtn = document.getElementById('drawBtn');
-      const drawIcon = document.getElementById('drawIcon');
-      const drawBox = document.getElementById('drawBox');
-      const winnerName = document.getElementById('winnerName');
-      const eligibleBadge = document.getElementById('eligibleCountBadge');
-      const closeBtn = document.getElementById('closeSettingsBtn');
-      const settingsIcon = document.getElementById('settingsModalIcon');
-      const metaTheme = document.getElementById('metaThemeColor');
-
-      htmlEl.classList.toggle('dark', cfg.isDark);
-      body.className = `pb-28 ${cfg.bodyBg} transition-colors duration-300`;
-
       header.style.setProperty('--header-overlay-top', cfg.headerTop);
       header.style.setProperty('--header-overlay-mid', cfg.headerMid);
       header.className = `village-sunset-header text-white p-5 shadow-2xl text-center relative flex flex-col items-center justify-center border-b-2 ${cfg.headerBorder} transition-all duration-300`;
 
-      if (winnerCard) {
-        winnerCard.className = `${cfg.winnerCard} rounded-2xl p-4 shadow-lg border-2 text-center space-y-3 transition-all duration-300`;
-      }
-      if (dash) {
-        dash.className = `${cfg.dashboardCard} rounded-2xl p-4 shadow-md transition-all duration-300`;
-      }
-      if (drawBtn) {
-        drawBtn.className = `w-full mt-2 ${cfg.drawBtn} font-bold py-2.5 rounded-xl text-sm shadow transition`;
-      }
-      if (drawIcon) {
-        drawIcon.className = `fa-solid fa-dice ${cfg.drawIcon}`;
-      }
-      if (drawBox) {
-        drawBox.className = `h-20 flex items-center justify-center ${cfg.drawBox} rounded-xl border-2 border-dashed my-2 transition-colors duration-300`;
-      }
-      if (winnerName) {
-        winnerName.className = `text-xl font-black ${cfg.winnerName}`;
-      }
-      if (eligibleBadge) {
-        eligibleBadge.className = `text-[11px] ${cfg.badge} px-2.5 py-0.5 rounded-full font-bold`;
-      }
-      if (closeBtn) {
-        closeBtn.className = `w-full ${cfg.closeBtn} font-bold py-2.5 rounded-xl text-xs shadow transition`;
-      }
-      if (settingsIcon) {
-        settingsIcon.className = `fa-solid fa-palette ${cfg.drawIcon}`;
-      }
-      if (metaTheme) {
-        metaTheme.setAttribute('content', cfg.metaColor);
-      }
+      const winnerCard = document.getElementById('winnerPayCard');
+      if (winnerCard) winnerCard.className = `${cfg.winnerCard} rounded-2xl p-4 shadow-lg border-2 text-center space-y-3 transition-all duration-300`;
+      const dash = document.getElementById('dashboardCard');
+      if (dash) dash.className = `${cfg.dashboardCard} rounded-2xl p-4 shadow-md transition-all duration-300`;
+      const drawBtn = document.getElementById('drawBtn');
+      if (drawBtn) drawBtn.className = `w-full mt-2 ${cfg.drawBtn} font-bold py-2.5 rounded-xl text-sm shadow transition`;
+      const drawIcon = document.getElementById('drawIcon');
+      if (drawIcon) drawIcon.className = `fa-solid fa-dice ${cfg.drawIcon}`;
+      const drawBox = document.getElementById('drawBox');
+      if (drawBox) drawBox.className = `h-20 flex items-center justify-center ${cfg.drawBox} rounded-xl border-2 border-dashed my-2 transition-colors duration-300`;
+      const winnerName = document.getElementById('winnerName');
+      if (winnerName) winnerName.className = `text-xl font-black ${cfg.winnerName}`;
+      const eligibleBadge = document.getElementById('eligibleCountBadge');
+      if (eligibleBadge) eligibleBadge.className = `text-[11px] ${cfg.badge} px-2.5 py-0.5 rounded-full font-bold`;
+      const closeBtn = document.getElementById('closeSettingsBtn');
+      if (closeBtn) closeBtn.className = `w-full ${cfg.closeBtn} font-bold py-2.5 rounded-xl text-xs shadow transition`;
+      const settingsIcon = document.getElementById('settingsModalIcon');
+      if (settingsIcon) settingsIcon.className = `fa-solid fa-palette ${cfg.drawIcon}`;
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', cfg.metaColor);
 
       Object.keys(THEMES).forEach((key) => {
         const btn = document.getElementById(`themeBtn-${key}`);
@@ -1691,26 +1552,19 @@
       });
     }
 
-    function changeTheme(themeName) {
-      applyTheme(themeName);
-      pushToCloud();
-    }
+    function changeTheme(themeName) { applyTheme(themeName); pushToCloud(); }
 
     function openSettingsModal() {
       if (!isAdmin) return;
       const sel = document.getElementById('selectMemberToEdit');
       sel.innerHTML = '';
-      members.forEach(m => {
-        sel.innerHTML += `<option value="${m.id}">${m.id}. ${m.name}</option>`;
-      });
+      members.forEach(m => { sel.innerHTML += `<option value="${m.id}">${m.id}. ${m.name}</option>`; });
       loadMemberToForm();
       applyTheme(currentTheme);
       document.getElementById('settingsModal').classList.remove('hidden');
     }
 
-    function closeSettingsModal() {
-      document.getElementById('settingsModal').classList.add('hidden');
-    }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
 
     function loadMemberToForm() {
       const id = parseInt(document.getElementById('selectMemberToEdit').value);
@@ -1729,17 +1583,14 @@
         const newName = document.getElementById('editMemberName').value.trim();
         const newPhone = document.getElementById('editMemberPhone').value.trim();
         const newUpi = document.getElementById('editMemberUpi').value.trim();
-
         if (newName) m.name = newName;
         if (newPhone) m.phone = newPhone;
         if (newUpi) m.upi = newUpi;
-
         if (isCurrentMonthDrawDone && activeWinnerCardData && activeWinnerCardData.name === m.name) {
           activeWinnerCardData.phone = m.phone;
           activeWinnerCardData.upi = m.upi;
           updateWinnerPaymentCardUI();
         }
-
         pushToCloud();
         alert(`${m.id}. ${m.name} ની વિગતો સેવ થઈ ગઈ!`);
         renderMembers();
@@ -1751,11 +1602,9 @@
       ["all", "unpaid", "paid"].forEach((key) => {
         const btn = document.getElementById(`filterBtn-${key}`);
         if (!btn) return;
-        if (key === mode) {
-          btn.className = "py-1.5 rounded-lg bg-slate-800 dark:bg-amber-500 text-white dark:text-slate-950";
-        } else {
-          btn.className = "py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
-        }
+        btn.className = key === mode
+          ? "py-1.5 rounded-lg bg-slate-800 dark:bg-amber-500 text-white dark:text-slate-950"
+          : "py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
       });
       renderMembers();
     }
@@ -1770,22 +1619,16 @@
       syncRoleUI();
       const container = document.getElementById('membersList');
       const paidContainer = document.getElementById('paidMembersListContainer');
-      const searchInput = document.getElementById('memberSearchInput');
-      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const q = (document.getElementById('memberSearchInput')?.value || "").trim().toLowerCase();
 
       container.innerHTML = '';
       paidContainer.innerHTML = '';
-
       let paidCount = 0;
 
       members.forEach((m, idx) => {
         if (m.paid) {
           paidCount++;
-          const isCurrentWinner = Boolean(
-            isCurrentMonthDrawDone &&
-            activeWinnerCardData &&
-            activeWinnerCardData.name === m.name
-          );
+          const isCurrentWinner = Boolean(isNextVishiReadyForBanner() && activeWinnerCardData && activeWinnerCardData.name === m.name);
           const paidDiv = document.createElement('div');
           paidDiv.className = "flex justify-between items-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs shadow-sm";
           paidDiv.innerHTML = `
@@ -1801,24 +1644,13 @@
           paidContainer.appendChild(paidDiv);
         }
 
-        const matchesFilter =
-          memberFilterMode === "all" ||
-          (memberFilterMode === "paid" && m.paid) ||
-          (memberFilterMode === "unpaid" && !m.paid);
-        const matchesQuery =
-          !q ||
-          m.name.toLowerCase().includes(q) ||
-          String(m.phone).includes(q);
-
+        const matchesFilter = memberFilterMode === "all" || (memberFilterMode === "paid" && m.paid) || (memberFilterMode === "unpaid" && !m.paid);
+        const matchesQuery = !q || m.name.toLowerCase().includes(q) || String(m.phone).includes(q);
         if (!matchesFilter || !matchesQuery) return;
 
         const div = document.createElement('div');
         div.className = "p-2.5 rounded-xl bg-slate-50 dark:bg-slate-700/50 text-xs border border-slate-100 dark:border-slate-700 flex flex-col gap-1.5";
-
-        const reminderBtn = !m.paid
-          ? `<a href="${buildReminderUrl(m)}" target="_blank" title="રિમાઈન્ડર મોકલો" class="text-amber-600 hover:text-amber-700 dark:text-amber-400"><i class="fa-solid fa-bell text-xs"></i></a>`
-          : "";
-
+        const reminderBtn = !m.paid ? `<a href="${buildReminderUrl(m)}" target="_blank" title="રિમાઈન્ડર મોકલો" class="text-amber-600 hover:text-amber-700 dark:text-amber-400"><i class="fa-solid fa-bell text-xs"></i></a>` : "";
         const canTogglePay = isAdmin || isAutoWinnerPaymentActive();
 
         div.innerHTML = `
@@ -1842,9 +1674,9 @@
               </div>
             </div>
             <div class="shrink-0">
-              ${canTogglePay ? 
-                `<button onclick="togglePayment(${idx})" class="px-2 py-1 rounded-md text-[11px] font-bold transition shadow-sm whitespace-nowrap ${m.paid ? 'bg-green-600 text-white' : 'bg-red-500 text-white'}">${m.paid ? 'ચુકવાઈ ગઈ' : 'બાકી છે'}</button>` :
-                `<span class="px-2 py-1 rounded-md text-[10px] font-bold whitespace-nowrap inline-block ${m.paid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${m.paid ? 'ચુકવણી પૂર્ણ' : 'બાકી'}</span>`
+              ${canTogglePay
+                ? `<button onclick="togglePayment(${idx})" class="px-2 py-1 rounded-md text-[11px] font-bold transition shadow-sm whitespace-nowrap ${m.paid ? 'bg-green-600 text-white' : 'bg-red-500 text-white'}">${m.paid ? 'ચુકવાઈ ગઈ' : 'બાકી છે'}</button>`
+                : `<span class="px-2 py-1 rounded-md text-[10px] font-bold whitespace-nowrap inline-block ${m.paid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${m.paid ? 'ચુકવણી પૂર્ણ' : 'બાકી'}</span>`
               }
             </div>
           </div>
@@ -1852,17 +1684,10 @@
         container.appendChild(div);
       });
 
-      if (!container.children.length) {
-        container.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-3">કોઈ સભ્ય મળ્યા નથી.</p>';
-      }
+      if (!container.children.length) container.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-3">કોઈ સભ્ય મળ્યા નથી.</p>';
+      if (paidCount === 0) paidContainer.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-2">હજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.</p>';
 
-      if (paidCount === 0) {
-        paidContainer.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-2">હજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.</p>';
-      }
-
-      const collectedAmount = isCurrentMonthDrawDone
-        ? Math.min(16 * monthlyAmount, paidCount * monthlyAmount)
-        : 0;
+      const collectedAmount = isCurrentMonthDrawDone ? Math.min(16 * monthlyAmount, paidCount * monthlyAmount) : 0;
       const pendingAmount = Math.max(0, (16 * monthlyAmount) - collectedAmount);
 
       document.getElementById('paidCountBadge').innerText = `${toGujaratiDigits(paidCount)} સભ્ય પૂર્ણ`;
@@ -1870,33 +1695,21 @@
       document.getElementById('pendingText').innerText = `₹${pendingAmount.toLocaleString()}`;
 
       const wonCount = members.filter(m => m.won).length;
-      const eligibleBadge = document.getElementById('eligibleCountBadge');
-      if (eligibleBadge) {
-        eligibleBadge.innerText = `${toGujaratiDigits(16 - wonCount)} સભ્યો બાકી`;
-      }
-      const excludedNote = document.getElementById('excludedWinnersNote');
-      if (excludedNote) {
-        excludedNote.innerText = `${toGujaratiDigits(wonCount)} વિજેતાઓ સિસ્ટમમાંથી આપોઆપ બાકાત છે.`;
-      }
+      document.getElementById('eligibleCountBadge').innerText = `${toGujaratiDigits(16 - wonCount)} સભ્યો બાકી`;
+      document.getElementById('excludedWinnersNote').innerText = `${toGujaratiDigits(wonCount)} વિજેતાઓ સિસ્ટમમાંથી આપોઆપ બાકાત છે.`;
     }
 
     function renderHistory() {
       const h = document.getElementById('historyList');
       h.innerHTML = '';
-
       for (let i = 1; i <= 16; i++) {
         const winner = members.find(m => m.wonMonth === i);
         const isDone = (i < currentMonth) || !!winner;
-
         h.innerHTML += `
           <div class="flex justify-between items-center p-2.5 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-100 dark:border-slate-700">
-            <div>
-              <span class="font-medium text-slate-700 dark:text-slate-300">${MONTH_LABELS_2026_27[i-1]}</span>
-            </div>
+            <span class="font-medium text-slate-700 dark:text-slate-300">${MONTH_LABELS_2026_27[i-1]}</span>
             <div class="text-right">
-              <span class="font-bold ${isDone ? 'text-green-700 dark:text-emerald-400' : 'text-slate-400'}">
-                ${winner ? `🏆 ${winner.name}` : 'આગામી'}
-              </span>
+              <span class="font-bold ${isDone ? 'text-green-700 dark:text-emerald-400' : 'text-slate-400'}">${winner ? `🏆 ${winner.name}` : 'આગામી'}</span>
               <span class="text-slate-500 dark:text-slate-400 block text-[10px]">₹${(16 * monthlyAmount).toLocaleString()}</span>
             </div>
           </div>
@@ -1905,9 +1718,7 @@
     }
 
     function togglePayment(idx) {
-      if (!isAdmin && !isAutoWinnerPaymentActive()) {
-        return;
-      }
+      if (!isAdmin && !isAutoWinnerPaymentActive()) return;
       members[idx].paid = !members[idx].paid;
       pushToCloud();
       renderMembers();
@@ -1934,7 +1745,7 @@
 
     function startDraw() {
       if (!isAdmin) {
-        alert("ડ્રો શરૂ કરવાનો અધિકાર ફક્ત એડમિન પાસે છે. કૃપા કરીને ઉપરથી એડમિન લૉગિન કરો.");
+        alert("ડ્રો શરૂ કરવાનો અધિકાર ફક્ત એડમિન પાસે છે.");
         return;
       }
       const eligible = members.filter(m => !m.won);
@@ -1942,12 +1753,9 @@
         alert("તમામ ૧૬ સભ્યો વિજેતા બની ચૂક્યા છે!");
         return;
       }
-      if (!confirm("શું તમે ખરેખર આ મહિનાનો લકી ડ્રો શરૂ કરવા માંગો છો? (બધા સભ્યો ફરી 'બાકી' થશે અને નવા વિજેતાનું ₹૧,૫૦૦ જમા ગણાશે)")) {
-        return;
-      }
-      if (!confirm("છેલ્લી ખાતરી: એકવાર ડ્રો શરૂ થયા પછી વિજેતા નક્કી થઈ જશે. શું તમે ડ્રો ચલાવવા માંગો છો?")) {
-        return;
-      }
+      if (!confirm("શું તમે ખરેખર આ મહિનાનો લકી ડ્રો શરૂ કરવા માંગો છો?")) return;
+      if (!confirm("છેલ્લી ખાતરી: એકવાર ડ્રો શરૂ થયા પછી વિજેતા નક્કી થઈ જશે.")) return;
+
       const btn = document.getElementById('drawBtn');
       const box = document.getElementById('winnerName');
       btn.disabled = true;
@@ -1978,15 +1786,7 @@
       lastDrawnMemberId = null;
       isCurrentMonthDrawDone = false;
       localDrawStateUpdatedAt = Date.now();
-      activeWinnerCardData = {
-        month: null,
-        name: "",
-        phone: "",
-        upi: "",
-        amount: monthlyAmount,
-        drawnOnDay: 10,
-        paymentDueDay: 15
-      };
+      activeWinnerCardData = { month: null, name: "", phone: "", upi: "", amount: monthlyAmount, drawnOnDay: 10, paymentDueDay: 15 };
 
       document.getElementById('winnerName').innerText = "ડ્રો માટે તૈયાર";
       document.getElementById('drawBtn').innerText = "ડ્રો શરૂ કરો";
@@ -2002,7 +1802,6 @@
     }
 
     applyLocalSavedState();
-    clearAccidentalMonth8Winner();
     saveAllLocalState();
     applyTheme(currentTheme);
     syncRoleUI();
@@ -2025,12 +1824,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      onAuthStateChanged,
-      signOut
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     window._fbSignInWithPopup = signInWithPopup;
@@ -2044,9 +1838,9 @@
 
       onAuthStateChanged(firebaseAuthInstance, (user) => {
         updateGmailMenuUI(user);
-        if (user) {
-          pullFromCloud(true);
-        }
+        updateWinnerPaymentCardUI();
+        syncRoleUI();
+        if (user) pullFromCloud(true);
       });
     }
   </script>
