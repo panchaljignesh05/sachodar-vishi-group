@@ -527,8 +527,7 @@
     }
 
     function isNextVishiReadyForBanner() {
-      const today = new Date();
-      const day = today.getDate();
+      const day = new Date().getDate();
       if (day < 10 || day > 15) return false;
       if (!isCurrentMonthDrawDone || !activeWinnerCardData || !activeWinnerCardData.name) return false;
       const winnerMonth = Number(activeWinnerCardData.month || currentMonth || 0);
@@ -662,7 +661,9 @@
 
       const existingIdx = monthlyLedgerHistory.findIndex(x => x.month === mNum);
       if (existingIdx >= 0) monthlyLedgerHistory[existingIdx] = entry;
-      else monthlyLedgerHistory.unshift(entry);
+      else monthlyLedgerHistory.push(entry);
+
+      monthlyLedgerHistory.sort((a, b) => (Number(a.month) || 0) - (Number(b.month) || 0));
 
       saveAllLocalState();
       await pushToCloud();
@@ -1079,7 +1080,9 @@
         if (data.currentMonth) currentMonth = Number(data.currentMonth) || currentMonth;
         if (data.theme && THEMES[data.theme]) currentTheme = data.theme;
         if (data.archive2026 && Array.isArray(data.archive2026.winners)) archive2026Snapshot = data.archive2026;
-        if (Array.isArray(data.monthlyLedgerHistory)) monthlyLedgerHistory = data.monthlyLedgerHistory;
+        if (Array.isArray(data.monthlyLedgerHistory)) {
+          monthlyLedgerHistory = [...data.monthlyLedgerHistory].sort((a, b) => (Number(a.month) || 0) - (Number(b.month) || 0));
+        }
         if (typeof data.isCurrentMonthDrawDone === "boolean") isCurrentMonthDrawDone = data.isCurrentMonthDrawDone;
         if (data.activeWinnerCardData && data.activeWinnerCardData.name) {
           activeWinnerCardData = data.activeWinnerCardData;
@@ -1234,10 +1237,11 @@
 
       if (ledgerListEl) {
         ledgerListEl.innerHTML = "";
-        if (!monthlyLedgerHistory.length) {
+        const sortedLedger = [...monthlyLedgerHistory].sort((a, b) => (Number(a.month) || 0) - (Number(b.month) || 0));
+        if (!sortedLedger.length) {
           ledgerListEl.innerHTML = `<p class="text-[10px] text-slate-400 italic">હજુ કોઈ મહિનાનો ચુકવણી હિસાબ સેવ થયેલ નથી.</p>`;
         } else {
-          monthlyLedgerHistory.forEach((entry) => {
+          sortedLedger.forEach((entry) => {
             const box = document.createElement("div");
             box.className = "p-2 rounded-lg bg-amber-50/70 dark:bg-slate-800 border border-amber-200/70 dark:border-slate-700 space-y-1";
             box.innerHTML = `
@@ -1325,7 +1329,9 @@
       if (savedLedgerHistory) {
         try {
           const parsedLedger = JSON.parse(savedLedgerHistory);
-          if (Array.isArray(parsedLedger)) monthlyLedgerHistory = parsedLedger;
+          if (Array.isArray(parsedLedger)) {
+            monthlyLedgerHistory = [...parsedLedger].sort((a, b) => (Number(a.month) || 0) - (Number(b.month) || 0));
+          }
         } catch (_) {}
       }
 
@@ -1470,14 +1476,16 @@
           archive2026Snapshot = record.archive2026;
         }
         if (Array.isArray(record.monthlyLedgerHistory) && record.monthlyLedgerHistory.length) {
-          if (!monthlyLedgerHistory.length) monthlyLedgerHistory = record.monthlyLedgerHistory;
-          else {
+          if (!monthlyLedgerHistory.length) {
+            monthlyLedgerHistory = [...record.monthlyLedgerHistory];
+          } else {
             record.monthlyLedgerHistory.forEach((remoteEntry) => {
               if (!monthlyLedgerHistory.some(e => e.month === remoteEntry.month)) {
                 monthlyLedgerHistory.push(remoteEntry);
               }
             });
           }
+          monthlyLedgerHistory.sort((a, b) => (Number(a.month) || 0) - (Number(b.month) || 0));
         }
         if (shouldAcceptRemoteDrawState) {
           if (typeof record.isCurrentMonthDrawDone === "boolean") isCurrentMonthDrawDone = record.isCurrentMonthDrawDone;
