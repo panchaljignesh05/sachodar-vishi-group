@@ -1671,20 +1671,22 @@
       members.forEach((m, idx) => {
         if (m.paid) {
           paidCount++;
-          const isCurrentWinner = Boolean(isNextVishiReadyForBanner() && activeWinnerCardData && activeWinnerCardData.name === m.name);
-          const paidDiv = document.createElement('div');
-          paidDiv.className = "flex justify-between items-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs shadow-sm";
-          paidDiv.innerHTML = `
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[11px]">${paidCount}</span>
-              <div>
-                <p class="font-bold text-slate-900 dark:text-slate-100">${m.name} ${isCurrentWinner ? '(વિજેતા)' : ''}</p>
-                <p class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">₹૧,૫૦૦ જમા થયેલ ✔</p>
+          if (isCurrentMonthDrawDone) {
+            const isCurrentWinner = Boolean(isNextVishiReadyForBanner() && activeWinnerCardData && activeWinnerCardData.name === m.name);
+            const paidDiv = document.createElement('div');
+            paidDiv.className = "flex justify-between items-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs shadow-sm";
+            paidDiv.innerHTML = `
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[11px]">${paidCount}</span>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-slate-100">${m.name} ${isCurrentWinner ? '(વિજેતા)' : ''}</p>
+                  <p class="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">₹૧,૫૦૦ જમા થયેલ ✔</p>
+                </div>
               </div>
-            </div>
-            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-300 whitespace-nowrap">પૂર્ણ</span>
-          `;
-          paidContainer.appendChild(paidDiv);
+              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-300 whitespace-nowrap">પૂર્ણ</span>
+            `;
+            paidContainer.appendChild(paidDiv);
+          }
         }
 
         const matchesFilter = memberFilterMode === "all" || (memberFilterMode === "paid" && m.paid) || (memberFilterMode === "unpaid" && !m.paid);
@@ -1728,12 +1730,18 @@
       });
 
       if (!container.children.length) container.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-3">કોઈ સભ્ય મળ્યા નથી.</p>';
-      if (paidCount === 0) paidContainer.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-2">હજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.</p>';
+
+      const displayPaidCount = isCurrentMonthDrawDone ? paidCount : 0;
+      if (!isCurrentMonthDrawDone) {
+        paidContainer.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-2">નવા ડ્રો પછી જમા થયેલ સભ્યોની યાદી અહીં દેખાશે.</p>';
+      } else if (paidCount === 0) {
+        paidContainer.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-2">હજુ સુધી કોઈ ચુકવણી નોંધાઈ નથી.</p>';
+      }
 
       const collectedAmount = isCurrentMonthDrawDone ? Math.min(16 * monthlyAmount, paidCount * monthlyAmount) : 0;
       const pendingAmount = Math.max(0, (16 * monthlyAmount) - collectedAmount);
 
-      document.getElementById('paidCountBadge').innerText = `${toGujaratiDigits(paidCount)} સભ્ય પૂર્ણ`;
+      document.getElementById('paidCountBadge').innerText = `${toGujaratiDigits(displayPaidCount)} સભ્ય પૂર્ણ`;
       document.getElementById('collectedText').innerText = `₹${collectedAmount.toLocaleString()}`;
       document.getElementById('pendingText').innerText = `₹${pendingAmount.toLocaleString()}`;
 
